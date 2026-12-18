@@ -1,35 +1,29 @@
 ---
 title: "Worklog Tuần 1"
-date: 2026-10-09
+date: 2026-10-03
 weight: 1
 chapter: false
-pre: "1.1 "
+pre: " <b> 1.1. </b> "
 ---
 
-### Mục tiêu tuần 1:
+### Tóm tắt tuần 1
 
-* Nắm vững các khái niệm nền tảng về **Điện toán đám mây ** và **Hạ tầng toàn cầu AWS**.
-* Hiểu cơ chế bảo mật và phân quyền với **AWS IAM (Identity & Access Management)** — nền móng để cấp quyền cho các dịch vụ Data sau này.
-* Tìm hiểu kiến trúc máy chủ ảo **Amazon EC2** và ổ cứng lưu trữ khối **Amazon EBS**.
-* Thiết lập môi trường tự học và giả lập dịch vụ AWS trên máy cá nhân (LocalStack, Docker, AWS CLI) mà không cần thẻ tín dụng / tài khoản AWS trả phí.
+Tuần đầu tiên tập trung vào các bước nền tảng trước khi đụng vào dịch vụ dữ liệu: bảo vệ tài khoản, cài cảnh báo chi phí, phân quyền bằng **IAM** và hiểu kiến thức cơ bản về mạng nội bộ (**VPC**).
 
 ---
 
-### Các đề mục kiến thức cần học & nghiên cứu trong tuần:
+### Những gì đã học & thực hành (Thứ 5 – Thứ 6 – Thứ 7)
 
-| Thứ | Chủ đề trọng tâm | Chi tiết nội dung cần tìm hiểu & Từ khóa cốt lõi | Tài liệu & Môi trường thực hành đề xuất |
+| Thứ | Chủ đề | Nội dung đã học | Thực hành & Tài liệu |
 | :---: | :--- | :--- | :--- |
-| **Thứ 6** | **Cloud Fundamentals & AWS Infra** | • **Khái niệm Cloud:** IaaS vs PaaS vs SaaS; Public vs Private vs Hybrid Cloud.<br>• **AWS Global Infrastructure:** Regions, Availability Zones (AZs), Data Centers, Edge Locations / CloudFront PoPs.<br>• **Mô hình trách nhiệm:** AWS Shared Responsibility Model (Bảo mật CỦA đám mây vs BẢO MẬT TRONG đám mây). | • [AWS Global Infrastructure Overview](https://aws.amazon.com/about-aws/global-infrastructure/)<br>• [AWS Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/) |
-| **Thứ 7** | **AWS IAM (Bảo mật & Phân quyền)** | • **Root Account:** Vì sao phải khóa Root và bật MFA.<br>• **IAM Entities:** IAM Users, Groups, Roles, Policies.<br>• **IAM Policies JSON:** Cấu trúc Effect (Allow/Deny), Action, Resource, Condition.<br>• **IAM Role vs User:** Khi nào dùng Role (cho EC2, Lambda, Glue) thay vì User credential cứng. | • [AWS IAM Core Concepts](https://docs.aws.amazon.com/iam/latest/UserGuide/introduction.html)<br>• [AWS Policy Generator](https://awspolicygen.s3.amazonaws.com/policygen.html) |
-| **Thứ 2** | **Công cụ quản trị & Giả lập Local** | • **AWS CLI v2:** Cài đặt trên máy cục bộ, lệnh `aws configure`, quản lý named profiles.<br>• **Giải pháp học không cần thẻ:** Tìm hiểu **LocalStack** (giả lập AWS cục bộ qua Docker) và **AWS Educate** (tài khoản học tập không cần thẻ tín dụng). | • [Cài đặt AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html)<br>• [LocalStack Getting Started](https://docs.localstack.cloud/getting-started/) |
-| **Thứ 3** | **Amazon EC2 (Máy chủ ảo)** | • **EC2 Architecture:** CPU, vCPU, RAM, Instance Types (T-series General Purpose, C-series Compute, R-series Memory cho Big Data).<br>• **AMI (Amazon Machine Image):** Linux 2023, Ubuntu, Custom AMI.<br>• **Bảo mật EC2:** SSH Key Pairs (.pem / .ppk), Security Groups (Inbound / Outbound rules).<br>• **Cơ chế kết nối:** SSH, EC2 Instance Connect, AWS Systems Manager (SSM) Session Manager. | • [Amazon EC2 Basics](https://docs.aws.amazon.com/ec2/latest/userguide/concepts.html)<br>• Video: AWS EC2 Explained - freeCodeCamp / AWS Skill Builder |
-| **Thứ 4** | **Amazon EBS (Lưu trữ khối)** | • **Khái niệm EBS Volume:** Gắn vào 1 EC2 trong cùng 1 AZ (Network Drive).<br>• **Phân loại Volume:** General Purpose SSD (gp2, gp3), Provisioned IOPS SSD (io1, io2), Throughput Optimized HDD (st1 cho Big Data/Logs).<br>• **EBS Snapshots:** Cơ chế sao lưu gia tăng (Incremental Backup), lưu trên S3 ngầm định. | • [Amazon EBS Volume Types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html) |
-| **Thứ 5** | **Tổng kết & Tự đánh giá** | • Ôn tập sơ đồ liên kết: IAM Role -> EC2 -> Gắn EBS Volume.<br>• Trả lời bộ câu hỏi trắc nghiệm kiến thức Tuần 1 (chuẩn đề thi Cloud Practitioner / SAA).<br>• Hoàn thiện ghi chú kỹ thuật cá nhân. | • [AWS Skill Builder Free Courses](https://explore.skillbuilder.aws/) |
+| **Thứ 5 (01/10)** | **Làm quen AWS, MFA & Cảnh báo chi phí** | • **Region & Availability Zone:** Cách AWS đặt các cụm trung tâm dữ liệu để hệ thống luôn ổn định.<br>• **Trách nhiệm bảo mật:** AWS bảo vệ hạ tầng phần cứng; mình tự bảo vệ tài khoản và dữ liệu.<br>• **Kiểm soát chi phí:** Bật xác thực 2 bước (MFA) cho tài khoản gốc (Root) và cài **AWS Budgets** ngay từ ngày đầu. | • Bật MFA cho Root, tạo tài khoản Admin riêng và cài cảnh báo chi phí mức 5 USD/tháng.<br>• [AWS Budgets Guide](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) |
+| **Thứ 6 (02/10)** | **Phân quyền với IAM & AWS CLI** | • **User vs Role:** User dùng cho người; **Role** là thẻ quyền tạm thời cấp cho dịch vụ AWS (như Glue, Lambda) để không lưu mật khẩu trong code.<br>• **Quyền tối thiểu:** Chỉ cấp đúng quyền cần dùng.<br>• **AWS CLI & `boto3`:** Cài công cụ dòng lệnh AWS và thư viện Python `boto3`. | • Viết Policy chỉ cấp quyền cho 1 thư mục S3, gắn vào Role và chạy thử lệnh kiểm tra tài khoản.<br>• [AWS IAM User Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) |
+| **Thứ 7 (03/10)** | **Mạng nội bộ cơ bản (VPC & S3 Endpoint)** | • **Public vs Private Subnet:** Vùng Public ra thẳng Internet; vùng Private ẩn khỏi Internet (nơi đặt database và máy xử lý dữ liệu).<br>• **S3 Gateway Endpoint:** Đường tắt nội bộ miễn phí giúp các dịch vụ trong VPC nối thẳng tới S3 mà không tốn phí NAT Gateway. | • Tạo một VPC cơ bản gồm Public/Private Subnet và gắn **S3 Gateway Endpoint**.<br>• [VPC Endpoints for Amazon S3](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html) |
 
 ---
 
-### Tiêu chí & Năng lực cần đạt sau tuần 1:
+### Điều đọng lại sau tuần 1
 
-1. **Hiểu rõ bản chất:** Giải thích được vì sao doanh nghiệp chuyển từ On-premise lên Cloud và cách chọn Region tối ưu (độ trễ, chi phí, luật dữ liệu).
-2. **Nắm vững IAM:** Viết và đọc hiểu được một JSON IAM Policy cơ bản (ví dụ: cấp quyền chỉ đọc S3 cho một IAM Role).
-3. **Hiểu sâu EC2 & EBS:** Phân biệt được sự khác biệt giữa Instance Store (lưu trữ tạm mất khi stop) và EBS (bền vững), biết chọn loại EC2 phù hợp khi chạy tác vụ xử lý dữ liệu (RAM-intensive vs CPU-intensive).
+1. Luôn bật **MFA** và cài cảnh báo **AWS Budgets** trước khi tạo bất kỳ tài nguyên nào.
+2. Dùng **IAM Role** với quyền vừa đủ thay vì nhúng Access Key vào code.
+3. Gắn **S3 Gateway Endpoint** giúp kết nối S3 vừa an toàn vừa không tốn thêm phí mạng.

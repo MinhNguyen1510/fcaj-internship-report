@@ -1,43 +1,29 @@
 ---
-title : "Tạo một S3 Interface endpoint"
-date : 2024-01-01
-weight : 2
-chapter : false
-pre : " <b> 5.4.2 </b> "
+title: "Bảo mật dữ liệu, Che mờ PII & Tuân thủ"
+date: 2026-11-15
+weight: 2
+chapter: false
+pre: " <b> 5.4.2. </b> "
 ---
 
-Trong phần này, bạn sẽ tạo và kiểm tra Interface Endpoint  S3 bằng cách sử dụng môi trường truyền thống mô phỏng.
+### 1. Bảo vệ dữ liệu cá nhân (Tuân thủ Luật 91/2025/QH15)
 
-1. Quay lại Amazon VPC menu. Trong thanh điều hướng bên trái, chọn Endpoints, sau đó click Create Endpoint.
+Thông tin nhạy cảm của khách hàng (tên, số điện thoại người nhận) được tách biệt hoàn toàn khỏi lớp báo cáo phân tích:
+* **Mã hóa khi lưu trữ:** Sử dụng khóa **AWS KMS CMK** riêng để mã hóa S3 Raw/Curated và các bảng DynamoDB.
+* **View che mờ PII:** Toàn bộ biểu đồ BI chỉ được đọc từ bảng Gold (0 PII) hoặc View đã che mờ thông tin, trong đó tên hiển thị dạng `N***` và số điện thoại hiển thị dạng `090*****89`.
 
-2. Trong Create endpoint console:
-+ Đặt tên interface endpoint
-+ Trong Service category, chọn **aws services** 
+---
 
-![name](/images/5-Workshop/5.4-S3-onprem/s3-interface-endpoint1.png)
+### 2. Quét rò rỉ PII & Thực thi quyền được xóa
 
-3.  Trong Search box, gõ S3 và nhấn Enter. Chọn endpoint có tên com.amazonaws.us-east-1.s3. Đảm bảo rằng cột Type có giá trị Interface.
+Hệ thống trang bị bộ công cụ kiểm tra và xử lý bảo mật tự động:
+* **Quét rò rỉ PII:** Tự động kiểm tra toàn bộ truy vấn SQL Gold, SQL BI, dữ liệu mẫu và log Lambda để đảm bảo **0 rò rỉ PII**.
+* **Xóa dữ liệu cá nhân:** Thực thi xóa/ẩn thông tin cá nhân của một đơn hàng đồng bộ trên cả **DynamoDB** và **Apache Iceberg**.
 
-![service](/images/5-Workshop/5.4-S3-onprem/s3-interface-endpoint2.png)
+```bash
+# Quét chống rò rỉ PII trong SQL và dữ liệu mẫu
+python3 scripts/scan_pii.py
 
-4. Đối với VPC, chọn VPC Cloud từ drop-down.
-{{% notice warning %}}
-Đảm bảo rằng bạn chọn "VPC Cloud" và không phải "VPC On-prem"
-{{% /notice %}}
-+ Mở rộng **Additional settings** và đảm bảo rằng Enable DNS name *không* được chọn (sẽ sử dụng điều này trong phần tiếp theo của workshop)
-
-![vpc](/images/5-Workshop/5.4-S3-onprem/s3-interface-endpoint3.png)
-
-5. Chọn 2 subnets trong AZs sau: us-east-1a and us-east-1b
-
-![subnets](/images/5-Workshop/5.4-S3-onprem/s3-interface-endpoint4.png)
-
-6. Đối với Security group, chọn SGforS3Endpoint:
-
-![sg](/images/5-Workshop/5.4-S3-onprem/s3-interface-endpoint5.png)
-
-7. Giữ default policy - full access và click Create endpoint
-
-![success](/images/5-Workshop/5.4-S3-onprem/s3-interface-endpoint-success.png)
-
-Chúc mừng bạn đã tạo thành công S3 interface endpoint. Ở bước tiếp theo, chúng ta sẽ kiểm tra interface endpoint.
+# Xem trước hoặc thực thi xóa dữ liệu cá nhân theo mã đơn
+python3 scripts/redact_order.py --order-code <ORDER_CODE>
+```

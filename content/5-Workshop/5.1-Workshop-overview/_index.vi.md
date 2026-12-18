@@ -1,54 +1,69 @@
 ---
-title: "Tổng quan về Workshop"
+title: "Tổng quan Workshop & Kiến trúc"
 date: 2026-11-15
 weight: 1
 chapter: false
 pre: " <b> 5.1. </b> "
 ---
 
-### 1. Giới thiệu về VPC Endpoints và Bảo mật Mạng Đám mây
+### 1. Kiến trúc hệ thống
 
-Trong kiến trúc đám mây của Amazon Web Services (AWS), **Amazon S3** là dịch vụ lưu trữ đối tượng công cộng (Public Service) với các địa chỉ IP công cộng có thể truy cập qua Internet. Tuy nhiên, đối với các hệ thống dữ liệu doanh nghiệp, việc truyền tải dữ liệu nội bộ qua mạng Internet công cộng tiềm ẩn nhiều rủi ro về an ninh mạng và vi phạm các quy chuẩn tuân thủ bảo mật dữ liệu.
+Hệ thống **GHN Logistics Analytics Platform** được thiết kế theo mô hình **Webhook-first, SQS FIFO và Serverless Apache Iceberg** chạy trên Amazon Athena Engine v3 (và Trino ở môi trường local). Mọi bản ghi đều có luồng xử lý rõ ràng và **không bao giờ bị rơi mất dữ liệu thầm lặng (zero silent drop)**.
 
-Để giải quyết bài toán này, AWS cung cấp giải pháp **VPC Endpoints (kết nối qua AWS PrivateLink)**:
-* **VPC Endpoints** là các thành phần mạng ảo hóa có tính sẵn sàng cao, dự phòng đa vùng và co giãn tự động. 
-* Chúng cho phép các tài nguyên điện toán (như máy chủ EC2, container EKS, hoặc các hàm AWS Lambda) thiết lập kết nối an toàn, trực tiếp tới các dịch vụ của AWS hoàn toàn thông qua mạng xương sống nội bộ của AWS (AWS Private Global Backbone) mà **không cần đi qua Internet công cộng**, không cần gán Public IP, và không phụ thuộc vào Internet Gateway hay NAT Gateway.
+```mermaid
+flowchart LR
+  WH[GHN Webhook] --> APIGW[API Gateway / Local Receiver]
+  APIGW --> RECV[Webhook Handler]
+  RECV --> RAW[(S3 Raw)]
+  RECV --> WATCH[(DynamoDB Watchlist)]
+  RECV --> FIFO[("SQS FIFO")]
+  FIFO --> PROC[Lambda Processor]
+  PROC --> DDB[(DynamoDB Orders)]
+  PROC --> DLQ[SQS DLQ]
+  PROC --> BRZ[(Bronze JSON + Iceberg)]
+  BRZ --> STG[(Iceberg Staging)]
+  STG --> SIL[(Iceberg Silver)]
+  SIL --> GOLD[(Iceberg Gold KPIs)]
+  GOLD --> QS[Athena / QuickSight]
+```
 
 ---
 
-### 2. Phân loại hai giải pháp VPC Endpoint cho Amazon S3
+### 2. Phân tầng lưu trữ & Nguồn sự thật
 
-AWS cung cấp hai cơ chế endpoint riêng biệt với kiến trúc và trường hợp sử dụng khác nhau:
+| Tầng | Lưu trữ | Vai trò | Vòng đời |
+|---|---|---|---|
+| **Raw** | S3 Raw Bucket | Sao lưu nguyên vẹn payload Webhook, đối soát và dữ liệu cách ly từ DLQ | 30 ngày nóng → Glacier → xóa sau 365 ngày |
+| **Bronze** | S3 / MinIO Warehouse + Iceberg Events | Chỉ mục sự kiện bất biến kèm đường dẫn file gốc và mã băm SHA-256 | 90 ngày |
+| **Quarantine** | Bảng Iceberg Quarantine | Cách ly bản ghi lỗi kiểu dữ liệu, ngoài ngưỡng hoặc sai trạng thái | 30 ngày (tự dọn lúc 02:00 ICT) |
+| **Staging** | Bảng Iceberg Normalized Orders | Bản ghi phẳng 28 cột đã chuẩn hóa làm đầu vào cho bước gộp SQL | 7 ngày (tự dọn lúc 02:00 ICT) |
+| **Silver** | Bảng Iceberg Order Events & Orders (+ View che PII) | Lịch sử chuyển trạng thái và trạng thái hiện tại của từng đơn | Không giới hạn (nén file hằng ngày) |
+| **Dimensions** | Các bảng danh mục (Shop, Tỉnh thành, Gói dịch vụ) | Danh mục đa shop, tỉnh/vùng Bắc–Trung–Nam và ngưỡng SLA | Đồng bộ chống trùng |
+| **Gold** | Các bảng KPI tổng hợp (Giao hàng, Shop, Tuyến) | Chỉ số KPI & tỷ lệ đạt SLA theo ngày, shop, tuyến (0 PII) | Không giới hạn (nén file hằng ngày) |
+| **Serving** | Bảng Amazon DynamoDB Orders | Tra cứu nhanh 1 đơn hàng dưới 15ms theo mã đơn | Không giới hạn |
 
-| Tiêu chí so sánh | Gateway VPC Endpoint | Interface VPC Endpoint (AWS PrivateLink) |
+---
+
+### 3. Phụ thuộc giữa 5 Stack AWS CDK
+
+Hạ tầng được đóng gói bằng AWS CDK (Python) thành 5 stack, mặc định không dựng VPC/NAT Gateway vì dùng toàn bộ dịch vụ serverless, giúp giữ chi phí ước tính khoảng **~$40/tháng**:
+
+```text
+BaseStack (S3 Raw/Curated/AthenaResults, KMS CMK, DynamoDB Orders & Watchlist)
+├── IngestionStack   (API Gateway, WebhookReceiver, SQS FIFO + DLQ, Reconciler, MasterData, Secrets)
+├── ProcessingStack  (Processor Lambda, Processing DLQ, SQS Event Source Mapping)
+├── AnalyticsStack   (Glue Data Catalog, Athena v3 Workgroup)
+└── MonitoringStack  (CloudWatch Dashboard, 8 Alarms, SNS Alerts, Monthly Budget)
+```
+
+---
+
+### 4. Phân công 5 Module trong nhóm
+
+| Module | Phụ trách | Phạm vi công việc |
 |---|---|---|
-| **Cơ chế hoạt động** | Cấu hình tuyến đường (Route) trong Route Table của VPC | Tạo Elastic Network Interface (ENI) với IP riêng trong Subnet |
-| **Giao thức phân giải** | Tiền tố dịch vụ (Prefix List: `pl-xxxx`) | Phân giải tên miền qua Private DNS |
-| **Phạm vi hỗ trợ** | Chỉ các tài nguyên nằm trực tiếp bên trong VPC | Hỗ trợ cả tài nguyên trong VPC, VPC khác (Peering), và **On-Premises** |
-| **Chi phí vận hành** | **Miễn phí hoàn toàn** (Zero Cost) | Tính phí theo giờ sử dụng ENI và dung lượng GB truyền tải |
-| **Dịch vụ hỗ trợ** | Amazon S3 và Amazon DynamoDB | Hầu hết các dịch vụ AWS và ứng dụng đối tác |
-
----
-
-### 3. Tổng quan về Kịch bản Thực hành trong Workshop
-
-Bài workshop này tập trung hiện thực hóa mô hình **truy cập Hybrid an toàn vào Amazon S3** bằng cách kết hợp cả hai loại VPC Endpoint trong một môi trường mạng doanh nghiệp mô phỏng gồm 2 VPC:
-
-1. **VPC Cloud (Đại diện cho Hạ tầng Đám mây AWS):**
-   * Chứa các tài nguyên đám mây nội bộ (máy chủ EC2 trong Private Subnet).
-   * Triển khai **Gateway VPC Endpoint** để các ứng dụng nội bộ đọc/ghi dữ liệu vào Amazon S3 với tốc độ tối đa, độ trễ thấp và hoàn toàn miễn phí mà không cần mở cổng ra ngoài Internet.
-2. **VPC On-Premise (Mô phỏng Trung tâm Dữ liệu Doanh nghiệp):**
-   * Mô phỏng hệ thống mạng tại trụ sở hoặc chi nhánh của doanh nghiệp (On-premises Datacenter/Factory).
-   * Sử dụng máy chủ ảo chạy phần mềm **StrongSwan IPsec VPN** kết nối tới **AWS Transit Gateway** để thiết lập đường truyền VPN Site-to-Site mã hóa an toàn.
-   * Triển khai **Interface VPC Endpoint (AWS PrivateLink)** để các máy chủ tại trung tâm dữ liệu on-premises có thể truy vấn và truyền dữ liệu trực tiếp vào Amazon S3 trên Cloud thông qua dải địa chỉ IP riêng nội bộ (Private IP).
-
-![Sơ đồ kiến trúc tổng quan Workshop VPC Endpoint](/images/5-Workshop/5.1-Workshop-overview/diagram1.png)
-
----
-
-### 4. Mối liên hệ thực tiễn với Dự án Nền tảng Dữ liệu GHN
-
-Kiến thức thực hành từ bài workshop này đóng vai trò nền tảng khi thiết kế và vận hành các hệ thống dữ liệu phân tán quy mô lớn như **GHN Logistics Analytics Platform**:
-* **Bảo vệ luồng dữ liệu nhạy cảm:** Vận đơn và thông tin khách hàng lưu trữ trong các S3 Bucket (`raw`, `bronze`, `silver`) được cô lập ở mức mạng; việc truy xuất chỉ được phép thực hiện từ các Subnet nội bộ thông qua VPC Endpoint.
-* **Tối ưu hóa chi phí truyền tải:** Việc sử dụng Gateway Endpoint cho S3 và DynamoDB giúp hệ thống tiết kiệm hàng trăm USD chi phí băng thông NAT Gateway mỗi tháng khi xử lý lượng lớn dữ liệu micro-batch.
-* **Chống rò rỉ dữ liệu (Data Exfiltration Prevention):** Thông qua tính năng **VPC Endpoint Policies**, quản trị viên có thể thiết lập các chính sách nghiêm ngặt, chỉ cho phép luồng dữ liệu truy cập vào đúng các Bucket được chỉ định của doanh nghiệp, ngăn chặn hoàn toàn nguy cơ nhân viên hoặc mã độc đẩy dữ liệu ra các S3 Bucket cá nhân bên ngoài.
+| **1. Ingestion, Webhook & Đối soát** | Member 1 | API Gateway/Local Receiver, S3 Raw, Watchlist, Reconciler dùng Fencing Lease |
+| **2. Real-Time Serving & State Machine** | Member 2 | SQS FIFO Consumer, Lambda Processor, Máy trạng thái hai cấp trên DynamoDB |
+| **3. Data Lakehouse & Apache Iceberg** | Member 3 | Bronze → Staging → Silver → Gold bằng SQL MERGE, Step Functions tự động hóa |
+| **4. Bảo mật dữ liệu & Tuân thủ** | Member 4 | KMS CMK, View che mờ PII, quét rò rỉ PII tự động, xóa dữ liệu cá nhân (Luật 91/2025/QH15) |
+| **5. QA, Chaos Testing & BI Analytics** | Member 5 | Bộ giả lập 10k đơn, 6 kịch bản Chaos Test (TC-01 → TC-06), Đối soát 3 lớp, 7 KPI QuickSight |

@@ -1,15 +1,17 @@
 ---
 title: "AWS Glue vs AWS Lambda - Which One Fits Your ETL Workload?"
 date: 2026-10-28
-weight: 2
+weight: 3
 chapter: false
-pre: " <b> 3.2. </b> "
+pre: " <b> 3.3. </b> "
 ---
 
 
-* **Author:** HelloWorld Group
+* **Author:** Nguyen Dinh Tan Loc (HelloWorld Group)
 * **Publication Date:** 28/10/2026
 * **Community Forum:** [AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2319155848849374/)
+
+![AWS Glue vs AWS Lambda](/images/3-BlogsPosted/blog2.png)
 
 ---
 

@@ -1,15 +1,17 @@
 ---
 title: "AWS Glue - ETL for Beginners"
 date: 2026-10-20
-weight: 1
+weight: 2
 chapter: false
-pre: " <b> 3.1. </b> "
+pre: " <b> 3.2. </b> "
 ---
 
 
-* **Author:** HelloWorld Group
+* **Author:** Nguyen Dinh Tan Loc (HelloWorld Group)
 * **Publication Date:** 20/10/2026
 * **Community Forum:** [AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2310454073052885/)
+
+![AWS Glue - ETL for Beginners](/images/3-BlogsPosted/blog1.png)
 
 ---
 

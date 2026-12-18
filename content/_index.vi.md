@@ -7,23 +7,23 @@ chapter: false
 
 # Báo cáo thực tập
 ### Thông tin sinh viên:
-&emsp; **Họ và tên:** Đinh Hoàng Phương
+&emsp; **Họ và tên:** Nguyễn Vũ Minh
 
-&emsp; **Số điện thoại:** 0346295559
+&emsp; **Số điện thoại:** 0399517574
 
-&emsp; **Email:** phuongdinhhoang18@gmail.com
+&emsp; **Email:** nguyenminh2005vg@gmail.com
 
 &emsp; **Trường:** Đại học Công nghệ Kỹ thuật TP.HCM
 
 &emsp; **Ngành:** Kỹ thuật dữ liệu
 
-&emsp; **Lớp:** 23133059
+&emsp; **Lớp:** 23133C
 
-&emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
+&emsp; **Công ty thực tập:** Amazon Web Services Vietnam
 
 &emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Thời gian thực tập:** Từ ngày 1/10/2026 đến ngày 31/12/2026
+&emsp; **Thời gian thực tập:** Từ ngày 1/10/2026 đến ngày 20/12/2026
 
 ![Ảnh đại diện của bạn](/images/avatar.png)
 

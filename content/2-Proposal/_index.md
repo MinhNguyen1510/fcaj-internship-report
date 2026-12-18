@@ -9,7 +9,7 @@ pre: " <b> 2. </b> "
 ## Project: Logistics Data Platform for GHN (GHN Logistics Analytics Platform)
 
 * **Project Team:** HelloWorld Group
-* **Lead Engineer (Member 2):** Dinh Hoang Phuong (Data Engineering / Real-time Serving & State Machine)
+* **Lead Engineer (Member 2):** Nguyen Vu Minh (Data Engineering / Real-time Serving & State Machine)
 * **System Role:** Enterprise Merchant Data Platform integrating directly with Giao Hang Nhanh (GHN) carrier logistics services
 * **Status:** Architecture finalized, comprehensive test suite passing, ready for deployment
 

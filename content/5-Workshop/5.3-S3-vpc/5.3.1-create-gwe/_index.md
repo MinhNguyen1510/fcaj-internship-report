@@ -1,40 +1,35 @@
 ---
-title : "Create a gateway endpoint"
-date : 2024-01-01 
-weight : 1
-chapter : false
-pre : " <b> 5.3.1 </b> "
+title: "Webhook Receiver, S3 Raw & SQS FIFO"
+date: 2026-11-15
+weight: 1
+chapter: false
+pre: " <b> 5.3.1. </b> "
 ---
 
-1. Open the [Amazon VPC console](https://us-east-1.console.aws.amazon.com/vpc/home?region=us-east-1#Home:)
-2. In the navigation pane, choose **Endpoints**, then click **Create Endpoint**:
+### 1. Webhook-First Ingestion
 
-{{% notice note %}}
-You will see **6 existing VPC endpoints** that support **AWS Systems Manager (SSM)**. These endpoints were deployed automatically by the **CloudFormation Templates** for this workshop.
-{{% /notice %}}
+Instead of continuously polling external APIs, the platform exposes an HTTPS endpoint (API Gateway on AWS or a local HTTP receiver) to receive real-time callbacks from GHN:
+* **Authentication:** Verifies incoming requests using **HMAC signature** or a shared callback token.
+* **Raw Backup:** Saves the exact original JSON payload to **S3 Raw** for auditing and replay.
+* **Watchlist Registration:** Records new order codes in DynamoDB Watchlist so open orders can be reconciled later if a webhook is dropped.
+* **Ordered Queueing:** Sends events into **SQS FIFO** grouped by order code so events for the same order are processed strictly in order while different orders scale in parallel.
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/endpoints.png)
+---
 
-3. In the Create endpoint console:
-+ Specify name of the endpoint: ```s3-gwe```
-+ In service category, choose **AWS services**
+### 2. Daily Reconciliation
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/create-s3-gwe1.png)
+At **03:00 ICT** daily, EventBridge triggers the **Reconciler** Lambda to scan open orders in the watchlist:
+* Acquires a distributed **Fencing Lease** to prevent concurrent workers from overwriting each other.
+* Fetches the latest order detail from the GHN API, compares the business hash against DynamoDB Orders, and pushes any missing events back into **SQS FIFO**.
 
-+ In **Services**, type ```s3``` in the search box and choose the service with type **gateway**
+---
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/services.png)
+### 3. Quick Local Walkthrough
 
-+ For VPC, select **VPC Cloud** from the drop-down.
-+ For **Configure route tables**, select the route table that is already associated with **two subnets** (note: this is not the main route table for the VPC, but a second route table created by CloudFormation).
+```bash
+# Run an automated smoke test (Fake Webhook -> SQS FIFO -> Processor -> DynamoDB + MinIO Bronze)
+python3 scripts/smoke_local_pipeline.py --status delivered --minio
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/vpc.png)
-
-+ **For Policy**, leave the default option, **Full Access**, to allow full access to the service. You will deploy **a VPC endpoint policy** in a later lab module to demonstrate restricting access to **S3 buckets** based on policies.
-
-![endpoint](/images/5-Workshop/5.3-S3-vpc/policy.png)
-
-+ Do not add a tag to the VPC endpoint at this time.
-+ Click **Create endpoint**, then click x after receiving a successful creation message.
-
-![endpoint](/images/5-Workshop/5.3-S3-vpc/complete.png)
+# Or test via a local HTTP receiver + ngrok tunnel
+python3 scripts/serve_webhook_local.py
+```

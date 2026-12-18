@@ -1,18 +1,12 @@
 ---
-title : "Access S3 from VPC"
-date : 2024-01-01
-weight : 3
-chapter : false
-pre : " <b> 5.3. </b> "
+title: "Real-Time Ingestion & Serving Layer"
+date: 2026-11-15
+weight: 3
+chapter: false
+pre: " <b> 5.3. </b> "
 ---
 
-#### Using Gateway endpoint
+This section covers the first half of the data pipeline (**Ingestion** and **Real-Time Serving**), responsible for receiving GHN delivery webhooks, preserving raw payloads, guaranteeing per-order ordering via **SQS FIFO**, and maintaining up-to-date order states in **Amazon DynamoDB**.
 
-In this section, you will create **a Gateway eendpoint** to access **Amazon S3** from **an EC2 instance**. **The Gateway endpoint** will allow upload an object to S3 buckets without using **the Public Internet**. To create an endpoint, you must specify the VPC in which you want to create the endpoint, and the service (in this case, S3) to which you want to establish the connection.
-
-![overview](/images/5-Workshop/5.3-S3-vpc/diagram2.png)
-
-#### Content
-
-- [Create gateway endpoint](3.1-create-gwe/)
-- [Test gateway endpoint](3.2-test-gwe/)
+1. [5.3.1 Webhook Receiver, S3 Raw & SQS FIFO](5.3.1-create-gwe/)
+2. [5.3.2 Lambda Processor & Two-Level State Machine](5.3.2-test-gwe/)

@@ -10,30 +10,30 @@ Trang này ghi nhận các đóng góp ý kiến và phản hồi cá nhân về
 
 ### Đánh giá chung
 
-**1. Môi trường làm việc**  
-Môi trường làm việc rất thân thiện và cởi mở. Các thành viên trong FCAJ luôn sẵn sàng hỗ trợ khi mình gặp khó khăn, kể cả ngoài giờ làm việc. Không gian làm việc gọn gàng, thoải mái, giúp mình tập trung tốt hơn. Tuy nhiên, mình nghĩ có thể bổ sung thêm một số buổi giao lưu hoặc team bonding để mọi người hiểu nhau hơn.
+**1. Môi trường học tập & làm việc**  
+Môi trường tại chương trình **First Cloud AI Journey (FCAJ)** rất cởi mở, thân thiện và thực tế. Các anh chị Mentor và thành viên trong nhóm luôn sẵn sàng hỗ trợ khi mình gặp vướng mắc kỹ thuật, kể cả ngoài giờ. Cách tổ chức rõ ràng giúp mình dễ dàng tập trung vừa học kiến thức AWS vừa hoàn thiện phần việc trong dự án nhóm.
 
-**2. Sự hỗ trợ của mentor / team admin**  
-Mentor hướng dẫn rất chi tiết, giải thích rõ ràng khi mình chưa hiểu và luôn khuyến khích mình đặt câu hỏi. Team admin hỗ trợ các thủ tục, tài liệu và tạo điều kiện để mình làm việc thuận lợi. Mình đánh giá cao việc mentor cho phép mình thử và tự xử lý vấn đề thay vì chỉ đưa đáp án.
+**2. Sự hỗ trợ của Mentor & Ban tổ chức**  
+Mentor hướng dẫn rất sát sao, giải thích dễ hiểu khi mình gặp chỗ chưa rõ và luôn khuyến khích đặt câu hỏi. Điều mình thích nhất là Mentor định hướng để mình tự tìm nguyên nhân lỗi và tự kiểm chứng giải pháp thay vì chỉ đưa sẵn đáp án. Đội ngũ Admin cũng hỗ trợ nhanh chóng về tài liệu và quy trình để mọi thứ diễn ra suôn sẻ.
 
-**3. Sự phù hợp giữa công việc và chuyên ngành học**  
-Công việc mình được giao phù hợp với kiến thức mình đã học ở trường, đồng thời mở rộng thêm những mảng mới mà mình chưa từng được tiếp cận. Nhờ vậy, mình vừa củng cố kiến thức nền tảng, vừa học thêm kỹ năng thực tế.
+**3. Sự phù hợp giữa công việc và chuyên ngành**  
+Công việc được giao ở mảng **Data Engineering, QA, Chaos Testing và BI** rất sát với chuyên ngành của mình. Nhờ đó, mình kết nối được kiến thức nền tảng ở trường (cơ sở dữ liệu, SQL, Python, kiểm thử) với cách vận hành và kiểm tra chất lượng một hệ thống dữ liệu thực tế trên AWS.
 
 **4. Cơ hội học hỏi & phát triển kỹ năng**  
-Trong quá trình thực tập, mình học được nhiều kỹ năng mới như sử dụng công cụ quản lý dự án, kỹ năng làm việc nhóm, và cả cách giao tiếp chuyên nghiệp trong môi trường công ty. Mentor cũng chia sẻ nhiều kinh nghiệm thực tế giúp mình định hướng tốt hơn cho sự nghiệp.
+Qua 12 tuần học tập và làm dự án nhóm, mình tiến bộ rõ rệt cả về kỹ thuật (dịch vụ dữ liệu AWS, kiểm thử tự động, giả lập lỗi chịu tải, thiết kế dashboard QuickSight) lẫn kỹ năng mềm như viết tài liệu kỹ thuật rõ ràng, quản lý tiến độ và phối hợp liên thông giữa các vai trò.
 
 **5. Văn hóa & tinh thần đồng đội**  
-Văn hóa công ty rất tích cực: mọi người tôn trọng lẫn nhau, làm việc nghiêm túc nhưng vẫn vui vẻ. Khi có dự án gấp, mọi người cùng nhau cố gắng, hỗ trợ không phân biệt vị trí. Điều này giúp mình cảm thấy mình là một phần của tập thể, dù chỉ là thực tập sinh.
+Mọi người trong nhóm luôn tôn trọng lẫn nhau, làm việc nghiêm túc nhưng giữ không khí thoải mái. Trong những giai đoạn chạy nước rút hoàn thiện dự án, các thành viên phụ trách từng mảng (thu thập, xử lý, lưu trữ, kiểm thử & BI) trao đổi thẳng thắn và hỗ trợ nhau rất nhiệt tình để kịp tiến độ chung.
 
-**6. Chính sách / phúc lợi cho thực tập sinh**  
-Công ty có hỗ trợ phụ cấp thực tập và tạo điều kiện về thời gian linh hoạt khi cần thiết. Ngoài ra, việc được tham gia các buổi đào tạo nội bộ là một điểm cộng lớn.
+**6. Chính sách & hỗ trợ từ chương trình**  
+Chương trình sắp xếp thời gian linh hoạt theo lịch học ở trường, đồng thời cung cấp lộ trình học rõ ràng, nhiều buổi chia sẻ kỹ thuật thực tế và sự đồng hành sát sao của các anh chị Mentor giàu kinh nghiệm.
 
 ---
 
 ### Một số câu hỏi khác
 
 * **Điều bạn hài lòng nhất trong thời gian thực tập?**  
-  Cơ hội được tiếp cận và trực tiếp triển khai các dịch vụ Cloud AWS thực chiến (DynamoDB, SQS FIFO, Lambda, Athena Iceberg v2) trong bài toán phân tích giao vận thực tế, cùng sự hướng dẫn tận tâm và cởi mở từ các anh chị Mentor.
+  Cơ hội được trực tiếp đảm nhận vai trò **Member 5 (QA, Chaos Testing & BI)** trong dự án phân tích giao vận trên AWS — từ việc xây dựng bộ giả lập tải 10.000 sự kiện và 6 kịch bản Chaos Test (lệch giờ, sai thứ tự), giữ bộ kiểm thử tự động đạt 69/69 test cases, cho đến thiết kế dashboard 7 KPI trên **Amazon QuickSight** — cùng sự đồng hành nhiệt tình từ Mentor và các bạn trong nhóm.
 
 * **Điều bạn nghĩ công ty cần cải thiện cho các thực tập sinh sau?**  
   Có thể tăng cường thêm các buổi sinh hoạt chung, giao lưu chuyên đề giữa các nhóm thực tập sinh để mở rộng kết nối và học hỏi chéo các kỹ năng khác nhau.
@@ -45,11 +45,11 @@ Công ty có hỗ trợ phụ cấp thực tập và tạo điều kiện về t
 
 ### Đề xuất & mong muốn
 
-* **Đề xuất cải thiện trải nghiệm thực tập:**  
-  Tổ chức thêm các phiên trao đổi chuyên sâu (deep-dive sessions) về tối ưu hóa chi phí và kiến trúc hệ thống thực tế trên AWS.
+* **Đề xuất cải thiện trải nghiệm chương trình:**  
+  Bổ sung thêm một số buổi chia sẻ thực hành về kiểm soát chi phí AWS, viết kiểm thử tự động / Chaos Testing cho luồng dữ liệu và kinh nghiệm thiết kế dashboard trên QuickSight để các khóa sau áp dụng ngay vào dự án nhóm.
 
-* **Mong muốn tiếp tục chương trình:**  
-  Rất mong muốn tiếp tục gắn bó, đồng hành và tham gia đóng góp cho các hoạt động cộng đồng công nghệ của FCAJ trong tương lai.
+* **Mong muốn tiếp tục đồng hành cùng cộng đồng:**  
+  Mình mong muốn tiếp tục gắn bó với cộng đồng **First Cloud AI Journey (FCAJ)**, tiếp tục trau dồi chuyên môn AWS Data Engineering và sẵn sàng chia sẻ lại kinh nghiệm cho các bạn khóa sau khi có cơ hội.
 
 * **Góp ý khác:**  
-  Xin gửi lời cảm ơn chân thành đến toàn thể ban tổ chức FCAJ, các anh chị Mentor và Admin đã luôn nhiệt tình hỗ trợ em trong suốt 12 tuần thực tập vừa qua.
+  Xin gửi lời cảm ơn chân thành đến ban tổ chức FCAJ, các anh chị Mentor, Admin và các bạn trong nhóm đã luôn nhiệt tình hỗ trợ mình suốt 12 tuần vừa qua.

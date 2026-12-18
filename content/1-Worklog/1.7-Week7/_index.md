@@ -1,38 +1,29 @@
 ---
 title: "Week 7 Worklog"
-date: 2026-11-20
+date: 2026-11-14
 weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
 
-### Week 7 Objectives:
+### Week 7 Summary
 
-* Master serverless **Batch ETL Processing** architectures using **AWS Glue ETL**.
-* Understand how AWS Glue abstracts and manages **Apache Spark** via **DPUs (Data Processing Units)**.
-* Contrast the AWS-native **DynamicFrame** construct with the standard **Apache Spark DataFrame**.
-* Overcome the classic Big Data challenge: **Small Files Problem** on Amazon S3 using `.coalesce()` and `.repartition()`.
-* Learn incremental pipeline processing using **AWS Glue Job Bookmarks**.
-* Explore modern Lakehouse open table standards: **Apache Iceberg** integration with AWS Glue.
-* Set up a local **PySpark** environment on a personal machine to write and debug ETL jobs without cloud infrastructure expenses.
+This week focused on **Amazon Redshift Serverless**—AWS's cloud Data Warehouse for fast reporting SQL. I skipped complex cluster administration and focused on designing simple **Fact & Dimension** tables, loading data from S3 with `COPY`, and connecting a dashboard.
 
 ---
 
-### Core Learning Topics & Research Modules This Week:
+### What I Learned & Practiced (Tue – Wed – Thu)
 
-| Day | Focus Area | Detailed Study Topics & Core Keywords | Recommended Resources & Study Tools |
+| Day | Topic | What I Learned | Hands-on Practice |
 | :---: | :--- | :--- | :--- |
-| **Fri** | **AWS Glue ETL & DPU Mechanics** | • **Serverless Spark Runtime:** Fully managed Spark execution with automated warmup and autoscaling.<br>• **DPU (Data Processing Unit):** Compute sizing abstraction where 1 DPU = 4 vCPUs and 16 GB memory.<br>• **Worker Types:** G.1X (1 DPU), G.2X (2 DPUs for memory-intensive/ML workloads), G.4X / G.8X, Standard (legacy).<br>• **Billing Model:** Charged per DPU-hour billed down to the exact second. | • [AWS Glue ETL Architecture](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl.html)<br>• [AWS Glue Worker Types Guide](https://docs.aws.amazon.com/glue/latest/dg/add-job.html#worker-types) |
-| **Sat** | **Spark DataFrames vs Glue DynamicFrames** | • **Spark DataFrame:** Requires strict, predefined schema contracts; crashes when encountering schema anomalies.<br>• **Glue DynamicFrame:** Schema-flexible construct handling ambiguous types (DynamicRecord).<br>• **Native Transforms:** `ResolveChoice` (resolving divergent data types), `DropNullFields`, `ApplyMapping` (declarative type casting and column renaming). | • [Working with DynamicFrames](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-crawler-pyspark-extensions-dynamic-frame.html)<br>• Interoperability: `toDF()` and `fromDF()` methods |
-| **Mon** | **Incremental Loading with Job Bookmarks** | • **Job Bookmarks Explained:** State-tracking mechanism enabling Glue to remember S3 files processed in prior executions.<br>• **Configuration States:** *Enable* (processes only newly uploaded files), *Disable* (re-reads entire directory), *Pause* (freezes bookmark state).<br>• **Practical Value:** Constructing daily incremental batch loaders without duplicate ingestion or manual tracking tables. | • [Tracking Processed Data with Bookmarks](https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html)<br>• Requirements for bookmark tracking on S3 object keys |
-| **Tue** | **Small Files Problem & Partition Sizing** | • **The Small Files Challenge:** Ingestion generating thousands of tiny kilobyte-sized files on S3, causing severe I/O degradation during Spark and Athena reads.<br>• **Remediation Techniques:**<br>&emsp; + Using `.coalesce(n)` or `.repartition(n)` prior to writing.<br>&emsp; + Applying `groupFiles: "inPartition"` in Glue to merge small files into optimal reader partitions.<br>• **Writing Curated Data:** Exporting Snappy-compressed Parquet with logical partition columns. | • [Mitigating Small Files on AWS Glue](https://aws.amazon.com/blogs/big-data/load-data-into-amazon-s3-using-aws-glue-and-mitigate-the-small-file-problem/)<br>• [Spark Coalesce vs Repartition Deep Dive](https://spark.apache.org/docs/latest/api/python/) |
-| **Wed** | **Local PySpark Practice (No Cloud Account)** | • **Local Setup:** Installing Java JDK 11/17 and PySpark via `pip install pyspark`.<br>• **Hands-on Scripting:**<br>&emsp; + Initializing `SparkSession.builder.appName("LocalETL").getOrCreate()`.<br>&emsp; + Reading raw CSV, dropping null records, formatting timestamps, and computing aggregations.<br>&emsp; + Writing partitioned output to local disk: `.write.partitionBy("year").parquet(...)`. | • [PySpark Getting Started](https://spark.apache.org/docs/latest/api/python/getting_started/index.html)<br>• Hands-on: Building an end-to-end local PySpark ETL script |
-| **Thu** | **Modern Lakehouse: Apache Iceberg & Synthesis** | • **Apache Iceberg Overview:** High-performance open table format enabling database ACID guarantees, time-travel audits, and in-place schema evolution on S3.<br>• **AWS Integration:** Native Iceberg read/write support across Glue, Athena, and EMR.<br>• Synthesize best practices for optimizing AWS Glue ETL runtimes and memory allocations. | • [Using Apache Iceberg with AWS Glue](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-format-iceberg.html) |
+| **Tue (10/11)** | **Amazon Redshift Serverless Basics** | • **What a Data Warehouse is:** A database optimized for summarizing millions of rows quickly for business reports.<br>• **Why Serverless:** **Redshift Serverless** turns on when queries run and pauses automatically when idle, so there are no 24/7 servers to manage. | • Created a **Redshift Serverless** workgroup with a daily usage limit and ran test SQL in **Query Editor v2**.<br>• [Amazon Redshift Serverless Guide](https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-serverless.html) |
+| **Wed (11/11)<br>*(Office)*** | **Reporting Tables & Loading from S3 (`COPY`)** | • **Fact & Dimension Tables:** **Fact tables** hold numbers (sales, quantities); **Dimension tables** hold context (customer, product, date).<br>• **Loading Data with `COPY`:** Never insert bulk rows one by one—`COPY` loads Parquet/CSV files from S3 in parallel in seconds.<br>• **Sort Keys:** Sorting by date lets Redshift skip unrelated data blocks. | • Created a simple Star Schema (`dim_customer`, `dim_product`, `fact_orders`) and loaded Gold Parquet files from S3 using `COPY`.<br>• [Using COPY in Amazon Redshift](https://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html) |
+| **Thu (12/11)** | **Connecting Dashboards & Cleanup** | • **BI Visualization:** Connecting **Amazon QuickSight** (or local Metabase) to Athena/Redshift to build KPI charts.<br>• **Athena vs Redshift:** Use Athena for quick SQL checks on S3; use Redshift when many dashboard users need fast, consistent reports.<br>• **Cleanup:** Deleted the Redshift Serverless workgroup and namespace after finishing. | • Built a 3-chart KPI view on Gold data, then deleted the Redshift Serverless workgroup/namespace.<br>• [Amazon QuickSight Guide](https://docs.aws.amazon.com/quicksight/latest/user/welcome.html) |
 
 ---
 
-### Target Outcomes & Competency Checklist:
+### Key Takeaways
 
-1. **ETL Pipeline Fluency:** Master the sequential progression: Extract (from S3/Databases) -> Transform (cleaning, casting, aggregations) -> Load (partitioned Parquet into Curated Zone).
-2. **Big Data Problem Solving:** Understand the performance penalties of small files and know how to calibrate output file counts.
-3. **PySpark Coding Skills:** Confidently write idiomatic PySpark code for scalable data transformation.
+1. **Redshift Serverless** lets you run a fast Data Warehouse without managing 24/7 server clusters.
+2. Always use **`COPY`** to load bulk data from S3 into **Fact & Dimension** tables.
+3. Choose **Athena** for occasional exploration on S3, and **Redshift** for frequent business dashboards.

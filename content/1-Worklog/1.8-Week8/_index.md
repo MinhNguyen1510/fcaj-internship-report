@@ -1,37 +1,29 @@
 ---
 title: "Week 8 Worklog"
-date: 2026-11-27
+date: 2026-11-21
 weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-### Week 8 Objectives:
+### Week 8 Summary
 
-* Master **Cloud Data Warehousing** architectures using **Amazon Redshift** and **Amazon Redshift Serverless**.
-* Understand **Massively Parallel Processing (MPP)** compute topology and columnar physical storage engines.
-* Learn dimensional data modeling: **Star Schemas** vs **Snowflake Schemas** with Fact and Dimension tables.
-* Master Redshift performance tuning via **Distribution Styles (AUTO, EVEN, KEY, ALL)** and **Sort Keys (Compound, Interleaved)**.
-* Learn high-throughput bulk ingestion via the **`COPY` command from Amazon S3** and federated lake querying with **Redshift Spectrum**.
-* Practice dimensional modeling and analytical SQL locally using **PostgreSQL** without cloud billing.
+This week focused on **automating multi-step data pipelines** using **AWS Step Functions**. Instead of spending days setting up heavy Apache Airflow servers, I built a clean Step Functions workflow with automatic retries and alerts, and learned when teams choose Airflow/MWAA.
 
 ---
 
-### Core Learning Topics & Research Modules This Week:
+### What I Learned & Practiced (Tue – Thu – Sat)
 
-| Day | Focus Area | Detailed Study Topics & Core Keywords | Recommended Resources & Study Tools |
+| Day | Topic | What I Learned | Hands-on Practice |
 | :---: | :--- | :--- | :--- |
-| **Fri** | **Amazon Redshift Architecture & MPP** | • **OLAP vs OLTP Paradigms:** Distinct workloads between analytical reporting (read-heavy, complex scans) and transactional engines (row-oriented, concurrent writes).<br>• **MPP Compute Grid:** Horizontally distributed query execution across dedicated cluster nodes.<br>• **Leader Node vs Compute Slices:** The Leader node parses queries, compiles C++ execution plans, and dispatches tasks to Compute Node **Slices**.<br>• **Redshift Serverless:** Automated provisioning and dynamic scaling metered in Redshift Processing Units (RPUs). | • [Amazon Redshift Database Developer Guide](https://docs.aws.amazon.com/redshift/latest/dg/welcome.html)<br>• [Redshift Architecture Overview](https://docs.aws.amazon.com/redshift/latest/dg/c_high_level_system_architecture.html) |
-| **Sat** | **Dimensional Data Modeling** | • **Fact Tables:** Storing quantitative transactional measurements (revenue, quantities, duration).<br>• **Dimension Tables:** Contextual descriptive entities (customers, products, geographies, dates).<br>• **Star vs Snowflake Schemas:** Star schemas favor denormalization for faster joins, making them the preferred model for Redshift.<br>• **Slowly Changing Dimensions (SCD):** Implementing SCD Type 1 (overwrite) vs SCD Type 2 (historical versioning with effective date ranges). | • [Kimball Group Dimensional Modeling Techniques](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/)<br>• [Star Schema Design on Redshift](https://docs.aws.amazon.com/redshift/latest/dg/c_designing-tables-best-practices.html) |
-| **Mon** | **Table Distribution Styles** | • **Data Skew Bottleneck:** Unbalanced row distribution overloading specific compute slices while others sit idle.<br>• **4 Distribution Styles:**<br>&emsp; + **AUTO:** Managed automated allocation (starts as ALL, transitions to EVEN as tables expand).<br>&emsp; + **EVEN:** Round-robin slice distribution (ideal for tables with no clear join keys).<br>&emsp; + **KEY:** Matching hash values co-located on identical slices (eliminates network shuffle during joins).<br>&emsp; + **ALL:** Full table replicated to all nodes (best for small dimensions under 3-5M rows). | • [Choosing a Distribution Style](https://docs.aws.amazon.com/redshift/latest/dg/t_Distributing_data.html)<br>• Video: Deep Dive into Redshift Distribution & Sort Keys |
-| **Tue** | **Sort Keys & Zone Maps Optimization** | • **Zone Maps Architecture:** Metadata maintaining MIN and MAX values for every 1 MB disk block.<br>• **I/O Elimination:** Queries filtering with `WHERE sale_date = '2026-11-02'` skip scanning millions of non-qualifying disk blocks.<br>• **Compound vs Interleaved Sort Keys:** Compound keys favor queries following prefix column order; Interleaved keys treat every designated column with equal weighting. | • [Choosing Sort Keys on Redshift](https://docs.aws.amazon.com/redshift/latest/dg/t_Sorting_data.html)<br>• [Table Design Best Practices Guide](https://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-tables.html) |
-| **Wed** | **High-Throughput Loading & Spectrum** | • **Why Multi-row INSERTs are Forbidden:** `INSERT` statements pass serially through the Leader node.<br>• **The `COPY` Command:** Parallelized bulk data loading directly from S3 partitions into all Redshift slices simultaneously.<br>• **Redshift Spectrum:** Querying exabytes of Parquet files residing on S3 directly using standard SQL without disk ingestion. | • [Using the COPY Command in Redshift](https://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html)<br>• [Amazon Redshift Spectrum Getting Started](https://docs.aws.amazon.com/redshift/latest/dg/c-getting-started-using-spectrum.html) |
-| **Thu** | **Local Modeling Practice & Synthesis** | • Run **PostgreSQL** locally (or via Docker) as a local SQL modeling workbench.<br>• Author SQL DDL scripts creating `dim_customer`, `dim_product`, `dim_date`, and `fact_orders`.<br>• Load sample datasets and write analytical SQL aggregations using `ROW_NUMBER()`, `DENSE_RANK()`, and windowed metrics. | • [PostgreSQL Official Documentation](https://www.postgresql.org/docs/)<br>• Practice: Dimensional modeling scripts and analytical queries |
+| **Tue (17/11)** | **AWS Step Functions Basics** | • **What Step Functions does:** A visual flowchart that runs tasks in order—finish Glue Crawler, then run Glue ETL, then run an Athena check.<br>• **Direct Integrations:** Calls Glue, Athena, and SNS directly without writing extra Lambda wrapper code. | • Built a Step Functions workflow: Run Glue Crawler → Run Glue ETL Job → Run Athena validation query.<br>• [AWS Step Functions Guide](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html) |
+| **Thu (19/11)** | **Retries, Alerts & Scheduled Runs** | • **Handling Glitches:** Adding **Retry** rules (try again if a temporary error happens) and **Catch** rules (send an SNS email alert if it still fails).<br>• **Automatic Schedules:** Using **EventBridge** to run the pipeline automatically at a set time (e.g., daily at 2:00 AM). | • Added Retry + Catch → SNS email alerts, tested a simulated failure, and disabled the test schedule afterward.<br>• [Error Handling in Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html) |
+| **Sat (21/11)** | **Apache Airflow & MWAA Overview** | • **What Airflow is:** A popular Python-based scheduler where pipelines are written as step-by-step graphs (DAGs) that never loop.<br>• **Step Functions vs Airflow (MWAA):** **Step Functions** is serverless and great for AWS-native pipelines; **Airflow/MWAA** is useful for complex Python workflows across many external tools (note: MWAA costs ~200–300 USD/month, so I only reviewed its concepts). | • Compared Step Functions vs Airflow/MWAA in a quick decision note and verified no scheduled triggers remained active.<br>• [AWS Data Orchestration Overview](https://aws.amazon.com/what-is/data-orchestration/) |
 
 ---
 
-### Target Outcomes & Competency Checklist:
+### Key Takeaways
 
-1. **Data Warehouse Modeling Fluency:** Design optimal Star Schemas for business domain problems.
-2. **Redshift Performance Engineering:** Correctly apply DISTSTYLE and SORTKEY configurations to eliminate network shuffle and disk scanning overhead.
-3. **Hybrid Ingestion Competency:** Master parallel data loading using `COPY` and federated Lakehouse queries via Redshift Spectrum.
+1. **AWS Step Functions** is the fastest, lowest-cost way to automate Glue, Athena, and SNS workflows on AWS.
+2. Always include **Retry** and **Catch** alert steps so temporary network blips recover automatically and real errors notify you.
+3. Understand when to pick **Step Functions** (simple, serverless AWS) vs **Airflow/MWAA** (complex multi-tool Python workflows).

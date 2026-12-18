@@ -1,29 +1,34 @@
 ---
 title: "Workshop"
-date: 2024-01-01
+date: 2026-11-15
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
 
-
-## Secure Hybrid Access to S3 using VPC Endpoints
+## GHN Logistics Analytics Platform (Serverless Lakehouse on AWS)
 
 #### Overview
 
-**AWS PrivateLink** provides private connectivity to AWS services from VPCs and your on-premises networks, without exposing your traffic to the Public Internet.
+This workshop documents the end-to-end **GHN Logistics Analytics Platform**, a real-time order ingestion, serving, and analytical Lakehouse built on AWS using a **Webhook-first + SQS FIFO + DynamoDB + Serverless Apache Iceberg (Athena Engine v3 / Trino)** architecture.
 
-In this lab, you will learn how to create, configure, and test VPC endpoints that enable your workloads to reach AWS services without traversing the Public Internet.
+Each storage layer has a single, clear source of truth:
+* **S3 Raw:** Immutable backup of incoming webhook payloads, master data, reconciliation snapshots, and DLQ quarantine records.
+* **Amazon DynamoDB:** Sub-15ms single-order lookup, open-order reconciliation watchlist, and distributed fencing leases.
+* **Amazon SQS FIFO + DLQ:** Per-order event ordering, 5-minute deduplication, and zero silent drops via Dead-Letter Queues.
+* **Apache Iceberg Medallion (Bronze → Staging → Silver → Gold):** Standardized analytical tables enforcing a **Two-Level State Machine**, PII masking views, and 7 BI KPIs for **Amazon QuickSight**.
 
-You will create two types of endpoints to access Amazon S3: a Gateway VPC endpoint, and an Interface VPC endpoint. These two types of VPC endpoints offer different benefits depending on if you are accessing Amazon S3 from the cloud or your on-premises location
-+ **Gateway** - Create a gateway endpoint to send traffic to Amazon S3 or DynamoDB using private IP addresses.You route traffic from your VPC to the gateway endpoint using route tables.
-+ **Interface** - Create an interface endpoint to send traffic to endpoint services that use a Network Load Balancer to distribute traffic. Traffic destined for the endpoint service is resolved using DNS.
+#### Contents
 
-#### Content
-
-1. [Workshop overview](5.1-Workshop-overview)
-2. [Prerequiste](5.2-Prerequiste/)
-3. [Access S3 from VPC](5.3-S3-vpc/)
-4. [Access S3 from On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (Bonus)](5.5-Policy/)
-6. [Clean up](5.6-Cleanup/)
+1. [Workshop Overview & Architecture](5.1-Workshop-overview/)
+2. [Prerequisites & Local Environment Setup](5.2-Prerequiste/)
+3. [Real-Time Ingestion & Serving Layer](5.3-S3-vpc/)
+   * [5.3.1 Webhook Receiver, S3 Raw & SQS FIFO](5.3-S3-vpc/5.3.1-create-gwe/)
+   * [5.3.2 Lambda Processor & Two-Level State Machine](5.3-S3-vpc/5.3.2-test-gwe/)
+4. [Iceberg Lakehouse, Security, Chaos Testing & BI](5.4-S3-onprem/)
+   * [5.4.1 Bronze → Staging → Silver & Gold (Apache Iceberg)](5.4-S3-onprem/5.4.1-prepare/)
+   * [5.4.2 Data Security, PII Masking & Compliance](5.4-S3-onprem/5.4.2-create-interface-enpoint/)
+   * [5.4.3 Chaos Testing (TC-01 → TC-06) & 3-Layer Reconciliation](5.4-S3-onprem/5.4.3-test-endpoint/)
+   * [5.4.4 BI Analytics & 7 Core KPIs (Amazon QuickSight)](5.4-S3-onprem/5.4.4-dns-simulation/)
+5. [AWS CDK Deployment & Operations Runbook](5.5-Policy/)
+6. [Verification & Resource Cleanup](5.6-Cleanup/)

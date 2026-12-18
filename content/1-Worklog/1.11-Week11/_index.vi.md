@@ -1,34 +1,28 @@
 ---
 title: "Worklog Tuần 11"
-date: 2026-12-18
+date: 2026-12-12
 weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
 
-### Mục tiêu tuần 11:
+### Tóm tắt tuần 11
 
-* Hoàn thiện tích hợp hệ thống toàn diện cho bài Workshop nhóm (**GHN Logistics Analytics Platform**): Kết nối thông suốt từ Webhook Receiver -> SQS FIFO -> Lambda Processor -> DynamoDB & S3 Bronze Parquet -> Athena Iceberg Silver/Gold.
-* Tìm hiểu và áp dụng cơ chế mã hóa dữ liệu với **AWS Key Management Service (AWS KMS)** (mã hóa khi lưu trữ và khi truyền tải).
-* Thiết lập tiêu chuẩn kiểm định chất lượng dữ liệu (**Data Quality**) với **AWS Glue Data Quality** (ngôn ngữ quy tắc DQDL).
-* Nắm vững các nguyên tắc quản trị chi phí đám mây (**FinOps / Cloud Cost Optimization**) cho toàn bộ hạ tầng Data Platform của Workshop.
+Tuần này tập trung triển khai toàn bộ phần việc **Member 5 (QA, Chaos Testing & BI)** trong dự án nhóm **GHN Logistics Analytics Platform**: xây dựng bộ giả lập 10.000 đơn hàng, chạy bộ kiểm thử tự động **69/69 test cases** và **6 kịch bản Chaos Test (TC-01 → TC-06)**, đối soát 3 lớp và thiết kế Dashboard **Amazon QuickSight** với **7 KPI trọng tâm**.
 
 ---
 
-### Các đề mục công việc triển khai trong tuần:
+### Những gì đã thực hiện & kiểm chứng (Thứ 3 – Thứ 5 – Thứ 7)
 
-| Thứ | Chủ đề trọng tâm | Chi tiết nội dung công việc & Kế hoạch thực hiện | Sản phẩm / Kết quả đạt được |
+| Thứ | Cột mốc | Công việc đã làm | Thực hành & Tài liệu tham khảo |
 | :---: | :--- | :--- | :--- |
-| **Thứ 6** | **Tích hợp End-to-End Pipeline Workshop** | • Kết nối toàn bộ các module của 5 thành viên trong nhóm: Bắn webhook mô phỏng -> Message qua SQS FIFO -> Processor ghi vào DynamoDB và S3 Bronze -> Athena v3 MERGE cập nhật Iceberg Silver/Gold.<br>• Kiểm thử luồng dữ liệu thông suốt, đo lường độ trễ từ lúc nhận webhook tới khi dữ liệu sẵn sàng tra cứu (< 1 giây). | • Toàn bộ đường ống dữ liệu Workshop vận hành đồng bộ. |
-| **Thứ 7** | **Mã hóa dữ liệu với AWS KMS** | • **Mã hóa khi lưu trữ (Encryption at Rest):** Tìm hiểu SSE-S3 vs SSE-KMS (Customer Managed Keys - CMK); cấu hình mã hóa cho S3 Buckets và DynamoDB Table.<br>• **Mã hóa khi truyền tải (Encryption in Transit):** Bắt buộc giao thức HTTPS / TLS 1.2+ thông qua Bucket Policy với điều kiện `aws:SecureTransport = true`. | • [AWS KMS Developer Guide](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html)<br>• Cấu hình bảo mật mã hóa cho hệ thống. |
-| **Thứ 2** | **Kiểm định chất lượng dữ liệu (Data Quality)** | • **Khái niệm Data Quality:** Dữ liệu sai lệch, thiếu khuyết (Null) hoặc trùng lặp sẽ làm hỏng báo cáo BI.<br>• **AWS Glue Data Quality:** Sử dụng ngôn ngữ quy tắc DQDL (Data Quality Definition Language) để định nghĩa các assertion kiểm tra: `Completeness "order_code" = 1.0`, `IsUnique "event_id"`, `ColumnValues "shipping_fee" >= 0`.<br>• Tự động kích hoạt cảnh báo nếu điểm chất lượng dữ liệu dưới ngưỡng cho phép. | • [AWS Glue Data Quality Guide](https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html)<br>• Bộ quy tắc DQDL cho pipeline đơn hàng. |
-| **Thứ 3** | **Chiến lược FinOps & Tối ưu chi phí** | • **Giám sát ngân sách:** Thiết lập **AWS Budgets** gửi email cảnh báo khi chi phí vượt hạn mức dự tính.<br>• **Tối ưu hóa chi phí cho Workshop:**<br>&emsp; + S3: Dùng Parquet nén Snappy + Partitioning + Lifecycle Rules chuyển sang Glacier sau 90 ngày.<br>&emsp; + DynamoDB: Sử dụng On-Demand Capacity Mode để chỉ trả tiền theo lượng request thực tế, 0 chi phí duy trì cố định.<br>&emsp; + Athena: Enforce per-query scan limits trong Workgroup. | • [AWS Well-Architected: Cost Optimization Pillar](https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html)<br>• Bảng tính toán chi phí vận hành Workshop. |
-| **Thứ 4** | **Kiểm thử tải & Xử lý sự cố (Chaos Test)** | • Phối hợp cùng Member 5 thực hiện các kịch bản kiểm thử tải: Bắn hàng ngàn đơn hàng mô phỏng đồng thời để xác nhận hệ thống không bị nghẽn (throttle).<br>• Rà soát CloudWatch Alarms và cấu hình SQS Dead-Letter Queue (DLQ). | • Báo cáo kết quả kiểm thử tải ổn định. |
-| **Thứ 5** | **Tổng kết tuần & Chuẩn bị Tuần 12** | • Họp nhóm tổng kết: Hoàn thành 100% mục tiêu kỹ thuật của bài Workshop.<br>• Chuẩn bị bước vào Tuần 12 để hoàn thiện Báo cáo thực tập (Internship Report) và bảo vệ đồ án. | • Kế hoạch hoàn thiện báo cáo thực tập Tuần 12. |
+| **Thứ 3 (08/12)** | **Bộ giả lập 10.000 đơn & Kiểm thử 69/69** | • Xây dựng bộ giả lập sinh **10.000 đơn hàng (~53.326 sự kiện webhook)** có ký xác thực HMAC, **500 đơn lệch thời gian** và **≥500 sự kiện đến sai thứ tự** để thử tải hệ thống.<br>• Chạy và xác nhận bộ kiểm thử tự động đạt **69/69 test cases**. | • Sinh bộ dữ liệu 10.000 đơn và chạy đạt toàn bộ 69/69 ca kiểm thử.<br>• [AWS API Security Overview](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-to-api.html) |
+| **Thứ 5 (10/12)** | **6 Kịch bản Chaos Test & Đối soát 3 lớp** | • Chạy **6 kịch bản Chaos Test (TC-01 → TC-06)** kiểm chứng khớp số lượng & mã băm MD5 (**Drift = 0.00%**), cập nhật giao lại lần 2, chặn tin cũ sai thứ tự, chống trùng lịch sử sự kiện, tranh chấp khóa và gộp file nhỏ Iceberg.<br>• Xác nhận không mất bản ghi giữa Source, DynamoDB và Iceberg. | • Chạy thông suốt bộ Chaos Test (đạt 6/6) và đối soát 3 lớp trên LocalStack, MinIO và Trino.<br>• [Amazon DynamoDB Conditional Writes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html#WorkingWithItems.ConditionalUpdate) |
+| **Thứ 7 (12/12)** | **Dashboard Amazon QuickSight (7 KPI)** | • Thiết kế Dashboard **GHN Logistics Operations & SLA Analytics** trên **Amazon QuickSight** cho **tập dữ liệu báo cáo BI (3.901 đơn hàng)** gồm **7 KPI không chứa PII** (Tổng đơn, FADR %, Tỷ lệ hoàn hàng, Thời gian giao trung bình, SLA %, Bản đồ nhiệt tuyến giao và Bảng xếp hạng Shop).<br>• Kiểm tra toàn bộ câu truy vấn BI không làm lộ thông tin cá nhân. | • Xuất bản Dashboard QuickSight hoàn chỉnh và xác nhận 0 rò rỉ PII trên bảng Gold và View che mờ.<br>• [Amazon QuickSight User Guide](https://docs.aws.amazon.com/quicksight/latest/user/welcome.html) |
 
 ---
 
-### Kết quả & Năng lực đạt được sau tuần 11:
+### Kết quả đạt được
 
-1. **Vận hành hệ thống dữ liệu hoàn chỉnh:** Toàn bộ kiến trúc GHN Logistics Analytics Platform hoạt động trơn tru từ khâu tiếp nhận, xử lý thời gian thực, lưu trữ Lakehouse cho tới bảng điều khiển phân tích.
-2. **Nâng cao tiêu chuẩn an toàn & chất lượng:** Làm chủ kỹ năng mã hóa dữ liệu với KMS, kiểm định chất lượng dữ liệu tự động với Glue Data Quality và tối ưu hóa chi phí theo tiêu chuẩn FinOps.
+1. **Chứng minh độ bền hệ thống:** Xác nhận pipeline xử lý ổn định tải 10.000 đơn hàng có lệch giờ và sai thứ tự với **độ lệch 0.00%** giữa DynamoDB và Apache Iceberg.
+2. **Báo cáo BI an toàn PII:** Hoàn thiện Dashboard **Amazon QuickSight** theo dõi **7 KPI trọng tâm** tách biệt hoàn toàn khỏi dữ liệu cá nhân.

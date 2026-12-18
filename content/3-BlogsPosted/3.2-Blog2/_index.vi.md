@@ -1,15 +1,17 @@
 ---
 title: "AWS Glue vs AWS Lambda - Chọn Cái Nào Cho Công Việc ETL Của Bạn?"
 date: 2026-10-28
-weight: 2
+weight: 3
 chapter: false
-pre: " <b> 3.2. </b> "
+pre: " <b> 3.3. </b> "
 ---
 
 
-* **Tác giả:** Nhóm HelloWorld
+* **Người thực hiện:** Nguyễn Đình Tấn Lộc (Nhóm HelloWorld)
 * **Ngày đăng bài:** 28/10/2026
 * **Diễn đàn công bố:** [Cộng đồng AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2319155848849374/)
+
+![AWS Glue vs AWS Lambda](/images/3-BlogsPosted/blog2.png)
 
 ---
 

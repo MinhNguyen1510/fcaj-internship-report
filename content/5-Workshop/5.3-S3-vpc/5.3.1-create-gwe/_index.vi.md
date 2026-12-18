@@ -1,40 +1,35 @@
 ---
-title : "Tạo một Gateway Endpoint"
-date : 2024-01-01 
-weight : 1
-chapter : false
-pre : " <b> 5.3.1 </b> "
+title: "Webhook Receiver, S3 Raw & SQS FIFO"
+date: 2026-11-15
+weight: 1
+chapter: false
+pre: " <b> 5.3.1. </b> "
 ---
 
-1. Mở [Amazon VPC console](https://us-east-1.console.aws.amazon.com/vpc/home?region=us-east-1#Home:)
-2. Trong thanh điều hướng, chọn **Endpoints**, click **Create Endpoint**:
+### 1. Thu thập ưu tiên Webhook
 
-{{% notice note %}}
-Bạn sẽ thấy 6 điểm cuối VPC hiện có hỗ trợ AWS Systems Manager (SSM). Các điểm cuối này được Mẫu CloudFormation triển khai tự động cho workshop này.
-{{% /notice %}}
+Thay vì gọi API liên tục (polling), hệ thống mở một HTTPS endpoint (API Gateway trên AWS hoặc HTTP server ở local) để nhận thông báo trực tiếp từ GHN:
+* **Xác thực:** Kiểm tra chữ ký **HMAC** hoặc Shared Token của callback gửi tới.
+* **Lưu bản gốc:** Ghi nguyên vẹn JSON gốc vào **S3 Raw** để phục vụ đối chiếu và chạy lại khi cần.
+* **Đăng ký Watchlist:** Lưu mã đơn mới vào bảng DynamoDB Watchlist để theo dõi các đơn chưa kết thúc.
+* **Xếp hàng theo thứ tự:** Đẩy sự kiện vào **SQS FIFO** phân nhóm theo mã đơn hàng giúp các sự kiện của cùng 1 đơn xử lý tuần tự, trong khi nhiều đơn khác nhau vẫn chạy song song.
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/endpoints.png)
+---
 
-3. Trong Create endpoint console:
-+ Đặt tên cho endpoint: s3-gwe
-+ Trong service category, chọn **aws services**
+### 2. Đối soát tự động hằng ngày
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/create-s3-gwe1.png)
+Vào **03:00 sáng (ICT)** mỗi ngày, EventBridge kích hoạt hàm **Reconciler** quét các đơn mở trong Watchlist:
+* Xin khóa phân tán **Fencing Lease** để tránh hai tiến trình chạy đè lên nhau.
+* Gọi GHN API lấy trạng thái mới nhất, so khớp mã băm dữ liệu với bảng DynamoDB Orders và đẩy sự kiện bù vào **SQS FIFO** nếu phát hiện bị rớt webhook.
 
-+ Trong **Services**, gõ "s3" trong hộp tìm kiếm và chọn dịch vụ với loại **gateway**
+---
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/services.png)
+### 3. Chạy kiểm thử nhanh ở Local
 
-+ Đối với VPC, chọn **VPC Cloud** từ drop-down menu.
-+ Đối với Route tables, chọn bảng định tuyến mà đã liên kết với 2 subnets (lưu ý: đây không phải là bảng định tuyến chính cho VPC mà là bảng định tuyến thứ hai do CloudFormation tạo).
+```bash
+# Chạy smoke test tự động (Webhook giả -> SQS FIFO -> Processor -> DynamoDB + MinIO Bronze)
+python3 scripts/smoke_local_pipeline.py --status delivered --minio
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/vpc.png)
-
-+ Đối với Policy, để tùy chọn mặc định là Full access để cho phép toàn quyền truy cập vào dịch vụ. Bạn sẽ triển khai VPC endpoint policy trong phần sau để chứng minh việc hạn chế quyền truy cập vào S3 bucket dựa trên các policies.
-
-![endpoint](/images/5-Workshop/5.3-S3-vpc/policy.png)
-
-+ Không thêm tag vào VPC endpoint.
-+ Click Create endpoint, click x sau khi nhận được thông báo tạo thành công.
-
-![endpoint](/images/5-Workshop/5.3-S3-vpc/complete.png)
+# Hoặc bật HTTP receiver cục bộ để nhận webhook qua tunnel
+python3 scripts/serve_webhook_local.py
+```

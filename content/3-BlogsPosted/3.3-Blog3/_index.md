@@ -1,15 +1,17 @@
 ---
 title: "AWS Glue Bookmarks - Incremental Data Processing with Zero Extra Cost"
 date: 2026-11-03
-weight: 3
+weight: 4
 chapter: false
-pre: " <b> 3.3. </b> "
+pre: " <b> 3.4. </b> "
 ---
 
 
-* **Author:** HelloWorld Group
+* **Author:** Nguyen Dinh Tan Loc (HelloWorld Group)
 * **Publication Date:** 03/11/2026
 * **Community Forum:** [AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2325017111596581/)
+
+![AWS Glue Bookmarks](/images/3-BlogsPosted/blog3.png)
 
 ---
 

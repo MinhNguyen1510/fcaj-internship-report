@@ -1,34 +1,28 @@
 ---
 title: "Week 11 Worklog"
-date: 2026-12-18
+date: 2026-12-12
 weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
 
-### Week 11 Objectives:
+### Week 11 Summary
 
-* Finalize end-to-end system integration for the team Workshop (**GHN Logistics Analytics Platform**): Seamless integration across Webhook Receiver -> SQS FIFO -> Lambda Processor -> DynamoDB & S3 Bronze Parquet -> Athena Iceberg Silver/Gold.
-* Study and implement enterprise encryption with **AWS Key Management Service (AWS KMS)** (data at rest and in transit).
-* Establish automated **Data Quality** validation using **AWS Glue Data Quality** (DQDL rules).
-* Apply cloud financial engineering principles (**FinOps / Cost Optimization**) across the entire Workshop data infrastructure.
+This week focused on implementing my **Member 5 (QA, Chaos Testing & BI)** responsibilities for the **GHN Logistics Analytics Platform** team project: building the 10,000-order event simulator, running the 69/69 automated test suite and 6 Chaos Test scenarios (TC-01 → TC-06), verifying 3-layer reconciliation, and designing the **Amazon QuickSight** dashboard with **7 core KPIs**.
 
 ---
 
-### Tasks Completed This Week:
+### What I Built & Verified (Tue – Thu – Sat)
 
-| Day | Focus Area | Task Scope & Execution Plan | Key Deliverable |
+| Day | Milestone | What Was Built | Hands-on Practice & References |
 | :---: | :--- | :--- | :--- |
-| **Fri** | **End-to-End Pipeline Integration** | • Integrated all 5 member domains: Webhook simulation -> SQS FIFO -> Processor writing to DynamoDB and S3 Bronze -> Athena v3 MERGE updating Iceberg Silver/Gold.<br>• Verified end-to-end flow, confirming latency from webhook arrival to serving readiness is $< 1$ second. | • Fully synchronized end-to-end data pipeline. |
-| **Sat** | **Enterprise Encryption (AWS KMS)** | • **Encryption at Rest:** Evaluated SSE-S3 vs SSE-KMS (Customer Managed Keys - CMK); configured encryption for S3 buckets and DynamoDB tables.<br>• **Encryption in Transit:** Enforced HTTPS / TLS 1.2+ across endpoints via bucket policies matching `aws:SecureTransport = true`. | • [AWS KMS Developer Guide](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html)<br>• System cryptographic security configuration. |
-| **Mon** | **Automated Data Quality Assurance** | • **Data Quality Imperatives:** Preventing null, corrupted, or duplicate payloads from propagating into downstream dashboards.<br>• **AWS Glue Data Quality:** Formulated Data Quality Definition Language (DQDL) assertions: `Completeness "order_code" = 1.0`, `IsUnique "event_id"`, `ColumnValues "shipping_fee" >= 0`.<br>• Automated alerts triggered when data quality scores drop below acceptable thresholds. | • [AWS Glue Data Quality Guide](https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html)<br>• DQDL ruleset for order events. |
-| **Tue** | **FinOps & Cost Governance** | • **Budget Governance:** Configured **AWS Budgets** to trigger email notifications when expenses reach predefined thresholds.<br>• **Workshop Cost Optimizations:**<br>&emsp; + S3: Snappy-compressed Parquet + Partitioning + Lifecycle transitions to Glacier after 90 days.<br>&emsp; + DynamoDB: On-Demand Capacity Mode ensuring zero idle maintenance costs.<br>&emsp; + Athena: Enforcing per-query scan limits within the designated Workgroup. | • [AWS Well-Architected Framework: Cost Optimization](https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html)<br>• Cost estimation model for the platform. |
-| **Wed** | **Load Testing & Fault Tolerance** | • Coordinated with Member 5 to execute stress-testing scripts: Concurrently firing thousands of simulated orders to confirm zero throttling.<br>• Audited CloudWatch Alarms and validated SQS Dead-Letter Queue (DLQ) behavior. | • High-load resilience test report. |
-| **Thu** | **Synthesis & Final Week Preparation** | • Team milestone review: Confirmed 100% technical delivery of all Workshop components.<br>• Prepared sprint backlog for Week 12 to finalize the comprehensive Internship Report. | • Week 12 execution plan. |
+| **Tue (08/12)** | **10,000-Order Simulator & 69/69 Test Suite** | • Built an event simulator generating **10,000 orders (~53,326 webhook events)** with HMAC signing, **500 clock-skew orders**, and **>500 out-of-order events** to stress-test the pipeline.<br>• Ran and verified the automated unit test suite passing **69/69 test cases**. | • Generated the 10k-order dataset and verified all 69/69 unit tests pass cleanly.<br>• [AWS HMAC / API Security Concepts](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-to-api.html) |
+| **Thu (10/12)** | **6 Chaos Tests (TC-01 → TC-06) & 3-Layer Reconciliation** | • Executed **6 Chaos Test scenarios** verifying count & MD5 checksum match (**Drift = 0.00%**), 2nd-attempt delivery updates, rejection of late out-of-order events, idempotent Iceberg merges, fencing lease locking, and small-file compaction.<br>• Confirmed zero data loss across Source, DynamoDB, and Iceberg. | • Ran the full chaos test suite (6/6 passed) and 3-layer reconciliation against LocalStack, MinIO, and Trino.<br>• [Amazon DynamoDB Conditional Writes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html#WorkingWithItems.ConditionalUpdate) |
+| **Sat (12/12)** | **Amazon QuickSight Dashboard (7 Core KPIs)** | • Designed the **GHN Logistics Operations & SLA Analytics** dashboard in **Amazon QuickSight** on the **3,901-order BI reporting dataset** covering **7 zero-PII KPIs** (Total Orders, FADR %, Return Rate %, Avg Lead Time, SLA Compliance %, Route Heatmap, and Merchant Shop Leaderboard).<br>• Verified 0 PII exposure across all BI queries. | • Exported the verified QuickSight dashboard PDF and confirmed 0 PII leaks across masked views and Gold tables.<br>• [Amazon QuickSight User Guide](https://docs.aws.amazon.com/quicksight/latest/user/welcome.html) |
 
 ---
 
-### Key Competencies Achieved:
+### Key Outcomes
 
-1. **Production System Integration:** End-to-end execution of the GHN Logistics Analytics Platform spanning ingestion, real-time serving, lakehouse storage, and analytics.
-2. **Security & Quality Engineering:** Mastered data encryption with AWS KMS, automated quality validation with Glue Data Quality, and cost optimization via FinOps principles.
+1. **Verified Pipeline Resilience:** Proved the system handles 10,000-order loads, clock skew, and out-of-order events with **0.00% drift** across DynamoDB and Apache Iceberg.
+2. **Zero-PII BI Analytics:** Delivered an executive **Amazon QuickSight** dashboard tracking **7 core KPIs** strictly from Gold tables and masked views.

@@ -6,33 +6,33 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-Trong suốt thời gian thực tập tại **Công ty TNHH Amazon Web Services Việt Nam** với vị trí **Workforce Bootcamp - First Cloud AI Journey** từ ngày **01/10/2026** đến ngày **31/12/2026**, tôi đã có cơ hội trải nghiệm môi trường làm việc chuyên nghiệp, tích lũy kiến thức chuyên sâu về điện toán đám mây và áp dụng nền tảng được đào tạo tại nhà trường vào các bài toán kỹ thuật thực tế.  
+Trong thời gian tham gia chương trình thực tập **Workforce Bootcamp - First Cloud AI Journey (FCAJ)** tại **Amazon Web Services Vietnam** từ ngày **01/10/2026** đến ngày **20/12/2026**, tôi đã có cơ hội trải nghiệm môi trường làm việc thực tế, củng cố kiến thức về AWS Data Engineering và vận dụng nền tảng chuyên môn vào bài toán kiểm thử và trực quan hóa dữ liệu.
 
-Trong vai trò Kỹ sư xử lý dữ liệu thời gian thực (Member 2), tôi đã tham gia xây dựng **Nền tảng phân tích chuỗi cung ứng giao vận GHN (GHN Logistics Analytics Platform)** trên AWS. Qua dự án này, tôi đã nâng cao rõ rệt các kỹ năng chuyên môn về kiến trúc Cloud Data Lakehouse, Amazon DynamoDB (Single-Table Design, Conditional Writes), Amazon SQS FIFO, AWS Lambda, Amazon Athena với Apache Iceberg v2, cũng như quy trình kiểm thử tự động và chuyển đổi triển khai dịch vụ từ local lên cloud. Đồng thời, quá trình thực tập cũng giúp tôi rèn luyện kỹ năng phân tích, viết báo cáo kỹ thuật, giao tiếp và thuyết trình trước đám đông, làm việc nhóm hiệu quả và kết nối với các bạn sinh viên tài năng từ nhiều trường đại học khác nhau.  
+Trong vai trò **Member 5 (QA, Chaos Testing & BI)** của dự án **GHN Logistics Analytics Platform**, tôi trực tiếp phụ trách đảm bảo chất lượng hệ thống, kiểm thử chịu lỗi và thiết kế báo cáo BI. Cụ thể, tôi đã xây dựng bộ giả lập sự kiện (hỗ trợ ký xác thực HMAC, sinh tải 10.000 sự kiện, mô phỏng lệch thời gian và ≥500 sự kiện đến sai thứ tự), vận hành bộ kiểm thử tự động đạt **69/69 test cases**, thiết kế bố cục **Amazon QuickSight** với **7 KPI trọng tâm** và xây dựng **6 kịch bản Chaos Test (TC-01 → TC-06)** để kiểm chứng độ ổn định của toàn hệ thống.
 
-Về tác phong, tôi luôn cố gắng hoàn thành tốt nhiệm vụ, tuân thủ nội quy và tích cực trao đổi với đồng nghiệp cũng như Mentor để nâng cao hiệu quả công việc.
+Bên cạnh chuyên môn kỹ thuật, kỳ thực tập còn giúp tôi rèn luyện tác phong làm việc kỷ luật, phối hợp chặt chẽ với các thành viên phụ trách từng phân hệ, viết tài liệu rõ ràng và tự tin hơn khi trình bày kết quả kỹ thuật.
 
-Để phản ánh một cách khách quan quá trình thực tập, tôi xin tự đánh giá bản thân dựa trên các tiêu chí dưới đây:
+Để nhìn nhận khách quan quá trình thực tập, tôi xin tự đánh giá bản thân theo các tiêu chí dưới đây:
 
 | STT | Tiêu chí | Mô tả | Tốt | Khá | Trung bình |
-| --- | --- | --- | :---: | :---: | :---: |
-| 1 | **Kiến thức và kỹ năng chuyên môn** | Hiểu biết về ngành, áp dụng kiến thức vào thực tế, kỹ năng sử dụng công cụ, chất lượng công việc | X | - | - |
-| 2 | **Khả năng học hỏi** | Tiếp thu kiến thức mới, học hỏi nhanh | - | X | - |
-| 3 | **Chủ động** | Tự tìm hiểu, nhận nhiệm vụ mà không chờ chỉ dẫn | X | - | - |
-| 4 | **Tinh thần trách nhiệm** | Hoàn thành công việc đúng hạn, đảm bảo chất lượng | X | - | - |
-| 5 | **Kỷ luật** | Tuân thủ giờ giấc, nội quy, quy trình làm việc | X | - | - |
-| 6 | **Tính cầu tiến** | Sẵn sàng nhận feedback và cải thiện bản thân | - | X | - |
-| 7 | **Giao tiếp** | Trình bày ý tưởng, báo cáo công việc rõ ràng | - | X | - |
-| 8 | **Hợp tác nhóm** | Làm việc hiệu quả với đồng nghiệp, tham gia nhóm | X | - | - |
-| 9 | **Ứng xử chuyên nghiệp** | Tôn trọng đồng nghiệp, đối tác, môi trường làm việc | X | - | - |
-| 10 | **Tư duy giải quyết vấn đề** | Nhận diện vấn đề, đề xuất giải pháp, sáng tạo | - | X | - |
-| 11 | **Đóng góp vào dự án/tổ chức** | Hiệu quả công việc, sáng kiến cải tiến, ghi nhận từ team | X | - | - |
+| --- | :--- | :--- | :---: | :---: | :---: |
+| 1 | **Kiến thức và kỹ năng chuyên môn** | Nắm vững quy trình QA, Chaos Testing, dịch vụ dữ liệu AWS và thiết kế BI trên QuickSight | - | X | - |
+| 2 | **Khả năng học hỏi** | Tiếp thu nhanh các công cụ mới, kịch bản kiểm thử và luồng xử lý dữ liệu đám mây | X | - | - |
+| 3 | **Chủ động** | Tự nghiên cứu xây dựng bộ sinh dữ liệu tải cao, kịch bản lỗi biên và bố cục dashboard | X | - | - |
+| 4 | **Tinh thần trách nhiệm** | Bám sát tiến độ từng giai đoạn, đảm bảo bộ kiểm thử 69/69 test cases chạy ổn định | X | - | - |
+| 5 | **Kỷ luật** | Tuân thủ lịch trình dự án, quy trình kiểm thử và thống nhất chung của nhóm | X | - | - |
+| 6 | **Tính cầu tiến** | Lắng nghe góp ý từ Mentor và đồng đội để hoàn thiện độ phủ kiểm thử và báo cáo | X | - | - |
+| 7 | **Giao tiếp** | Báo cáo kết quả test, các lỗi phát hiện và thiết kế KPI rõ ràng cho cả nhóm | X | - | - |
+| 8 | **Hợp tác nhóm** | Phối hợp nhịp nhàng với các thành viên phụ trách Ingestion, Processing và Lakehouse | X | - | - |
+| 9 | **Ứng xử chuyên nghiệp** | Giữ thái độ tôn trọng, trung thực và tích cực trong suốt quá trình làm việc | X | - | - |
+| 10 | **Tư duy giải quyết vấn đề** | Chủ động thiết kế các tình huống lỗi thực tế (lệch giờ, sai thứ tự) để tìm điểm yếu hệ thống | - | X | - |
+| 11 | **Đóng góp vào dự án/tổ chức** | Đảm bảo chất lượng qua bộ giả lập sự kiện, bộ kiểm thử tự động (69/69), TC-01→TC-06 và QuickSight KPIs | X | - | - |
 | 12 | **Tổng thể** | Đánh giá chung về toàn bộ quá trình thực tập | X | - | - |
 
 ---
 
 ### Điểm cần cải thiện
 
-* **Nâng cao tính kỷ luật:** Chấp hành nghiêm chỉnh nội quy giờ giấc, tiến độ bàn giao và các quy định của công ty cũng như bất kỳ tổ chức nào.
-* **Cải thiện tư duy giải quyết vấn đề:** Rèn luyện phương pháp tiếp cận có hệ thống khi phân tích và gỡ lỗi (debugging) các bài toán kỹ thuật phức tạp.
-* **Nâng cao kỹ năng giao tiếp:** Học cách giao tiếp tốt hơn trong giao tiếp hằng ngày và trong công việc, thuyết trình trước đám đông và xử lý tình huống linh hoạt.
+* **Mở rộng kiểm thử hiệu năng và tự động hóa trên Cloud:** Thực hành thêm về kiểm thử tải quy mô lớn và tích hợp chạy test tự động vào quy trình CI/CD.
+* **Nâng cao kỹ năng trực quan hóa dữ liệu (BI Storytelling):** Cải thiện cách trình bày biểu đồ trên QuickSight và diễn giải ý nghĩa các chỉ số KPI súc tích hơn cho cả người kỹ thuật lẫn nghiệp vụ.
+* **Hoàn thiện kỹ năng giao tiếp và thuyết trình:** Luyện tập trình bày kết quả kiểm thử và phân tích nguyên nhân lỗi tự tin hơn bằng cả Tiếng Việt và Tiếng Anh.

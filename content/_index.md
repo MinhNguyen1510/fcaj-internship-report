@@ -8,23 +8,23 @@ chapter: false
 # Internship Report
 
 ### Student Information:
-&emsp; **Full Name:** Dinh Hoang Phuong
+&emsp; **Full Name:** Nguyen Vu Minh
 
-&emsp; **Phone Number:** 0346295559
+&emsp; **Phone Number:** 0399517574
 
-&emsp; **Email:** phuongdinhhoang18@gmail.com
+&emsp; **Email:** nguyenminh2005vg@gmail.com
 
 &emsp; **University:** Ho Chi Minh City University of Technology and Education
 
 &emsp; **Major:** Data Engineering
 
-&emsp; **Class:** 23133059
+&emsp; **Class:** 23133C
 
-&emsp; **Internship Company:** Amazon Web Services Vietnam Company Limited
+&emsp; **Internship Company:** Amazon Web Services Vietnam
 
 &emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Internship Duration:** From 01/10/2026 to 31/12/2026
+&emsp; **Internship Duration:** From 01/10/2026 to 20/12/2026
 
 ![Profile Picture](/images/avatar.png)
 

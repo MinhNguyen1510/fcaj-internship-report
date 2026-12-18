@@ -10,30 +10,30 @@ This section outlines personal feedback, reflections, and contributions regardin
 
 ### Overall Evaluation
 
-**1. Working Environment**  
-The working environment is exceptionally friendly, welcoming, and open. Members of the FCAJ team are always ready to provide support whenever challenges arise, even outside standard working hours. The workspace is organized, comfortable, and conducive to deep focus. Incorporating occasional team-bonding activities or social gatherings would further strengthen camaraderie among interns.
+**1. Working & Learning Environment**  
+The environment in the **First Cloud AI Journey (FCAJ)** program is very open, friendly, and supportive. Mentors and peers are always willing to help whenever technical blockers come up—even outside regular hours. Everything is organized clearly so I could focus well on both learning AWS and building my project modules.
 
-**2. Support from Mentor / Team Admin**  
-The mentors provide thorough, detailed guidance, explain concepts clearly when doubts arise, and consistently encourage interns to ask questions. The administrative team efficiently coordinates onboarding procedures, documentation, and operational resources to facilitate smooth daily workflows. I particularly appreciate that mentors empower interns to explore and troubleshoot issues independently rather than simply handing out answers.
+**2. Support from Mentors & Program Admins**  
+Mentors explain concepts clearly, point out why a design works or fails, and always encourage us to ask questions. What I appreciated most is that instead of just giving away the answer, mentors guided me to debug issues and verify edge cases on my own. The admin team also supported onboarding and documentation smoothly throughout the program.
 
 **3. Relevance of Work to Academic Major**  
-The assigned responsibilities align closely with university coursework in computer science and data engineering, while opening up advanced technical domains that had not previously been explored. This enabled me to both solidify foundational theoretical concepts and acquire indispensable practical engineering competencies.
+My tasks in **Data Engineering, QA, Chaos Testing, and BI** fit very well with my major. They helped me connect university concepts (databases, SQL, Python, testing) to real cloud services on AWS and understand how production data pipelines are tested and monitored.
 
 **4. Learning & Skill Development Opportunities**  
-Throughout the internship, I acquired significant technical and professional proficiencies, including modern project management methodologies, distributed system engineering, and professional workplace communication. In addition, mentors shared valuable industry insights that helped clarify long-term career planning.
+Through the 12-week roadmap and the team project, I improved significantly in both technical skills (AWS data services, automated testing, chaos simulation, QuickSight BI) and soft skills such as writing clear technical notes, tracking progress, and collaborating across roles.
 
-**5. Company Culture & Team Spirit**  
-The organizational culture is highly constructive: team members demonstrate mutual respect, approach work with dedication, and maintain an energetic, positive atmosphere. During high-priority project delivery phases, everyone collaborates seamlessly regardless of role or hierarchy. This inclusive environment fostered a strong sense of belonging throughout the program.
+**5. Program Culture & Team Spirit**  
+Everyone in the team respects one another, works seriously, and stays positive—especially during tight project deadlines. Even when modules depended on each other (ingestion, processing, lakehouse, and QA/BI), teammates communicated openly and helped unblock issues together.
 
-**6. Internship Policies / Benefits**  
-The program provides an internship stipend and accommodates flexible working arrangements when academic commitments require it. Furthermore, access to internal technical workshops and AWS training sessions represents a substantial benefit.
+**6. Program Support & Resources**  
+The program offers flexible scheduling around university classes along with structured weekly roadmaps, hands-on workshops, and practical guidance from AWS mentors, which made the 12 weeks very rewarding.
 
 ---
 
 ### Additional Questions
 
 * **What did you find most satisfying during your internship?**  
-  The hands-on opportunity to architect and deploy production-grade AWS cloud services (Amazon DynamoDB, SQS FIFO, AWS Lambda, Amazon Athena with Apache Iceberg v2) for a real-world logistics analytics use case, coupled with the generous, insightful guidance of the mentors.
+  The hands-on experience of taking ownership as **Member 5 (QA, Chaos Testing & BI)** on a real-world AWS logistics analytics project—building event simulation & chaos testing scenarios (including 10,000-event load tests, clock-skew, and out-of-order delivery), maintaining a 69/69 automated test suite, and designing a 7-KPI dashboard in **Amazon QuickSight**—alongside supportive mentors and teammates.
 
 * **What do you think the company could improve for future interns?**  
   Organizing additional cross-team sharing sessions and social bonding events would foster stronger interdisciplinary collaboration across different intern cohorts.
@@ -45,11 +45,11 @@ The program provides an internship stipend and accommodates flexible working arr
 
 ### Suggestions & Expectations
 
-* **Suggestions to improve the internship experience:**  
-  Incorporate more architectural deep-dive workshops focusing on AWS FinOps, cost optimization, and distributed system debugging.
+* **Suggestions to improve the program experience:**  
+  Add a few more hands-on sharing sessions on AWS cost control, automated QA/Chaos Testing for data pipelines, and QuickSight dashboard design so future cohorts can apply them right away in team projects.
 
-* **Desire to continue with the program:**  
-  I strongly look forward to remaining engaged with the FCAJ community and contributing to upcoming educational and technical initiatives.
+* **Desire to continue with the community:**  
+  I hope to stay connected with the **First Cloud AI Journey (FCAJ)** community, continue sharpening my AWS Data Engineering skills, and support upcoming cohorts if given the chance.
 
 * **Other comments:**  
-  I would like to express my sincere gratitude to the FCAJ organizers, mentors, and administrators for their dedicated support and guidance throughout the 12-week internship.
+  Thank you very much to the FCAJ organizers, mentors, and my teammates for your dedicated support and encouragement throughout these 12 weeks.

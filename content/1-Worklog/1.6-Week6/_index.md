@@ -1,35 +1,29 @@
 ---
 title: "Week 6 Worklog"
-date: 2026-11-13
+date: 2026-11-07
 weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
 
-### Week 6 Objectives:
+### Week 6 Summary
 
-* Explore real-time streaming data ingestion concepts using the **Amazon Kinesis** ecosystem.
-* Differentiate between **Kinesis Data Streams (KDS)** (customizable low-latency sharded streams) and **Kinesis Data Firehose (KDF)** (managed serverless delivery to S3/Redshift).
-* Workshop Team Alignment: Approved the **GHN Logistics Analytics Platform Proposal**, reviewed architecture specifications, and took ownership of **Member 2 (Serving & State Machine Engineer)**.
-* Attended the **AWS AI Community Day** event: Networked with IT students from HUFLIT and engaged with the broader AWS developer community.
+This week focused on **transforming larger datasets with AWS Glue (PySpark)**. I learned how Spark splits work across multiple workers, how to test Glue scripts for free locally in Docker, and how **Job Bookmarks** avoid reprocessing old files.
 
 ---
 
-### Tasks Completed This Week:
+### What I Learned & Practiced (Tue – Thu – Sat)
 
-| Day | Focus Area | Task Scope & Execution Plan | Key Deliverable |
+| Day | Topic | What I Learned | Hands-on Practice |
 | :---: | :--- | :--- | :--- |
-| **Fri** | **Team Meeting & Proposal Alignment** | • Convened team meeting: Approved **GHN Logistics Analytics Platform** proposal.<br>• Reviewed 5 independent domains: Formally assigned role of **Member 2 (Serving & State Machine)**.<br>• Studied Architecture v5.0 and data contract specifications. | • Team responsibility matrix and `docs/TEAM_TIMELINE.md`. |
-| **Sat** | **Introduction to Amazon Kinesis** | • **Streaming Fundamentals:** High-velocity, continuous data streams (IoT, clickstreams, logs).<br>• **Kinesis Data Streams (KDS):** Shard capacity mechanics, On-demand vs Provisioned modes.<br>• **Kinesis Data Firehose (KDF):** Serverless loading, automated format conversion (JSON to Parquet) into S3. | • Technical notes comparing KDS vs KDF. |
-| **Mon** | **Member 2 Module: Data Modeling** | • Defined DynamoDB Orders table schema: Primary key `pk=ORDER#{code}`, `sk={created_date}`, terminal flag `is_terminal`, and attempt counter `delivery_attempt`.<br>• Implemented `src/lambda/processor/transformer.py`: Classified 7 terminal states, cast numbers to `Decimal`. | • Completed `transformer.py` codebase. |
-| **Tue** | **State Machine & Conditional Writes** | • Implemented DynamoDB `ConditionExpression` in `ddb_writer.py` comparing `phase_rank` and `delivery_attempt`.<br>• Permitted retry loops (e.g., attempt 2 `delivering` successfully supersedes attempt 1 `delivery_fail`). | • `ddb_writer.py` implementation with two-level state machine. |
-| **Wed** | **AWS AI Community Day Attendance** | • Participated in **AWS AI Community Day**: Explored keynote sessions covering Generative AI and modern cloud architectures.<br>• Networked with fellow software engineering students from **HUFLIT**.<br>• Won official community swag (an AWS insulated water bottle and canvas tote bag). | • Broadened industry connections and compiled event takeaways. |
-| **Thu** | **Weekly Synthesis & Review** | • Verified milestone progress: Successfully closed data modeling and foundational streaming knowledge.<br>• Prepared for advanced distributed processing modules. | • Completed Week 6 technical notes. |
+| **Tue (03/11)** | **Spark Basics & Free Local Testing** | • **Why Spark:** When files are too large for Lambda, Spark splits data across multiple workers in parallel.<br>• **Testing Locally for Free:** Using the **AWS Glue Docker image** on my laptop lets me write and fix PySpark scripts for free before paying for Glue cloud runs. | • Pulled the AWS Glue Docker image and ran a sample PySpark script converting raw CSV/JSON to Parquet locally.<br>• [Developing Glue Scripts Locally](https://docs.aws.amazon.com/glue/latest/dg/develop-local-docker-image.html) |
+| **Thu (05/11)** | **AWS Glue ETL & Job Bookmarks** | • **Glue ETL Jobs:** Running PySpark on AWS without managing servers.<br>• **Job Bookmarks:** A memory feature so Glue remembers which S3 files it already processed yesterday and only reads **new files** today.<br>• **Glue Studio:** A visual drag-and-drop editor when you want a quick ETL flow. | • Ran a Glue PySpark job cleaning `bronze/` into `silver/` Parquet with **Job Bookmarks** turned on, and verified a second run skipped old files.<br>• [AWS Glue Programming Guide](https://docs.aws.amazon.com/glue/latest/dg/programming-etl.html) |
+| **Sat (07/11)** | **Simple Speed Tips & EMR Overview** | • **Two Practical Tips:** Use **Broadcast Join** when joining a huge table with a small lookup table, and avoid creating thousands of tiny files (`coalesce`).<br>• **Glue vs EMR Serverless:** Glue covers most daily ETL needs; **EMR Serverless** is an alternative when you need custom Spark versions or very large jobs. | • Tested a small join optimization in PySpark, set a 15-minute job timeout for cost safety, and confirmed no Glue sessions were left open.<br>• [AWS Glue Best Practices](https://docs.aws.amazon.com/glue/latest/dg/best-practices.html) |
 
 ---
 
-### Key Competencies Achieved:
+### Key Takeaways
 
-1. **Streaming Ingestion Fundamentals:** Clear understanding of when to leverage Amazon Kinesis and contrasting KDS vs KDF in real-time pipelines.
-2. **Contract-Driven Teamwork:** Smooth collaboration with Tech Lead using decoupled mock contracts, kicking off Member 2 on schedule.
-3. **Active Community Engagement:** Networked with peers from HUFLIT and gathered practical industry insights on cloud AI trends.
+1. Always test PySpark scripts **locally in Docker** first so debugging on AWS Glue costs almost nothing.
+2. Turn on **Job Bookmarks** to process only new S3 files instead of re-reading the entire bucket every day.
+3. Setting a short timeout and worker cap on Glue jobs protects against runaway cloud bills.

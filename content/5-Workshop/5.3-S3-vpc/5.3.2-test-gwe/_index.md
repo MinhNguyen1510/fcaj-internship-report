@@ -1,95 +1,35 @@
 ---
-title : "Test the Gateway Endpoint"
-date : 2024-01-01 
-weight : 2
-chapter : false
-pre : " <b> 5.3.2 </b> "
+title: "Lambda Processor & Two-Level State Machine"
+date: 2026-11-15
+weight: 2
+chapter: false
+pre: " <b> 5.3.2. </b> "
 ---
 
-#### Create S3 bucket
+### 1. Lambda Processor
 
-1. Navigate to **S3 management console**
-2. In the Bucket console, choose **Create bucket**
+The **Processor** Lambda consumes messages from **SQS FIFO**, normalizes order statuses, writes idempotently into **DynamoDB Orders**, archives events into **Bronze** (JSON + Iceberg), and routes any validation or write errors to **SQS DLQ**.
 
-![Create bucket](/images/5-Workshop/5.3-S3-vpc/create-bucket.png)
+---
 
-3. In **the Create bucket console**
-+ **Name the bucket**: choose a name that hasn't been given to any bucket globally (hint: lab number and your name)
+### 2. Two-Level State Machine
 
-![Bucket name](/images/5-Workshop/5.3-S3-vpc/bucket-name.png)
+Out-of-order webhooks and clock skew can cause older events (e.g., delivering at 11:05) to arrive after newer events (e.g., delivered at 11:00). Both DynamoDB Conditional Writes and Iceberg MERGE enforce the same priority hierarchy:
 
-+ Leave other fields as they are (default)
-+ Scroll down and choose **Create bucket**
+```text
+is_terminal  >  delivery_attempt  >  phase_rank  >  updated_at
+```
 
-![Create](/images/5-Workshop/5.3-S3-vpc/create-button.png) 
+1. **Terminal State Immunity:** Once an order reaches a final state (delivered, returned, cancelled, exception, lost, damage, scrap), stale events can never overwrite it.
+2. **Multi-Attempt Delivery:** A failed delivery attempt is **not** terminal, so a legitimate second delivery attempt cleanly updates over the first attempt.
+3. **Phase Ordering:** Compares stage rank (pending → picked → in transit → delivering → delivery fail → returning → terminal) before checking event timestamps.
+4. **Safe No-Op on Stale Events:** Stale or duplicate messages are safely ignored as duplicates without throwing exceptions, keeping DLQ clean.
 
-+ Successfully create S3 bucket.
+---
 
-![Success](/images/5-Workshop/5.3-S3-vpc/bucket-success.png)
+### 3. Visual State Machine Demo
 
-#### Connect to EC2 with session manager
-
-+ For this workshop, you will use **AWS Session Manager** to access several **EC2 instances**. **Session Manager** is a fully managed **AWS Systems Manager** capability that allows you to manage your **Amazon EC2 instances**  and on-premises virtual machines (VMs) through an interactive one-click browser-based shell. Session Manager provides secure and auditable instance management without the need to open inbound ports, maintain bastion hosts, or manage SSH keys.
-
-+ First Cloud AI Journey [Lab](https://000058.awsstudygroup.com/1-introduce/) for indepth understanding of Session manager.
-
-1. In the **AWS Management Console**, start typing ```Systems Manager``` in the quick search box and press **Enter**:
-
-![system manager](/images/5-Workshop/5.3-S3-vpc/sm.png)
-
-2. From the **Systems Manager** menu, find **Node Management** in the left menu and click **Session Manager**:
-
-![system manager](/images/5-Workshop/5.3-S3-vpc/sm1.png)
-
-3. Click **Start Session**, and select **the EC2 instance** named **Test-Gateway-Endpoint**. 
-{{% notice info %}}
-This EC2 instance is already running in "VPC Cloud" and will be used to test connectivity to Amazon S3 through the Gateway endpoint you just created (s3-gwe). {{% /notice %}}
-
-![Start session](/images/5-Workshop/5.3-S3-vpc/start-session.png)
-
-**Session Manager** will open a new browser tab with a shell prompt: sh-4.2 $
-
-![Success](/images/5-Workshop/5.3-S3-vpc/start-session-success.png)
-
-You have successfully start a session - connect to the EC2 instance in VPC cloud. In the next step, we will create a S3 bucket and a file in it. 
-
-#### Create a file and upload to s3 bucket
-
-1. Change to the ssm-user's home directory by typing ```cd ~``` in the CLI
-
-![Change user's dir](/images/5-Workshop/5.3-S3-vpc/cli1.png)
-
-2. Create a new file to use for testing with the command ```fallocate -l 1G testfile.xyz```, which will create a file of 1GB size named "testfile.xyz".
-
-![Create file](/images/5-Workshop/5.3-S3-vpc/cli-file.png)
-
-3. Upload file to S3 bucket with command ```aws s3 cp testfile.xyz s3://your-bucket-name```. Replace your-bucket-name with the name of S3 bucket that you created earlier.
-
-![Uploaded](/images/5-Workshop/5.3-S3-vpc/uploaded.png)
-
-You have successfully uploaded the file to your S3 bucket. You can now terminate the session.
-
-#### Check object in S3 bucket
-
-1. Navigate to S3 console.  
-2. Click the name of your s3 bucket
-3. In the Bucket console, you will see the file you have uploaded to your S3 bucket
-
-![Check S3](/images/5-Workshop/5.3-S3-vpc/check-s3-bucket.png)
-
-#### Section summary
-
-Congratulation on completing access to S3 from VPC. In this section, you created a Gateway endpoint for Amazon S3, and used the AWS CLI to upload an object. The upload worked because the Gateway endpoint allowed communication to S3, without needing an Internet Gateway attached to "VPC Cloud". This demonstrates the functionality of the Gateway endpoint as a secure path to S3 without traversing the Public Internet.
-
-
-
-
-
-
-
-
-
-
-
-
-
+```bash
+# Demonstrates 2nd-attempt delivery and protection against late/stale events
+python3 scripts/demo_state_machine.py
+```

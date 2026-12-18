@@ -1,15 +1,17 @@
 ---
 title: "AWS Glue - ETL Dành Cho Người Mới Bắt Đầu"
 date: 2026-10-20
-weight: 1
+weight: 2
 chapter: false
-pre: " <b> 3.1. </b> "
+pre: " <b> 3.2. </b> "
 ---
 
 
-* **Tác giả:** Nhóm HelloWorld
+* **Người thực hiện:** Nguyễn Đình Tấn Lộc (Nhóm HelloWorld)
 * **Ngày đăng bài:** 20/10/2026
 * **Diễn đàn công bố:** [Cộng đồng AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2310454073052885/)
+
+![AWS Glue - ETL Dành Cho Người Mới Bắt Đầu](/images/3-BlogsPosted/blog1.png)
 
 ---
 

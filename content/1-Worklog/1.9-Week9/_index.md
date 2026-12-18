@@ -1,34 +1,29 @@
 ---
 title: "Week 9 Worklog"
-date: 2026-12-04
+date: 2026-11-28
 weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
 
-### Week 9 Objectives:
+### Week 9 Summary
 
-* Master **Workflow Orchestration** principles in modern data engineering using **Apache Airflow** and **Amazon MWAA (Managed Workflows for Apache Airflow)**.
-* Understand the paradigm of **Data Pipelines as Code** modeled through **DAGs (Directed Acyclic Graphs)**.
-* Kick off the team Workshop project: Finalize the **GHN Logistics Analytics Platform Proposal** and take ownership of **Member 2: Real-time Serving & State Machine Engineer**.
-* Set up a local Apache Airflow sandbox environment using Docker Compose on personal machines.
+This week focused on **managing AWS resources with code** and **monitoring errors**. Instead of complex CI/CD setups, I learned the basics of **Terraform** (to create and delete AWS resources cleanly), simple Python testing with `pytest`, and checking pipeline logs/alerts with **CloudWatch**.
 
 ---
 
-### Core Learning Topics & Research Modules This Week:
+### What I Learned & Practiced (Tue – Thu – Fri)
 
-| Day | Focus Area | Detailed Study Topics & Core Keywords | Recommended Resources & Study Tools |
+| Day | Topic | What I Learned | Hands-on Practice |
 | :---: | :--- | :--- | :--- |
-| **Fri** | **Workflow Orchestration Principles** | • **Why Cron Schedulers Fall Short:** Managing inter-task dependencies, automated backoff retries, and historical data backfilling.<br>• **DAG Fundamentals (Directed Acyclic Graph):** Graphical representation of directed task execution workflows.<br>• **Airflow Components:** Scheduler, Webserver UI, Celery Workers, MetaDatabase, and message queues. | • [Data Orchestration Concepts](https://aws.amazon.com/what-is/data-orchestration/)<br>• [Apache Airflow Core Concepts](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/index.html) |
-| **Sat** | **Airflow Architecture & DAG Authoring** | • **DAG Building Blocks:** Operators (PythonOperator, BashOperator, S3CreateObjectOperator), Sensors (pausing until S3 files land), XComs.<br>• **Code Patterns:** Declaring `default_args`, `schedule_interval`, and bitshift dependency syntax `task_a >> [task_b, task_c] >> task_d`. | • [Authoring Airflow DAGs Tutorial](https://airflow.apache.org/docs/apache-airflow/stable/tutorial/fundamentals.html)<br>• [Airflow AWS Provider Documentation](https://airflow.apache.org/docs/apache-airflow-providers-amazon/stable/index.html) |
-| **Mon** | **Amazon MWAA (Managed Workflows for Airflow)** | • **Managed Service Model:** Managed provisioning, automatic Celery worker autoscaling, and native integration with IAM and CloudWatch Logs.<br>• **Deployment Flow:** Storing DAG files, `requirements.txt` dependencies, and custom `plugins.zip` inside a dedicated Amazon S3 bucket. | • [Amazon MWAA User Guide](https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html)<br>• [MWAA Best Practices Guide](https://docs.aws.amazon.com/mwaa/latest/userguide/best-practices.html) |
-| **Tue** | **Team Workshop Project Kickoff** | • 5-member team alignment: Review Architecture v5.0 of the **GHN Logistics Analytics Platform**.<br>• Formally accept ownership of **Member 2**: Real-time Serving & DynamoDB Order State Machine.<br>• Align data contract schemas with the Tech Lead and teammates. | • Project documents: `docs/PROPOSAL.md` and `docs/TEAM_TIMELINE.md`. |
-| **Wed** | **Local Airflow Hands-on with Docker** | • Download standard Apache Airflow `docker-compose.yaml`.<br>• Launch local Airflow cluster using `docker compose up -d`.<br>• Author an end-to-end Python DAG: Ingest sample data, perform transformations, write Parquet, and inspect Graph View at `http://localhost:8080`. | • [Running Airflow in Docker Guide](https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html)<br>• Hands-on: Building a complete local ETL DAG |
-| **Thu** | **Synthesis & Sprint Planning** | • Synthesize Airflow competencies and organize development milestones for Member 2 modules in Week 10. | • Milestone progress report. |
+| **Tue (24/11)** | **Creating AWS Resources with Terraform** | • **Why Terraform:** Clicking in the AWS Console is slow and easy to forget when cleaning up. Writing resource definitions in Terraform lets you build an S3 bucket, IAM Role, and Glue Job with `terraform apply` and delete everything cleanly with `terraform destroy`. | • Wrote a simple Terraform script creating an S3 bucket, IAM Role, and Glue database, then cleaned it up with `terraform destroy`.<br>• [Terraform AWS Provider Docs](https://registry.terraform.io/providers/hashicorp/aws/latest/docs) |
+| **Thu (26/11)** | **Simple Automated Tests (`pytest`)** | • **Why test Python data code:** Catching bugs (like missing columns or duplicate rows) on your laptop in seconds saves time and money compared to failing in the cloud. | • Split a data-cleaning function out of the Glue script and wrote 3–4 simple `pytest` unit tests.<br>• [pytest Documentation](https://docs.pytest.org/) |
+| **Fri (27/11)<br>*(Office)*** | **Checking Logs & Alerts (CloudWatch)** | • **CloudWatch Logs & Alarms:** Central place where Lambda, Glue, and Step Functions write their logs. You can set an Alarm to email you via SNS whenever a job fails.<br>• **CloudTrail:** Security log recording *who* changed or deleted an AWS resource. | • Viewed Glue/Lambda logs in CloudWatch and set up a basic failure alert to SNS.<br>• [Amazon CloudWatch Guide](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) |
 
 ---
 
-### Target Outcomes & Competency Checklist:
+### Key Takeaways
 
-1. **DAG Authoring Fluency:** Confidently write modular Python DAGs on Apache Airflow featuring robust error handling, retries, and task dependencies.
-2. **Smooth Workshop Execution:** Clear understanding of project domain boundaries and individual deliverables within the team.
+1. **Terraform** makes creating and deleting AWS test environments fast and repeatable (`terraform apply` / `terraform destroy`).
+2. Writing a few **`pytest` tests** catches common Python data bugs before running on AWS.
+3. **CloudWatch Logs & Alarms** let you spot and fix failed jobs right away.

@@ -1,15 +1,17 @@
 ---
 title: "AWS Glue Bookmarks - Cách Xử Lý Data Tăng Dần Mà Không Tốn Thêm Chi Phí"
 date: 2026-11-03
-weight: 3
+weight: 4
 chapter: false
-pre: " <b> 3.3. </b> "
+pre: " <b> 3.4. </b> "
 ---
 
 
-* **Tác giả:** Nhóm HelloWorld
+* **Người thực hiện:** Nguyễn Đình Tấn Lộc (Nhóm HelloWorld)
 * **Ngày đăng bài:** 03/11/2026
 * **Diễn đàn công bố:** [Cộng đồng AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2325017111596581/)
+
+![AWS Glue Bookmarks](/images/3-BlogsPosted/blog3.png)
 
 ---
 

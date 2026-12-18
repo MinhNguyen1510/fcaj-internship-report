@@ -1,36 +1,29 @@
 ---
 title: "Worklog Tuần 12"
-date: 2026-12-25
+date: 2026-12-20
 weight: 12
 chapter: false
 pre: " <b> 1.12. </b> "
 ---
 
-### Mục tiêu tuần 12:
+### Tóm tắt tuần 12
 
-* Hoàn thiện toàn diện **Báo cáo thực tập (Internship Report)** trên website Hugo, đảm bảo đầy đủ các chương mục chuẩn quy cách.
-* Tổng kết đồ án thực tập **End-to-End Cloud Data Platform**, hoàn tất tài liệu kỹ thuật chi tiết cho phần **Workshop (Mục 5)**.
-* Rà soát và hoàn thiện các bài viết blog kỹ thuật (**3-BlogsPosted**) và danh sách sự kiện đã tham gia (**4-EventParticipated**).
-* Thực hiện tự đánh giá kết quả thực tập (**6-Self-evaluation**) và chia sẻ đóng góp ý kiến cải tiến chương trình (**7-Feedback**).
-* Chuẩn bị slide báo cáo, diễn tập thuyết trình và bảo vệ báo cáo thực tập trước Mentor và hội đồng FCAJ.
+Tuần cuối cùng tập trung vào **tổng kết và hoàn thiện kỳ thực tập 12 tuần**: ôn lại các nguyên tắc tối ưu tốc độ & chi phí AWS, làm thử câu hỏi **DEA-C01**, hoàn thiện toàn bộ Báo cáo thực tập song ngữ trên Hugo (Worklog, Workshop, Tự đánh giá, Đóng góp ý kiến) và kiểm tra dọn sạch tài nguyên AWS.
 
 ---
 
-### Các đề mục công việc triển khai trong tuần tổng kết:
+### Những gì đã ôn tập & hoàn thiện (Thứ 2 – Thứ 5 – Thứ 7)
 
-| Thứ | Chủ đề trọng tâm | Chi tiết nội dung công việc & Kế hoạch thực hiện | Sản phẩm đầu ra cần đạt được |
+| Thứ | Chủ đề | Nội dung đã làm | Kết quả & Tài liệu tham khảo |
 | :---: | :--- | :--- | :--- |
-| **Thứ 6** | **Tích hợp End-to-End Capstone Project** | • Xâu chuỗi toàn bộ pipeline dữ liệu đã học:<br>&emsp; + **Ingestion Layer:** Thu thập dữ liệu từ file/sensor mô phỏng.<br>&emsp; + **Storage Layer:** S3 Data Lake (Bronze -> Silver -> Gold zones).<br>&emsp; + **Processing Layer:** Script PySpark / Glue ETL làm sạch và nén Parquet.<br>&emsp; + **Analytics Layer:** Athena query và bảng mô hình Star Schema trên Redshift.<br>&emsp; + **Orchestration:** Luồng DAGs tự động hóa.<br>• Kiểm thử luồng dữ liệu thông suốt từ đầu vào đến báo cáo cuối cùng. | • Hoàn thiện mã nguồn pipeline và sơ đồ kiến trúc tổng thể (Architecture Diagram). |
-| **Thứ 7** | **Biên soạn tài liệu kỹ thuật Workshop** | • Soạn thảo nội dung mục **5-Workshop** trong báo cáo thực tập Hugo:<br>&emsp; + Giới thiệu bối cảnh bài toán và giải pháp kiến trúc.<br>&emsp; + Hướng dẫn từng bước (Step-by-step Lab Guide) kèm ảnh chụp cấu hình hoặc code snippets.<br>&emsp; + Hướng dẫn kiểm thử kết quả và quy trình dọn dẹp tài nguyên (Cleanup Guide). | • Bộ bài viết Workshop hoàn chỉnh gồm các mục 5.1 đến 5.6 trên website Hugo. |
-| **Thứ 2** | **Hoàn thiện Blogs & Sự kiện tham gia** | • Rà soát và cập nhật mục **3-BlogsPosted**: Đăng tải các bài viết chia sẻ kỹ thuật về AWS Data Engineering (ví dụ: Tối ưu chi phí S3 với Parquet, Hướng dẫn xây dựng Data Lake bằng Athena & Glue).<br>• Cập nhật mục **4-EventParticipated**: Tóm tắt kiến thức thu hoạch được từ các buổi AWS Community Day, Tech Talk, hoặc FCAJ Webinar. | • Cập nhật đầy đủ nội dung mục 3 và mục 4 trên website báo cáo. |
-| **Thứ 3** | **Tự đánh giá & Đóng góp ý kiến** | • Viết nội dung mục **6-Self-evaluation**:<br>&emsp; + Đánh giá mức độ hoàn thành so với mục tiêu ban đầu.<br>&emsp; + Những kỹ năng mềm và kỹ năng kỹ thuật đã tiến bộ vượt bậc.<br>&emsp; + Các điểm còn hạn chế và định hướng phát triển bản thân.<br>• Viết nội dung mục **7-Feedback**: Chia sẻ cảm nghĩ, kỷ niệm và các đề xuất cải tiến chương trình cho các khóa sau. | • Hoàn thiện các trang đánh giá và phản hồi trên website. |
-| **Thứ 4** | **Kiểm tra Website Hugo & Triển khai** | • Chạy thử nghiệm website Hugo cục bộ bằng lệnh `hugo server -D`.<br>• Kiểm tra hiển thị đa ngôn ngữ (Tiếng Việt và Tiếng Anh), rà soát các liên kết gãy (Broken links) và định dạng bảng biểu.<br>• Build và deploy website lên GitHub Pages / AWS S3 static hosting. | • Website báo cáo thực tập hoạt động trơn tru không lỗi định dạng. |
-| **Thứ 5** | **Bảo vệ báo cáo thực tập & Tổng kết** | • Chuẩn bị slide thuyết trình tóm tắt hành trình 12 tuần thực tập.<br>• Diễn tập thuyết trình (Demo sản phẩm pipeline, giải thích thiết kế kiến trúc và trả lời câu hỏi phản biện).<br>• Tham gia buổi bảo vệ báo cáo thực tập chính thức cùng Mentor FCAJ. | • Hoàn thành kỳ thực tập First Cloud AI Journey và bảo vệ thành công báo cáo thực tập. |
+| **Thứ 2 (14/12)<br>*(Lên VP)*** | **Ôn tập Tối ưu chi phí & Câu hỏi DEA-C01** | • Tổng hợp thói quen giữ chi phí thấp: dùng Parquet + chia thư mục theo ngày, gắn S3 Gateway Endpoint, đặt giới hạn quét Athena và tắt dịch vụ khi không dùng.<br>• Làm thử câu hỏi mẫu theo 4 mảng của chứng chỉ **AWS Certified Data Engineer – Associate (DEA-C01)**. | • Bản ghi chú chọn dịch vụ & tối ưu chi phí.<br>• [AWS Data Analytics Lens](https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/analytics-lens.html) · [DEA-C01 Exam Guide](https://aws.amazon.com/certification/certified-data-engineer-associate/) |
+| **Thứ 5 (17/12)** | **Hoàn thiện Workshop & Báo cáo thực tập** | • Cập nhật đầy đủ Báo cáo thực tập Hugo gồm **Worklog**, **Workshop** (tài liệu hệ thống GHN Logistics Analytics Platform & Dashboard QuickSight), **Sự kiện đã tham gia**, **Tự đánh giá** và **Đóng góp ý kiến**.<br>• Kiểm tra hiển thị song ngữ Anh/Việt và build thử bằng `hugo --minify`. | • Website báo cáo thực tập hoàn chỉnh, không lỗi định dạng.<br>• [Hugo Documentation](https://gohugo.io/documentation/) |
+| **Thứ 7 (19/12)** | **Dọn tài nguyên & Kiểm tra AWS Billing** | • Thực hiện quy trình dọn tài nguyên Docker Local và AWS (tắt container, hủy stack CDK thử nghiệm, kiểm tra S3/DynamoDB/KMS/Secrets Manager).<br>• Kiểm tra **AWS Billing & Cost Explorer** lần cuối xác nhận không còn chi phí phát sinh ngoài ý muốn. | • Tài khoản AWS sạch phí và hoàn thành trọn vẹn báo cáo 12 tuần.<br>• [AWS Cost Explorer Guide](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html) |
 
 ---
 
-### Kết quả & Dấu mốc đạt được sau 12 tuần thực tập:
+### Kết quả tổng thể sau 12 tuần
 
-1. **Chuyển mình thành Cloud Data Engineer:** Từ người chưa có kiến thức về Cloud, làm chủ toàn bộ hạ tầng cốt lõi (IAM, VPC, EC2, S3) và hệ sinh thái Big Data của AWS (Glue, Athena, EMR, Redshift, Airflow, Lake Formation).
-2. **Kỹ năng giải quyết bài toán thực tế:** Sở hữu tư duy thiết kế hệ thống dữ liệu hiện đại (Modern Data Lakehouse), cân bằng hoàn hảo giữa hiệu năng, độ sẵn sàng cao, bảo mật và tối ưu chi phí.
-3. **Bộ tài liệu báo cáo thực tập chuyên nghiệp:** Một trang tài liệu Hugo hoàn chỉnh, đẹp mắt và chi tiết, sẵn sàng làm Portfolio để tự tin ứng tuyển các vị trí Data Engineer / Cloud Engineer tại các doanh nghiệp hàng đầu.
+1. **Nắm vững bức tranh cốt lõi:** Hiểu cách kết nối S3, Glue, Athena, Iceberg, Lambda, SQS, Kinesis/Firehose, Redshift Serverless, Step Functions, Terraform, Lake Formation và QuickSight.
+2. **Đóng góp thực tế trong dự án nhóm:** Hoàn thành vai trò **Member 5** với bộ giả lập 10.000 đơn, Chaos Testing, đối soát 3 lớp và Dashboard QuickSight 7 KPI cho **GHN Logistics Analytics Platform**.
+3. **Sẵn sàng cho bước tiếp theo:** Có Portfolio hoàn chỉnh và nền tảng vững để đi phỏng vấn hoặc ôn thi chứng chỉ **DEA-C01**.

@@ -1,35 +1,29 @@
 ---
 title: "Week 1 Worklog"
-date: 2026-10-09
+date: 2026-10-03
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
 
-### Week 1 Objectives:
+### Week 1 Summary
 
-* Master fundamental concepts of **Cloud Computing** and **AWS Global Infrastructure**.
-* Understand security and access governance via **AWS IAM (Identity & Access Management)** — the foundation for data service authorization.
-* Learn core compute and storage architectures: **Amazon EC2** and **Amazon EBS**.
-* Set up a local study environment and explore AWS simulation tools (LocalStack, Docker, AWS CLI) without requiring a credit card or paid AWS account.
+This week focused on the essential first steps before working with AWS data services: securing the account, setting a budget alert, managing permissions with **IAM**, and understanding the basics of a private cloud network (**VPC**).
 
 ---
 
-### Core Learning Topics & Research Modules This Week:
+### What I Learned & Practiced (Thu – Fri – Sat)
 
-| Day | Focus Area | Detailed Study Topics & Core Keywords | Recommended Resources & Emulation Tools |
+| Day | Topic | What I Learned | Hands-on Practice |
 | :---: | :--- | :--- | :--- |
-| **Fri** | **Cloud Fundamentals & AWS Infra** | • **Cloud Paradigms:** IaaS vs PaaS vs SaaS; Public vs Private vs Hybrid Cloud.<br>• **AWS Global Infrastructure:** Regions, Availability Zones (AZs), Data Centers, Edge Locations / CloudFront PoPs.<br>• **Responsibility Model:** AWS Shared Responsibility Model (Security OF the Cloud vs Security IN the Cloud). | • [AWS Global Infrastructure Overview](https://aws.amazon.com/about-aws/global-infrastructure/)<br>• [AWS Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/) |
-| **Sat** | **AWS IAM (Security & Permissions)** | • **Root Account:** Why the root account must be secured with MFA and locked.<br>• **IAM Entities:** IAM Users, Groups, Roles, Policies.<br>• **IAM Policies JSON:** Structure of Effect (Allow/Deny), Action, Resource, Condition.<br>• **IAM Roles vs Users:** When to use Roles (for EC2, Lambda, Glue) instead of hardcoded long-term credentials. | • [AWS IAM Core Concepts](https://docs.aws.amazon.com/iam/latest/UserGuide/introduction.html)<br>• [AWS Policy Generator](https://awspolicygen.s3.amazonaws.com/policygen.html) |
-| **Mon** | **Management Tools & Local Emulation** | • **AWS CLI v2:** Installation, `aws configure`, managing named profiles.<br>• **No-Credit-Card Learning:** Exploring **LocalStack** (AWS local cloud emulator via Docker) and **AWS Educate** (free training accounts without credit cards). | • [AWS CLI Installation Guide](https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html)<br>• [LocalStack Documentation](https://docs.localstack.cloud/getting-started/) |
-| **Tue** | **Amazon EC2 (Virtual Compute)** | • **EC2 Architecture:** vCPU, RAM, Instance families (T-series General Purpose, C-series Compute, R-series Memory for Big Data).<br>• **AMI (Amazon Machine Image):** Linux 2023, Ubuntu, Custom AMI.<br>• **EC2 Security:** SSH Key Pairs (.pem / .ppk), Security Groups (Stateful firewall rules).<br>• **Connection Mechanics:** SSH, EC2 Instance Connect, AWS Systems Manager (SSM) Session Manager. | • [Amazon EC2 Basics](https://docs.aws.amazon.com/ec2/latest/userguide/concepts.html)<br>• Video: AWS EC2 Deep Dive - AWS Skill Builder |
-| **Wed** | **Amazon EBS (Block Storage)** | • **EBS Volume Concepts:** Network-attached storage within a single AZ.<br>• **Volume Types:** General Purpose SSD (gp2, gp3), Provisioned IOPS SSD (io1, io2), Throughput Optimized HDD (st1 for large streaming/batch logs).<br>• **EBS Snapshots:** Incremental backup mechanism backed by S3. | • [Amazon EBS Volume Types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html) |
-| **Thu** | **Synthesis & Self-Assessment** | • Review connection model: IAM Role -> EC2 -> Attached EBS Volume.<br>• Practice sample practice questions (aligned with Cloud Practitioner & SAA).<br>• Complete personal study notes and architecture cheatsheet. | • [AWS Skill Builder Free Learning](https://explore.skillbuilder.aws/) |
+| **Thu (01/10)** | **AWS Basics, MFA & Cost Alerts** | • **Regions & Availability Zones:** AWS groups data centers into Regions around the world so services stay reliable.<br>• **Shared Responsibility:** AWS secures the cloud hardware; we secure our own accounts, data, and settings.<br>• **Cost Control:** Always lock the Root account with MFA and set **AWS Budgets** alerts on Day 1. | • Enabled MFA on Root, created an Admin user, and set a 5 USD monthly budget alert.<br>• [AWS Budgets Guide](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) |
+| **Fri (02/10)** | **Permissions with IAM & AWS CLI** | • **IAM Users vs Roles:** Users are for people; **Roles** are temporary badges worn by AWS services (like Glue or Lambda) so passwords never live in code.<br>• **Least Privilege:** Grant only the exact permissions needed.<br>• **AWS CLI & `boto3`:** Installing AWS CLI v2 and Python `boto3` to interact with AWS from the terminal. | • Wrote a simple IAM Policy for one S3 folder, attached it to a Role, and tested `aws sts get-caller-identity`.<br>• [AWS IAM User Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) |
+| **Sat (03/10)** | **Private Network Basics (VPC & S3 Endpoint)** | • **Public vs Private Subnets:** Public subnets reach the internet; Private subnets stay hidden (where databases and data workers should run).<br>• **S3 Gateway Endpoint:** A free internal shortcut inside AWS so private data jobs reach S3 without paying NAT Gateway fees. | • Built a basic VPC with Public/Private Subnets and attached an **S3 Gateway Endpoint**.<br>• [VPC Endpoints for Amazon S3](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html) |
 
 ---
 
-### Target Outcomes & Competency Checklist:
+### Key Takeaways
 
-1. **Foundational Clarity:** Able to explain why enterprises migrate to cloud and how to choose optimal regions (latency, cost, compliance).
-2. **IAM Proficiency:** Capable of reading and drafting JSON IAM Policies (e.g., granting read-only S3 access to a specific role).
-3. **Compute & Storage Discernment:** Clear differentiation between ephemeral Instance Store and persistent EBS; knowing which EC2 type suits data workloads.
+1. Enable **MFA** and **AWS Budgets** alerts before creating any AWS resources.
+2. Use **IAM Roles** with minimum permissions instead of saving access keys in scripts.
+3. Adding an **S3 Gateway Endpoint** keeps S3 data transfers private and free.

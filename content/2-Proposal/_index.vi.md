@@ -9,7 +9,7 @@ pre: " <b> 2. </b> "
 ## Dự Án: Nền Tảng Dữ Liệu Logistics Cho GHN (GHN Logistics Analytics Platform)
 
 * **Đơn vị thực hiện:** Nhóm HelloWorld
-* **Thành viên phụ trách kỹ thuật (Member 2):** Đinh Hoàng Phương (Data Engineering / Real-time Serving & State Machine)
+* **Thành viên phụ trách kỹ thuật (Member 2):** Nguyễn Vũ Minh (Data Engineering / Real-time Serving & State Machine)
 * **Vai trò hệ thống:** Nền tảng dữ liệu phía doanh nghiệp / đối tác tích hợp (Merchant Data Platform), kết nối trực tiếp với dịch vụ vận chuyển Giao Hàng Nhanh (GHN)
 * **Trạng thái:** Kiến trúc đã chốt, hoàn thiện bộ kiểm thử và sẵn sàng triển khai
 

@@ -1,18 +1,12 @@
 ---
-title : "Truy cập S3 từ VPC"
-date : 2024-01-01 
-weight : 3
-chapter : false
-pre : " <b> 5.3. </b> "
+title: "Tầng Thu thập & Phục vụ Thời gian thực"
+date: 2026-11-15
+weight: 3
+chapter: false
+pre: " <b> 5.3. </b> "
 ---
 
-#### Sử dụng Gateway endpoint
+Phần này trình bày nửa đầu của đường ống dữ liệu (**Thu thập** và **Phục vụ thời gian thực**), chịu trách nhiệm nhận webhook từ GHN, sao lưu dữ liệu gốc, đảm bảo thứ tự sự kiện theo mã đơn qua **SQS FIFO** và cập nhật trạng thái đơn tức thì trên **Amazon DynamoDB**.
 
-Trong phần này, bạn sẽ tạo một Gateway endpoint để truy cập Amazon S3 từ một EC2 instance. Gateway endpoint sẽ cho phép tải một object lên S3 bucket mà không cần sử dụng Internet Công cộng. Để tạo endpoint, bạn phải chỉ định VPC mà bạn muốn tạo endpoint và dịch vụ (trong trường hợp này là S3) mà bạn muốn thiết lập kết nối.
-
-![overview](/images/5-Workshop/5.3-S3-vpc/diagram2.png)
-
-#### Nội dung
-
-- [Tạo gateway endpoint](3.1-create-gwe/)
-- [Test gateway endpoint](3.2-test-gwe/)
+1. [5.3.1 Webhook Receiver, S3 Raw & SQS FIFO](5.3.1-create-gwe/)
+2. [5.3.2 Lambda Processor & Máy trạng thái hai cấp](5.3.2-test-gwe/)

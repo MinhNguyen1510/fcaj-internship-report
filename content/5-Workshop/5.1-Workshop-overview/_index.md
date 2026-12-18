@@ -1,54 +1,69 @@
 ---
-title: "Workshop Overview"
+title: "Workshop Overview & Architecture"
 date: 2026-11-15
 weight: 1
 chapter: false
 pre: " <b> 5.1. </b> "
 ---
 
-### 1. Introduction to VPC Endpoints and Cloud Network Security
+### 1. System Architecture
 
-In Amazon Web Services (AWS) architecture, **Amazon S3** is fundamentally a public cloud service whose service endpoints resolve to public IP addresses reachable across the Internet. However, for enterprise data systems handling sensitive customer or financial transactions, transmitting internal traffic over the public Internet poses critical security vulnerabilities and compliance violations.
+The **GHN Logistics Analytics Platform** follows a **Webhook-first, SQS FIFO, and Serverless Apache Iceberg** design on Amazon Athena Engine v3 (and Trino locally). Every record has a clear path from ingestion to analytics with **zero silent drops**.
 
-To eliminate this operational exposure, AWS provides **VPC Endpoints powered by AWS PrivateLink**:
-* **VPC Endpoints** are horizontally scaled, redundant, and highly available virtual network components managed by AWS.
-* They enable compute workloads (such as Amazon EC2 instances, EKS containers, or AWS Lambda functions) to communicate privately and directly with supported AWS services across the AWS global private network backbone—**without traversing the public Internet**, without requiring public IP assignments, and without depending on Internet Gateways or NAT Gateways.
+```mermaid
+flowchart LR
+  WH[GHN Webhook] --> APIGW[API Gateway / Local Receiver]
+  APIGW --> RECV[Webhook Handler]
+  RECV --> RAW[(S3 Raw)]
+  RECV --> WATCH[(DynamoDB Watchlist)]
+  RECV --> FIFO[("SQS FIFO")]
+  FIFO --> PROC[Lambda Processor]
+  PROC --> DDB[(DynamoDB Orders)]
+  PROC --> DLQ[SQS DLQ]
+  PROC --> BRZ[(Bronze JSON + Iceberg)]
+  BRZ --> STG[(Iceberg Staging)]
+  STG --> SIL[(Iceberg Silver)]
+  SIL --> GOLD[(Iceberg Gold KPIs)]
+  GOLD --> QS[Athena / QuickSight]
+```
 
 ---
 
-### 2. Comparing the Two VPC Endpoint Architectural Patterns for Amazon S3
+### 2. Storage Layers & Source of Truth
 
-AWS provides two distinct endpoint mechanisms designed for different network topologies and deployment scenarios:
+| Layer | Storage | Role | Retention |
+|---|---|---|---|
+| **Raw** | S3 Raw Bucket | Immutable backup of webhook payloads, reconciliation, and DLQ quarantine | 30d Hot → Glacier → expire 365d |
+| **Bronze** | S3 / MinIO Warehouse + Iceberg Events | Immutable event index with raw URI and SHA-256 checksum | 90 days |
+| **Quarantine** | Iceberg Quarantine Table | Isolates invalid types, out-of-range values, or invalid statuses | 30 days (auto-cleaned 02:00 ICT) |
+| **Staging** | Iceberg Normalized Orders | Flattened 28-column normalized input for SQL MERGE | 7 days (auto-cleaned 02:00 ICT) |
+| **Silver** | Iceberg Order Events & Orders (+ Masked View) | Append-only event history and current order state | Unlimited (compacted daily) |
+| **Dimensions** | Iceberg Dimension Tables (Shops, Provinces, Services) | Multi-shop, North–Central–South province, and SLA reference data | Idempotent sync |
+| **Gold** | Iceberg KPI Tables (Delivery, Shop Daily, Route) | Daily, shop, and route KPIs & SLA compliance (0 PII) | Unlimited (compacted daily) |
+| **Serving** | Amazon DynamoDB Orders Table | Sub-15ms single-order lookup by order code | Unlimited |
 
-| Evaluation Dimension | Gateway VPC Endpoint | Interface VPC Endpoint (AWS PrivateLink) |
+---
+
+### 3. AWS CDK Stack Dependency Graph
+
+The infrastructure is organized into 5 Python AWS CDK stacks without provisioning a VPC or NAT Gateway by default (pure serverless), keeping estimated monthly cost around **~$40/month**:
+
+```text
+BaseStack (S3 Raw/Curated/AthenaResults, KMS CMK, DynamoDB Orders & Watchlist)
+├── IngestionStack   (API Gateway, WebhookReceiver, SQS FIFO + DLQ, Reconciler, MasterData, Secrets)
+├── ProcessingStack  (Processor Lambda, Processing DLQ, SQS Event Source Mapping)
+├── AnalyticsStack   (Glue Data Catalog, Athena v3 Workgroup)
+└── MonitoringStack  (CloudWatch Dashboard, 8 Alarms, SNS Alerts, Monthly Budget)
+```
+
+---
+
+### 4. Team Module Ownership (5 Members)
+
+| Module | Owner | Scope |
 |---|---|---|
-| **Underlying Mechanism** | Prefix-based route entry inside VPC Route Tables | Dedicated Elastic Network Interface (ENI) with Private IP in Subnet |
-| **Resolution Protocol** | AWS Service Prefix List (`pl-xxxx`) | Private DNS name resolution |
-| **Connectivity Scope** | Compute resources hosted directly inside the VPC | Resources inside VPC, peered VPCs, and **On-Premises networks** |
-| **Pricing Model** | **Completely Free** (Zero hourly or data transfer cost) | Hourly ENI provisioning fee plus per-GB data processing fees |
-| **Supported Services** | Amazon S3 and Amazon DynamoDB | Over 100+ AWS services and external partner SaaS |
-
----
-
-### 3. Hands-on Workshop Architecture Scenario
-
-This workshop guides you through implementing an end-to-end **secure hybrid connectivity model to Amazon S3**, combining both Gateway and Interface endpoints within a simulated enterprise multi-VPC environment:
-
-1. **VPC Cloud (Simulating AWS Cloud Infrastructure):**
-   * Hosts cloud-native compute workloads (an EC2 instance residing in a Private Subnet).
-   * Configures a **Gateway VPC Endpoint** enabling internal workloads to read and write data to Amazon S3 at high throughput, minimal latency, and zero cost without internet egress.
-2. **VPC On-Premise (Simulating Corporate Datacenter / Branch Office):**
-   * Emulates a traditional enterprise on-premises facility or manufacturing plant.
-   * Runs an EC2 instance configured with **StrongSwan IPsec VPN** connected to **AWS Transit Gateway** to establish an encrypted Site-to-Site VPN tunnel.
-   * Provisions an **Interface VPC Endpoint (AWS PrivateLink)** so that on-premises applications can resolve and access Amazon S3 buckets in the cloud using local private IP addresses across the private VPN connection.
-
-![Workshop VPC Endpoint Overview Architecture](/images/5-Workshop/5.1-Workshop-overview/diagram1.png)
-
----
-
-### 4. Practical Relevance to the GHN Logistics Analytics Platform
-
-The networking and access patterns explored in this workshop provide critical foundational knowledge for enterprise data platforms such as the **GHN Logistics Analytics Platform**:
-* **Securing Sensitive Lakehouse Datasets:** S3 buckets hosting logistics waybills and PII records (`raw`, `bronze`, `silver`) are shielded at the network layer, accessible strictly from private subnets via VPC Endpoints.
-* **Network Cost Optimization:** Implementing Gateway Endpoints for Amazon S3 and Amazon DynamoDB eliminates recurring NAT Gateway data processing fees ($0.045/GB), saving hundreds of dollars monthly when executing micro-batch pipelines.
-* **Data Exfiltration Prevention:** Through **VPC Endpoint Policies**, security administrators can enforce granular restrictions ensuring workloads only communicate with authorized enterprise S3 buckets, preventing data exfiltration to unauthorized personal accounts.
+| **1. Ingestion, Webhook & Reconciliation** | Member 1 | API Gateway/Local Receiver, S3 Raw, Watchlist, Reconciler with Fencing Lease |
+| **2. Real-Time Serving & State Machine** | Member 2 | SQS FIFO Consumer, Lambda Processor, DynamoDB Two-Level State Machine |
+| **3. Data Lakehouse & Apache Iceberg** | Member 3 | Bronze → Staging → Silver → Gold SQL MERGE, Step Functions Curation & Maintenance |
+| **4. Data Security & Compliance** | Member 4 | KMS CMK, PII masking view, static PII scanning, order redaction (Law 91/2025/QH15) |
+| **5. QA, Chaos Testing & BI Analytics** | Member 5 | 10k Chaos Simulator, 6 Chaos Tests (TC-01 → TC-06), 3-Layer Reconciliation, 7 QuickSight KPIs |
