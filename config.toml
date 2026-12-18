@@ -1,6 +1,6 @@
 baseURL = "https://MinhNguyen1510.github.io/fcaj-internship-report/"
 relativeURLs = false
-canonifyURLs = false
+canonifyURLs = true
 defaultContentLanguage = "en"
 buildFuture = true
 

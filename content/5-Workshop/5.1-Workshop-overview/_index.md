@@ -10,22 +10,22 @@ pre: " <b> 5.1. </b> "
 
 The **GHN Logistics Analytics Platform** follows a **Webhook-first, SQS FIFO, and Serverless Apache Iceberg** design on Amazon Athena Engine v3 (and Trino locally). Every record has a clear path from ingestion to analytics with **zero silent drops**.
 
-```mermaid
-flowchart LR
+{{< mermaid >}}
+graph LR
   WH[GHN Webhook] --> APIGW[API Gateway / Local Receiver]
   APIGW --> RECV[Webhook Handler]
-  RECV --> RAW[(S3 Raw)]
-  RECV --> WATCH[(DynamoDB Watchlist)]
-  RECV --> FIFO[("SQS FIFO")]
+  RECV --> RAW[S3 Raw]
+  RECV --> WATCH[DynamoDB Watchlist]
+  RECV --> FIFO[SQS FIFO]
   FIFO --> PROC[Lambda Processor]
-  PROC --> DDB[(DynamoDB Orders)]
+  PROC --> DDB[DynamoDB Orders]
   PROC --> DLQ[SQS DLQ]
-  PROC --> BRZ[(Bronze JSON + Iceberg)]
-  BRZ --> STG[(Iceberg Staging)]
-  STG --> SIL[(Iceberg Silver)]
-  SIL --> GOLD[(Iceberg Gold KPIs)]
+  PROC --> BRZ[Bronze JSON + Iceberg]
+  BRZ --> STG[Iceberg Staging]
+  STG --> SIL[Iceberg Silver]
+  SIL --> GOLD[Iceberg Gold KPIs]
   GOLD --> QS[Athena / QuickSight]
-```
+{{< /mermaid >}}
 
 ---
 

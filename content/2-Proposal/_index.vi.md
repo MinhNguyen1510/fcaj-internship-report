@@ -67,7 +67,7 @@ Ba đặc điểm kỹ thuật mang tính thách thức quyết định thiết 
 
 ![Sơ đồ kiến trúc tổng thể GHN Logistics Analytics Platform](/images/2-Proposal/architechture_proposal.png)
 
-```mermaid
+{{< mermaid >}}
 graph TD
   WH[GHN Webhook] --> APIGW[Amazon API Gateway]
   APIGW --> RECEIVER[Webhook Receiver Lambda]
@@ -85,7 +85,7 @@ graph TD
   EVENTS --> GOLD[Iceberg gold.delivery_kpis]
   ORDERS --> QS[Amazon QuickSight]
   GOLD --> QS
-```
+{{< /mermaid >}}
 
 ### 4.1. Phân tầng dữ liệu và Nguồn sự thật (Single Source of Truth)
 

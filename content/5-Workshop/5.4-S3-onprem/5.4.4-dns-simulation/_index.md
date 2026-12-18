@@ -42,7 +42,7 @@ The live **Amazon QuickSight** dashboard summarizes **3,901 orders** across 2026
 
 [Download / View Full QuickSight Dashboard (PDF)](/images/5-Workshop/quicksight-dashboard.pdf)
 
-<iframe src="/images/5-Workshop/quicksight-dashboard.pdf" width="100%" height="750px" style="border: 1px solid #ddd; border-radius: 6px;"></iframe>
+<iframe src="../../../images/5-Workshop/quicksight-dashboard.pdf" width="100%" height="750px" style="border: 1px solid #ddd; border-radius: 6px;"></iframe>
 
 ---
 
