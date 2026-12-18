@@ -9,7 +9,7 @@ pre: " <b> 2. </b> "
 ## Project: Logistics Data Platform for GHN (GHN Logistics Analytics Platform)
 
 * **Project Team:** HelloWorld Group
-* **Lead Engineer (Member 2):** Nguyen Vu Minh (Data Engineering / Real-time Serving & State Machine)
+* **Member 5:** Nguyen Vu Minh (QA, Chaos Testing & BI Analytics)
 * **System Role:** Enterprise Merchant Data Platform integrating directly with Giao Hang Nhanh (GHN) carrier logistics services
 * **Status:** Architecture finalized, comprehensive test suite passing, ready for deployment
 
@@ -67,25 +67,10 @@ Three technical characteristics drive the architectural design:
 
 ![Overall Architecture Diagram of GHN Logistics Analytics Platform](/images/2-Proposal/architechture_proposal.png)
 
-{{< mermaid >}}
-graph TD
-  WH[GHN Webhook] --> APIGW[Amazon API Gateway]
-  APIGW --> RECEIVER[Webhook Receiver Lambda]
-  RECEIVER --> RAW[Amazon S3 Raw]
-  RECEIVER --> FIFO[Amazon SQS FIFO]
-  CRON[EventBridge Cron 03:00] --> RECON[Reconciliation Lambda]
-  RECON --> FIFO
-  FIFO --> PROC[Processor Lambda]
-  PROC --> DDB[Amazon DynamoDB Orders]
-  PROC --> DLQ[Amazon SQS DLQ]
-  PROC --> BRONZE[Amazon S3 Bronze Parquet]
-  BRONZE --> MERGE[Amazon Athena v3]
-  MERGE --> EVENTS[Iceberg silver.order_events]
-  MERGE --> ORDERS[Iceberg silver.orders]
-  EVENTS --> GOLD[Iceberg gold.delivery_kpis]
-  ORDERS --> QS[Amazon QuickSight]
-  GOLD --> QS
-{{< /mermaid >}}
+The data flows through three clear stages:
+1. **Ingestion:** GHN sends real-time webhooks through API Gateway to the Webhook Receiver, which backs up raw JSON to Amazon S3 Raw, registers open orders in Watchlist, and pushes events into SQS FIFO (with a daily 03:00 reconciliation check for any missed webhooks).
+2. **Real-Time Serving:** The Processor Lambda reads from SQS FIFO, validates order transitions using the Two-Level State Machine, updates DynamoDB Orders for sub-15ms lookups, and sends any invalid records to SQS DLQ.
+3. **Lakehouse & BI Analytics:** Events are archived to S3 Bronze and transformed via Amazon Athena v3 into Apache Iceberg Silver and Gold tables, powering zero-PII KPI dashboards in Amazon QuickSight.
 
 ### 4.1. Data Layering and Single Source of Truth
 

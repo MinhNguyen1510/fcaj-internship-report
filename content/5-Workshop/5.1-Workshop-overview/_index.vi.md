@@ -8,24 +8,14 @@ pre: " <b> 5.1. </b> "
 
 ### 1. Kiến trúc hệ thống
 
-Hệ thống **GHN Logistics Analytics Platform** được thiết kế theo mô hình **Webhook-first, SQS FIFO và Serverless Apache Iceberg** chạy trên Amazon Athena Engine v3 (và Trino ở môi trường local). Mọi bản ghi đều có luồng xử lý rõ ràng và **không bao giờ bị rơi mất dữ liệu thầm lặng (zero silent drop)**.
+Hệ thống **GHN Logistics Analytics Platform** được thiết kế theo mô hình **Webhook-first, SQS FIFO và Serverless Apache Iceberg** chạy trên Amazon Athena Engine v3 (và Trino ở môi trường local). Mọi bản ghi đều đi qua 4 bước rõ ràng và **không bao giờ bị rơi mất dữ liệu thầm lặng**:
 
-{{< mermaid >}}
-graph LR
-  WH[GHN Webhook] --> APIGW[API Gateway / Local Receiver]
-  APIGW --> RECV[Webhook Handler]
-  RECV --> RAW[S3 Raw]
-  RECV --> WATCH[DynamoDB Watchlist]
-  RECV --> FIFO[SQS FIFO]
-  FIFO --> PROC[Lambda Processor]
-  PROC --> DDB[DynamoDB Orders]
-  PROC --> DLQ[SQS DLQ]
-  PROC --> BRZ[Bronze JSON + Iceberg]
-  BRZ --> STG[Iceberg Staging]
-  STG --> SIL[Iceberg Silver]
-  SIL --> GOLD[Iceberg Gold KPIs]
-  GOLD --> QS[Athena / QuickSight]
-{{< /mermaid >}}
+![Sơ đồ kiến trúc GHN Logistics Analytics Platform](/images/2-Proposal/architechture_proposal.png)
+
+1. **Nhận Webhook & Lưu bản gốc:** GHN gửi sự kiện vận đơn qua API Gateway tới Webhook Handler để sao lưu nguyên bản lên S3 Raw, ghi nhận đơn mở vào DynamoDB Watchlist và đẩy vào hàng đợi SQS FIFO.
+2. **Xử lý thời gian thực:** Lambda Processor đọc từ SQS FIFO, cập nhật trạng thái vào DynamoDB Orders theo Máy trạng thái hai cấp, đẩy bản ghi lỗi sang SQS DLQ và lưu bản sao vào tầng Bronze.
+3. **Tổng hợp Lakehouse:** Tầng Staging chuẩn hóa dữ liệu và gộp vào các bảng Apache Iceberg Silver và Gold qua Athena v3 / Trino.
+4. **Báo cáo BI:** **Amazon QuickSight** đọc dữ liệu từ các bảng Gold (0 PII) và View che mờ để hiển thị 7 chỉ số KPI vận hành.
 
 ---
 

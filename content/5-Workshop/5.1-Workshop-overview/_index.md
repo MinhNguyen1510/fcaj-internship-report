@@ -8,24 +8,14 @@ pre: " <b> 5.1. </b> "
 
 ### 1. System Architecture
 
-The **GHN Logistics Analytics Platform** follows a **Webhook-first, SQS FIFO, and Serverless Apache Iceberg** design on Amazon Athena Engine v3 (and Trino locally). Every record has a clear path from ingestion to analytics with **zero silent drops**.
+The **GHN Logistics Analytics Platform** follows a **Webhook-first, SQS FIFO, and Serverless Apache Iceberg** design on Amazon Athena Engine v3 (and Trino locally). Every record follows a clear end-to-end flow with **zero silent drops**:
 
-{{< mermaid >}}
-graph LR
-  WH[GHN Webhook] --> APIGW[API Gateway / Local Receiver]
-  APIGW --> RECV[Webhook Handler]
-  RECV --> RAW[S3 Raw]
-  RECV --> WATCH[DynamoDB Watchlist]
-  RECV --> FIFO[SQS FIFO]
-  FIFO --> PROC[Lambda Processor]
-  PROC --> DDB[DynamoDB Orders]
-  PROC --> DLQ[SQS DLQ]
-  PROC --> BRZ[Bronze JSON + Iceberg]
-  BRZ --> STG[Iceberg Staging]
-  STG --> SIL[Iceberg Silver]
-  SIL --> GOLD[Iceberg Gold KPIs]
-  GOLD --> QS[Athena / QuickSight]
-{{< /mermaid >}}
+![GHN Logistics Analytics Platform Architecture](/images/2-Proposal/architechture_proposal.png)
+
+1. **Webhook & Backup:** GHN sends delivery events through API Gateway to the Webhook Handler, which saves the raw payload to S3 Raw, tracks open orders in DynamoDB Watchlist, and queues events in SQS FIFO.
+2. **Real-Time Processing:** The Lambda Processor consumes SQS FIFO, updates DynamoDB Orders using the Two-Level State Machine, sends invalid records to SQS DLQ, and writes events to Bronze.
+3. **Lakehouse Aggregation:** Staging normalizes records and merges them into Apache Iceberg Silver and Gold KPI tables via Athena v3 / Trino.
+4. **BI Analytics:** **Amazon QuickSight** reads strictly from zero-PII Gold tables and masked views to display 7 operational KPIs.
 
 ---
 

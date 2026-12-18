@@ -9,7 +9,7 @@ pre: " <b> 2. </b> "
 ## Dự Án: Nền Tảng Dữ Liệu Logistics Cho GHN (GHN Logistics Analytics Platform)
 
 * **Đơn vị thực hiện:** Nhóm HelloWorld
-* **Thành viên phụ trách kỹ thuật (Member 2):** Nguyễn Vũ Minh (Data Engineering / Real-time Serving & State Machine)
+* **Thành viên phụ trách kỹ thuật (Member 5):** Nguyễn Vũ Minh (QA, Chaos Testing & BI Analytics)
 * **Vai trò hệ thống:** Nền tảng dữ liệu phía doanh nghiệp / đối tác tích hợp (Merchant Data Platform), kết nối trực tiếp với dịch vụ vận chuyển Giao Hàng Nhanh (GHN)
 * **Trạng thái:** Kiến trúc đã chốt, hoàn thiện bộ kiểm thử và sẵn sàng triển khai
 
@@ -67,25 +67,10 @@ Ba đặc điểm kỹ thuật mang tính thách thức quyết định thiết 
 
 ![Sơ đồ kiến trúc tổng thể GHN Logistics Analytics Platform](/images/2-Proposal/architechture_proposal.png)
 
-{{< mermaid >}}
-graph TD
-  WH[GHN Webhook] --> APIGW[Amazon API Gateway]
-  APIGW --> RECEIVER[Webhook Receiver Lambda]
-  RECEIVER --> RAW[Amazon S3 Raw]
-  RECEIVER --> FIFO[Amazon SQS FIFO]
-  CRON[EventBridge Cron 03:00] --> RECON[Reconciliation Lambda]
-  RECON --> FIFO
-  FIFO --> PROC[Processor Lambda]
-  PROC --> DDB[Amazon DynamoDB Orders]
-  PROC --> DLQ[Amazon SQS DLQ]
-  PROC --> BRONZE[Amazon S3 Bronze Parquet]
-  BRONZE --> MERGE[Amazon Athena v3]
-  MERGE --> EVENTS[Iceberg silver.order_events]
-  MERGE --> ORDERS[Iceberg silver.orders]
-  EVENTS --> GOLD[Iceberg gold.delivery_kpis]
-  ORDERS --> QS[Amazon QuickSight]
-  GOLD --> QS
-{{< /mermaid >}}
+Luồng dữ liệu đi qua 3 bước rõ ràng:
+1. **Thu thập (Ingestion):** GHN đẩy webhook thời gian thực qua API Gateway vào Webhook Receiver để lưu bản gốc lên S3 Raw, ghi nhận đơn mở vào Watchlist và đưa sự kiện vào hàng đợi SQS FIFO (kèm job đối soát 03:00 sáng hằng ngày để bù các webhook bị rớt).
+2. **Phục vụ tức thì (Real-Time Serving):** Processor Lambda đọc từng sự kiện từ SQS FIFO, kiểm tra thứ tự trạng thái hợp lệ để cập nhật DynamoDB Orders (tra cứu dưới 15ms) và tách bản ghi lỗi sang SQS DLQ.
+3. **Phân tích Lakehouse & BI:** Dữ liệu được lưu vào S3 Bronze rồi tổng hợp qua Amazon Athena v3 thành các bảng Apache Iceberg Silver và Gold, phục vụ báo cáo không chứa PII trên Amazon QuickSight.
 
 ### 4.1. Phân tầng dữ liệu và Nguồn sự thật (Single Source of Truth)
 
