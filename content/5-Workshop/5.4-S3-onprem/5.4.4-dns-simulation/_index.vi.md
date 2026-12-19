@@ -44,7 +44,7 @@ Dashboard **Amazon QuickSight** trực quan hóa **3.901 đơn hàng** trong nă
 
 [Xem / Tải xuống Dashboard QuickSight (PDF)](/images/5-Workshop/quicksight-dashboard.pdf)
 
-<iframe src="../../../images/5-Workshop/quicksight-dashboard.pdf" width="100%" height="750px" style="border: 1px solid #ddd; border-radius: 6px;"></iframe>
+<iframe src="../../../../images/5-Workshop/quicksight-dashboard.pdf" width="100%" height="750px" style="border: 1px solid #ddd; border-radius: 6px;"></iframe>
 
 ---
 
