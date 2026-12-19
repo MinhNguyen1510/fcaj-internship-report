@@ -41,3 +41,19 @@ Below is the key event I attended:
 &emsp;**Key Takeaways:**
 * Learned the **Build, Break, Heal** CloudOps approach using **AWS Fault Injection Service (FIS)** and self-healing automation (CloudWatch → EventBridge → Step Functions → Lambda → SSM).
 * Understood multi-account network inspection with **Transit Gateway** and **Gateway Load Balancer (GWLB)**, plus HA metrics (**RTO, RPO, SLO, MTTR**) and avoiding health-check anti-patterns.
+
+---
+
+### [Event 3: From Coding Agents towards the Software Factory](4.3-Event3/)
+
+&emsp;**Event Name:** 3-Hour Workshop: From Coding Agents towards the Software Factory
+
+&emsp;**Date:** 19/12/2026
+
+&emsp;**Location:** AWS Office, Ho Chi Minh City
+
+&emsp;**Role:** Attendee
+
+&emsp;**Key Takeaways:**
+* Explored how AI coding agents are shifting engineering bottlenecks toward **Trust & Governance**, and the trade-offs between **Speed vs. Quality** and **Autonomy vs. Control**.
+* Learned how to organize a **Knowledge Hub** (ADRs, standards, test cases, runbooks) so engineers retain system ownership and engineering judgement.

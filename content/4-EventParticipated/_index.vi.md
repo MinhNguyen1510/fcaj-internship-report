@@ -41,3 +41,19 @@ Dưới đây là sự kiện tiêu biểu mà mình đã tham gia:
 &emsp;**Giá trị thu hoạch:**
 * Nắm tư duy **Build, Break, Heal** trong CloudOps với **AWS Fault Injection Service (FIS)** và luồng tự phục hồi (CloudWatch → EventBridge → Step Functions → Lambda → SSM).
 * Hiểu kiến trúc kiểm tra lưu lượng Multi-Account qua **Transit Gateway** + **Gateway Load Balancer (GWLB)**, cách tính **RTO, RPO, SLO, MTTR** và tránh sai lầm thiết kế health check gọi xuống DB.
+
+---
+
+### [Event 3: From Coding Agents towards the Software Factory](4.3-Event3/)
+
+&emsp;**Tên sự kiện:** Workshop 3 giờ: From Coding Agents towards the Software Factory
+
+&emsp;**Thời gian:** 19/12/2026
+
+&emsp;**Địa điểm:** Văn phòng AWS, TP. Hồ Chí Minh
+
+&emsp;**Vai trò trong sự kiện:** Người tham dự (Attendee)
+
+&emsp;**Giá trị thu hoạch:**
+* Hiểu sự chuyển dịch khi AI Coding Agents tham gia phát triển phần mềm: điểm nghẽn mới là **Trust & Governance**, cùng các đánh đổi **Tốc độ vs. Chất lượng** và **Tự chủ vs. Kiểm soát**.
+* Nắm cách tổ chức **Knowledge Hub** (ADRs, chuẩn code, test case, runbook) để kỹ sư giữ vững tư duy hệ thống và quyền làm chủ sản phẩm.
