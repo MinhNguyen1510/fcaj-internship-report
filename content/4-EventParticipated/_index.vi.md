@@ -25,3 +25,19 @@ Dưới đây là sự kiện tiêu biểu mà mình đã tham gia:
 &emsp;**Giá trị thu hoạch:**
 * Lắng nghe các diễn giả trong cộng đồng AWS chia sẻ góc nhìn thực tế về Điện toán đám mây, Trí tuệ nhân tạo (AI) và định hướng chuẩn bị cho các vị trí Cloud & Data Engineering.
 * Giao lưu cùng liên minh các câu lạc bộ sinh viên AWS Student Builder Groups từ các trường đại học tại TP.HCM (HUFLIT, HCMUTE, PTIT, SGU) và mở rộng mạng lưới kết nối bạn bè cùng ngành.
+
+---
+
+### [Event 2: AWS CloudOps, Resilience & High Availability Tech Talk](4.2-Event2/)
+
+&emsp;**Tên sự kiện:** AWS CloudOps, Resilience & High Availability Tech Talk (First Cloud AI Journey)
+
+&emsp;**Thời gian:** 14/12/2026
+
+&emsp;**Địa điểm:** Văn phòng AWS Vietnam, Tòa nhà Bitexco Financial Tower, Quận 1, TP. Hồ Chí Minh
+
+&emsp;**Vai trò trong sự kiện:** Người tham dự (Attendee)
+
+&emsp;**Giá trị thu hoạch:**
+* Nắm tư duy **Build, Break, Heal** trong CloudOps với **AWS Fault Injection Service (FIS)** và luồng tự phục hồi (CloudWatch → EventBridge → Step Functions → Lambda → SSM).
+* Hiểu kiến trúc kiểm tra lưu lượng Multi-Account qua **Transit Gateway** + **Gateway Load Balancer (GWLB)**, cách tính **RTO, RPO, SLO, MTTR** và tránh sai lầm thiết kế health check gọi xuống DB.

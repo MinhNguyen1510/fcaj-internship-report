@@ -25,3 +25,19 @@ Below is the key event I attended:
 &emsp;**Key Takeaways:**
 * Gained practical insights from AWS community speakers on Cloud Computing, Artificial Intelligence (AI), and how students can prepare for real-world Cloud & Data Engineering roles.
 * Participated in community exchanges connecting AWS Student Builder Groups across Ho Chi Minh City universities (HUFLIT, HCMUTE, PTIT, SGU) and expanded peer networks in Cloud and Data Engineering.
+
+---
+
+### [Event 2: AWS CloudOps, Resilience & High Availability Tech Talk](4.2-Event2/)
+
+&emsp;**Event Name:** AWS CloudOps, Resilience & High Availability Tech Talk (First Cloud AI Journey)
+
+&emsp;**Date:** 14/12/2026
+
+&emsp;**Location:** AWS Vietnam Office, Bitexco Financial Tower, District 1, Ho Chi Minh City
+
+&emsp;**Role:** Attendee
+
+&emsp;**Key Takeaways:**
+* Learned the **Build, Break, Heal** CloudOps approach using **AWS Fault Injection Service (FIS)** and self-healing automation (CloudWatch → EventBridge → Step Functions → Lambda → SSM).
+* Understood multi-account network inspection with **Transit Gateway** and **Gateway Load Balancer (GWLB)**, plus HA metrics (**RTO, RPO, SLO, MTTR**) and avoiding health-check anti-patterns.
