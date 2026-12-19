@@ -32,6 +32,8 @@ python3 scripts/init_lakehouse_local.py --env aws --bucket <DataBucketName>
 python3 scripts/sync_dimensions.py --target athena
 ```
 
+![AWS CloudFormation 5 CDK Stacks CREATE_COMPLETE](/images/5-Workshop/aws-console-cloudformation.png)
+
 ---
 
 ### 2. Tự động hóa & Giám sát hệ thống
@@ -39,7 +41,11 @@ python3 scripts/sync_dimensions.py --target athena
 * **AWS Step Functions:**
   * **Curation State Machine:** Chạy mỗi giờ vào phút :15 (né 02:00 ICT) để xử lý Staging → Silver → Gold.
   * **Maintenance State Machine:** Chạy hằng ngày lúc 02:00 ICT để dọn Staging (>7 ngày), Quarantine (>30 ngày) và nén file cho các bảng Silver & Gold.
-* **Amazon CloudWatch:** Gồm 8 Alarms (lỗi API 5xx, lỗi Processor, độ trễ hàng đợi, 3 DLQ và 2 Step Functions) gửi cảnh báo qua SNS kèm giới hạn ngân sách hằng tháng.
+* **Amazon CloudWatch:** Gồm 12 cảnh báo trạng thái `OK` cùng Dashboard `GHN-Pipeline-Ops` theo dõi thời gian thực (`6.68K` lượt gọi webhook, `6.66K` lượt chạy processor, `0` lỗi) gửi cảnh báo qua SNS kèm giới hạn ngân sách hằng tháng.
+
+![Amazon CloudWatch Alarms OK](/images/5-Workshop/aws-console-cloudwatch-alarms.png)
+
+![Amazon CloudWatch Dashboard GHN-Pipeline-Ops](/images/5-Workshop/aws-console-cloudwatch-dashboard.png)
 
 ---
 

@@ -24,7 +24,15 @@ Vào **03:00 sáng (ICT)** mỗi ngày, EventBridge kích hoạt hàm **Reconcil
 
 ---
 
-### 3. Chạy kiểm thử nhanh ở Local
+### 3. Minh chứng triển khai trên AWS Console
+
+Hàng đợi `WebhookQueue.fifo` hoạt động ổn định và toàn bộ các Dead-Letter Queue (DLQ) giữ mức `0` thông điệp lỗi sau khi chạy luồng thực tế:
+
+![Amazon SQS FIFO và DLQs trên AWS Console](/images/5-Workshop/aws-console-ingestion.png)
+
+---
+
+### 4. Chạy kiểm thử nhanh ở Local
 
 ```bash
 # Chạy smoke test tự động (Webhook giả -> SQS FIFO -> Processor -> DynamoDB + MinIO Bronze)

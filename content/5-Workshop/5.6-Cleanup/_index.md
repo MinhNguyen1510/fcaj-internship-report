@@ -28,6 +28,8 @@ cd ..
 
 *(On Windows PowerShell, use `cdk.cmd` instead of `cdk`.)*
 
+![AWS CloudFormation Cleanup DELETE_COMPLETE](/images/5-Workshop/aws-console-cleanup-cfn.png)
+
 #### 2. Remove Retained Resources
 
 * **S3 Buckets (raw, curated, athena-results):** Empty objects, clear object versions/delete markers if Versioning is enabled, and remove the buckets:
@@ -74,6 +76,10 @@ Amazon QuickSight (~$24/Author/month) is managed outside CDK. Open **QuickSight 
 #### 4. Verify AWS Billing
 
 After 24 hours, check **AWS Billing & Cost Management → Cost Explorer** to confirm zero ongoing charges.
+
+![AWS Billing Verification after Cleanup](/images/5-Workshop/aws-console-cleanup-billing.png)
+
+![AWS Credits Remaining Verification](/images/5-Workshop/aws-console-cleanup-credits.jpg)
 
 ---
 

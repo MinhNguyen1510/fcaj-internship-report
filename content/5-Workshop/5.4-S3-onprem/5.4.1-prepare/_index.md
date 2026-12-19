@@ -21,7 +21,15 @@ Instead of running heavy AWS Glue Spark clusters, the platform executes SQL-base
 
 ---
 
-### 2. Running the Lakehouse Locally
+### 2. AWS Step Functions Orchestration on AWS Console
+
+The `LakehouseCurationStateMachine` orchestrates all 6 curation steps from Staging to Silver and Gold on Athena v3, completing with `Succeeded`:
+
+![AWS Step Functions LakehouseCurationStateMachine](/images/5-Workshop/aws-console-stepfunctions.png)
+
+---
+
+### 3. Running the Lakehouse Locally
 
 ```bash
 # Project Bronze JSON from MinIO into Iceberg Staging

@@ -11,7 +11,8 @@ pre: " <b> 2. </b> "
 * **Project Team:** HelloWorld Group
 * **Member 5:** Nguyen Vu Minh (QA, Chaos Testing & BI Analytics)
 * **System Role:** Enterprise Merchant Data Platform integrating directly with Giao Hang Nhanh (GHN) carrier logistics services
-* **Status:** Architecture finalized, comprehensive test suite passing, ready for deployment
+* **Source & Demo:** [GitHub aws-workshop](https://github.com/nguyendinhtanloc-Org/aws-workshop) | [End-to-End AWS Demo Video](https://drive.google.com/file/d/1dhVB-bGcnkiNKpHfWtj2x_kJcyd5wAnU/view?usp=sharing)
+* **Status:** Architecture finalized, comprehensive test suite passing, deployed and verified on AWS Cloud
 
 ---
 
@@ -39,7 +40,7 @@ Total estimated infrastructure cost: **~$40/month**, well within the allocated $
 
 ## 2. Problem Statement and Business Context
 
-GHN serves as a primary shipping carrier for enterprise e-commerce merchants. Air waybill and fulfillment data constitute legal contractual documents and tax accounting evidence, requiring strict compliance with Vietnam Personal Data Protection regulations (**Decree 13/2023/ND-CP** and **Law 91/2025/QH15**).
+GHN serves as a primary shipping carrier for enterprise e-commerce merchants. Air waybill and fulfillment data constitute legal contractual documents and tax accounting evidence, requiring strict protection of customer Personally Identifiable Information (PII).
 
 Three technical characteristics drive the architectural design:
 
@@ -55,7 +56,7 @@ Three technical characteristics drive the architectural design:
 * Capture 100% of order lifecycle events, ensuring zero data loss even during carrier-to-cloud network interruptions.
 * Deliver sub-15ms single-order point lookups for customer support and operational tracking portals.
 * Provide operational KPI reports refreshed within 60 minutes of upstream occurrence.
-* Enforce regulatory compliance with Law 91/2025/QH15: BI consumers never view raw customer Personally Identifiable Information (PII).
+* Enforce strict PII governance: BI consumers never view raw customer Personally Identifiable Information (PII).
 
 ### Out of Scope
 * Physical inventory warehousing, product catalog management, and direct cash-on-delivery (COD) reconciliation.
@@ -65,7 +66,7 @@ Three technical characteristics drive the architectural design:
 
 ## 4. Proposed Solution Architecture
 
-![Overall Architecture Diagram of GHN Logistics Analytics Platform](/images/2-Proposal/architechture_proposal.png)
+![Overall Architecture Diagram of GHN Logistics Analytics Platform](/images/2-Proposal/aws-architecture.png)
 
 The data flows through three clear stages:
 1. **Ingestion:** GHN sends real-time webhooks through API Gateway to the Webhook Receiver, which backs up raw JSON to Amazon S3 Raw, registers open orders in Watchlist, and pushes events into SQS FIFO (with a daily 03:00 reconciliation check for any missed webhooks).
@@ -202,4 +203,16 @@ This operational expenditure sits comfortably within the **$200 AWS Credit** spo
 * **Week 3 - Data Governance & Chaos Verification:**  
   Provision AWS KMS CMK encryption, establish dynamic PII masking views, and validate Right to be Forgotten redaction workflows. Complete all 6 Chaos Test scenarios (TC-01 through TC-06).
 * **Week 4 - Staging Cloud Deployment & BI Visualizations:**  
-  Synthesize and deploy AWS CDK stacks to AWS Staging environment. Connect Amazon QuickSight and construct operational dashboards tracking 4 core logistics KPIs. Deliver technical documentation and operational runbooks.
+  Synthesize and deploy AWS CDK stacks to AWS Staging environment. Connect Amazon QuickSight and construct operational dashboards tracking 7 core logistics KPIs. Deliver technical documentation and operational runbooks.
+
+---
+
+## 12. AWS Well-Architected Framework Alignment
+
+The platform is engineered around the five pillars of the **AWS Well-Architected Framework**:
+
+* **Operational Excellence:** 100% Infrastructure as Code using AWS CDK (Python) across 5 independent stacks, CI/CD lint/typecheck/test gates, CloudWatch Alarms, SNS notifications, and an operational runbook.
+* **Security:** Zero hardcoded credentials (AWS Secrets Manager), at-rest encryption with **KMS CMK** key rotation, IAM Least Privilege, SQL PII Masking Views, and Right-to-be-Forgotten redaction.
+* **Reliability:** SQS FIFO preserves per-order sequencing, SQS DLQs isolate malformed records for replay, the 03:00 AM reconciliation job recovers dropped webhooks, and the Two-Level State Machine prevents out-of-order overwrites.
+* **Performance Efficiency:** Dual-path design separates OLTP point lookups (DynamoDB < 15ms) from OLAP analytics (Athena v3 + Apache Iceberg partition pruning scanning < 50 MB per query).
+* **Cost Optimization:** Replaces persistent Spark/Glue clusters with Athena v3 Serverless `MERGE INTO` (>90% compute savings), uses ARM64 Lambda functions, S3 Lifecycle rules (Standard to Glacier after 30 days), and avoids NAT Gateways.

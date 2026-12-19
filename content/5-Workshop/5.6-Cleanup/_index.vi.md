@@ -28,6 +28,8 @@ cd ..
 
 *(Nếu dùng PowerShell trên Windows, thay `cdk` bằng `cdk.cmd`.)*
 
+![AWS CloudFormation Cleanup DELETE_COMPLETE](/images/5-Workshop/aws-console-cleanup-cfn.png)
+
 #### 2. Xóa các tài nguyên được giữ lại (Retain)
 
 * **S3 Buckets (raw, curated, athena-results):** Làm rỗng dữ liệu và xóa bucket:
@@ -74,6 +76,10 @@ Amazon QuickSight (~$24/Author/tháng) nằm ngoài CDK stack. Mở **QuickSight
 #### 4. Kiểm tra lại AWS Billing
 
 Sau 24 giờ, mở **AWS Billing & Cost Management → Cost Explorer** để xác nhận không còn chi phí phát sinh.
+
+![Kiểm tra AWS Billing sau khi dọn dẹp](/images/5-Workshop/aws-console-cleanup-billing.png)
+
+![Kiểm tra AWS Credits còn lại](/images/5-Workshop/aws-console-cleanup-credits.jpg)
 
 ---
 

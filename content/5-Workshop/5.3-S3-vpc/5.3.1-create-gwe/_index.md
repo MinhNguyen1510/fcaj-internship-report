@@ -24,7 +24,15 @@ At **03:00 ICT** daily, EventBridge triggers the **Reconciler** Lambda to scan o
 
 ---
 
-### 3. Quick Local Walkthrough
+### 3. AWS Console Verification
+
+The `WebhookQueue.fifo` queue processes events in per-order sequence while all Dead-Letter Queues (DLQs) remain at `0` failed messages after end-to-end execution:
+
+![Amazon SQS FIFO and DLQs on AWS Console](/images/5-Workshop/aws-console-ingestion.png)
+
+---
+
+### 4. Quick Local Walkthrough
 
 ```bash
 # Run an automated smoke test (Fake Webhook -> SQS FIFO -> Processor -> DynamoDB + MinIO Bronze)

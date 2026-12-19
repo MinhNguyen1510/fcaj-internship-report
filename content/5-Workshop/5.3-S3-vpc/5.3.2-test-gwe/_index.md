@@ -27,7 +27,15 @@ is_terminal  >  delivery_attempt  >  phase_rank  >  updated_at
 
 ---
 
-### 3. Visual State Machine Demo
+### 3. Amazon DynamoDB Verification
+
+The DynamoDB `Orders` table stores the latest serving state per order (for example, `pk=ORDER#LYPB9X`), matching the Athena Silver table 100%:
+
+![Amazon DynamoDB Orders Table on AWS Console](/images/5-Workshop/aws-console-dynamodb.png)
+
+---
+
+### 4. Visual State Machine Demo
 
 ```bash
 # Demonstrates 2nd-attempt delivery and protection against late/stale events

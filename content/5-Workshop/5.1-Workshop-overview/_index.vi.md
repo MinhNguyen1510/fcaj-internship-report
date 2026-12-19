@@ -10,7 +10,10 @@ pre: " <b> 5.1. </b> "
 
 Hệ thống **GHN Logistics Analytics Platform** được thiết kế theo mô hình **Webhook-first, SQS FIFO và Serverless Apache Iceberg** chạy trên Amazon Athena Engine v3 (và Trino ở môi trường local). Mọi bản ghi đều đi qua 4 bước rõ ràng và **không bao giờ bị rơi mất dữ liệu thầm lặng**:
 
-![Sơ đồ kiến trúc GHN Logistics Analytics Platform](/images/2-Proposal/architechture_proposal.png)
+![Sơ đồ kiến trúc GHN Logistics Analytics Platform](/images/5-Workshop/aws-architecture.png)
+
+* **Mã nguồn dự án:** [GitHub aws-workshop](https://github.com/nguyendinhtanloc-Org/aws-workshop)
+* **Video Demo End-to-End trên AWS:** [Xem Video Demo (Google Drive)](https://drive.google.com/file/d/1dhVB-bGcnkiNKpHfWtj2x_kJcyd5wAnU/view?usp=sharing)
 
 1. **Nhận Webhook & Lưu bản gốc:** GHN gửi sự kiện vận đơn qua API Gateway tới Webhook Handler để sao lưu nguyên bản lên S3 Raw, ghi nhận đơn mở vào DynamoDB Watchlist và đẩy vào hàng đợi SQS FIFO.
 2. **Xử lý thời gian thực:** Lambda Processor đọc từ SQS FIFO, cập nhật trạng thái vào DynamoDB Orders theo Máy trạng thái hai cấp, đẩy bản ghi lỗi sang SQS DLQ và lưu bản sao vào tầng Bronze.
@@ -55,5 +58,5 @@ BaseStack (S3 Raw/Curated/AthenaResults, KMS CMK, DynamoDB Orders & Watchlist)
 | **1. Ingestion, Webhook & Đối soát** | Member 1 | API Gateway/Local Receiver, S3 Raw, Watchlist, Reconciler dùng Fencing Lease |
 | **2. Real-Time Serving & State Machine** | Member 2 | SQS FIFO Consumer, Lambda Processor, Máy trạng thái hai cấp trên DynamoDB |
 | **3. Data Lakehouse & Apache Iceberg** | Member 3 | Bronze → Staging → Silver → Gold bằng SQL MERGE, Step Functions tự động hóa |
-| **4. Bảo mật dữ liệu & Tuân thủ** | Member 4 | KMS CMK, View che mờ PII, quét rò rỉ PII tự động, xóa dữ liệu cá nhân (Luật 91/2025/QH15) |
+| **4. Bảo mật dữ liệu & Tuân thủ** | Member 4 | KMS CMK, View che mờ PII, quét rò rỉ PII tự động, xóa dữ liệu cá nhân |
 | **5. QA, Chaos Testing & BI Analytics** | Member 5 | Bộ giả lập 10k đơn, 6 kịch bản Chaos Test (TC-01 → TC-06), Đối soát 3 lớp, 7 KPI QuickSight |

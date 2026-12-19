@@ -10,7 +10,10 @@ pre: " <b> 5.1. </b> "
 
 The **GHN Logistics Analytics Platform** follows a **Webhook-first, SQS FIFO, and Serverless Apache Iceberg** design on Amazon Athena Engine v3 (and Trino locally). Every record follows a clear end-to-end flow with **zero silent drops**:
 
-![GHN Logistics Analytics Platform Architecture](/images/2-Proposal/architechture_proposal.png)
+![GHN Logistics Analytics Platform Architecture](/images/5-Workshop/aws-architecture.png)
+
+* **Source Repository:** [GitHub aws-workshop](https://github.com/nguyendinhtanloc-Org/aws-workshop)
+* **End-to-End AWS Demo Video:** [Watch Demo Video (Google Drive)](https://drive.google.com/file/d/1dhVB-bGcnkiNKpHfWtj2x_kJcyd5wAnU/view?usp=sharing)
 
 1. **Webhook & Backup:** GHN sends delivery events through API Gateway to the Webhook Handler, which saves the raw payload to S3 Raw, tracks open orders in DynamoDB Watchlist, and queues events in SQS FIFO.
 2. **Real-Time Processing:** The Lambda Processor consumes SQS FIFO, updates DynamoDB Orders using the Two-Level State Machine, sends invalid records to SQS DLQ, and writes events to Bronze.
@@ -55,5 +58,5 @@ BaseStack (S3 Raw/Curated/AthenaResults, KMS CMK, DynamoDB Orders & Watchlist)
 | **1. Ingestion, Webhook & Reconciliation** | Member 1 | API Gateway/Local Receiver, S3 Raw, Watchlist, Reconciler with Fencing Lease |
 | **2. Real-Time Serving & State Machine** | Member 2 | SQS FIFO Consumer, Lambda Processor, DynamoDB Two-Level State Machine |
 | **3. Data Lakehouse & Apache Iceberg** | Member 3 | Bronze → Staging → Silver → Gold SQL MERGE, Step Functions Curation & Maintenance |
-| **4. Data Security & Compliance** | Member 4 | KMS CMK, PII masking view, static PII scanning, order redaction (Law 91/2025/QH15) |
+| **4. Data Security & Compliance** | Member 4 | KMS CMK, PII masking view, static PII scanning, order redaction |
 | **5. QA, Chaos Testing & BI Analytics** | Member 5 | 10k Chaos Simulator, 6 Chaos Tests (TC-01 → TC-06), 3-Layer Reconciliation, 7 QuickSight KPIs |

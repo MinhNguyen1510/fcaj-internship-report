@@ -32,6 +32,8 @@ python3 scripts/init_lakehouse_local.py --env aws --bucket <DataBucketName>
 python3 scripts/sync_dimensions.py --target athena
 ```
 
+![AWS CloudFormation 5 CDK Stacks CREATE_COMPLETE](/images/5-Workshop/aws-console-cloudformation.png)
+
 ---
 
 ### 2. Automation & Monitoring
@@ -39,7 +41,11 @@ python3 scripts/sync_dimensions.py --target athena
 * **AWS Step Functions:**
   * **Curation State Machine:** Runs hourly at minute :15 (skipping 02:00 ICT) to process Staging → Silver → Gold.
   * **Maintenance State Machine:** Runs daily at 02:00 ICT to clean Staging (>7 days), Quarantine (>30 days), and compact Silver & Gold Iceberg tables.
-* **Amazon CloudWatch:** Tracks 8 Alarms (API 5xx, Processor errors, Queue lag, 3 DLQs, and 2 Step Functions alarms) wired to SNS email alerts and an AWS Monthly Budget.
+* **Amazon CloudWatch:** Tracks 12 Alarms (`OK`) and the `GHN-Pipeline-Ops` Dashboard (`6.68K` webhook invocations, `6.66K` processor runs, `0` errors) wired to SNS email alerts and an AWS Monthly Budget.
+
+![Amazon CloudWatch Alarms OK](/images/5-Workshop/aws-console-cloudwatch-alarms.png)
+
+![Amazon CloudWatch Dashboard GHN-Pipeline-Ops](/images/5-Workshop/aws-console-cloudwatch-dashboard.png)
 
 ---
 

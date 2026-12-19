@@ -21,7 +21,15 @@ Thay vì vận hành cụm AWS Glue Spark nặng nề, hệ thống thực thi b
 
 ---
 
-### 2. Chạy luồng Lakehouse ở Local
+### 2. Điều phối AWS Step Functions trên AWS Console
+
+Quy trình `LakehouseCurationStateMachine` điều phối tự động 6 bước từ Staging đến Silver và Gold trên Athena v3 với trạng thái `Succeeded`:
+
+![AWS Step Functions LakehouseCurationStateMachine](/images/5-Workshop/aws-console-stepfunctions.png)
+
+---
+
+### 3. Chạy luồng Lakehouse ở Local
 
 ```bash
 # Đẩy dữ liệu Bronze JSON từ MinIO vào Iceberg Staging

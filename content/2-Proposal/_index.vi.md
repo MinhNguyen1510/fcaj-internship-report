@@ -9,9 +9,10 @@ pre: " <b> 2. </b> "
 ## Dự Án: Nền Tảng Dữ Liệu Logistics Cho GHN (GHN Logistics Analytics Platform)
 
 * **Đơn vị thực hiện:** Nhóm HelloWorld
-* **Thành viên phụ trách kỹ thuật (Member 5):** Nguyễn Vũ Minh (QA, Chaos Testing & BI Analytics)
+* **Thành viên phụ trách (Member 5):** Nguyễn Vũ Minh (QA, Chaos Testing & BI Analytics)
 * **Vai trò hệ thống:** Nền tảng dữ liệu phía doanh nghiệp / đối tác tích hợp (Merchant Data Platform), kết nối trực tiếp với dịch vụ vận chuyển Giao Hàng Nhanh (GHN)
-* **Trạng thái:** Kiến trúc đã chốt, hoàn thiện bộ kiểm thử và sẵn sàng triển khai
+* **Mã nguồn & Video Demo:** [GitHub aws-workshop](https://github.com/nguyendinhtanloc-Org/aws-workshop) | [Video Demo End-to-End trên AWS](https://drive.google.com/file/d/1dhVB-bGcnkiNKpHfWtj2x_kJcyd5wAnU/view?usp=sharing)
+* **Trạng thái:** Kiến trúc đã chốt, hoàn thiện bộ kiểm thử và đã triển khai nghiệm thu trên AWS Cloud
 
 ---
 
@@ -39,7 +40,7 @@ Tổng chi phí vận hành ước tính: **~$40/tháng**, nằm trọn vẹn tr
 
 ## 2. Bối Cảnh Và Vấn Đề Cần Giải Quyết
 
-GHN đóng vai trò là đối tác vận chuyển chiến lược của doanh nghiệp thương mại điện tử. Dữ liệu vận đơn vừa là chứng từ hợp đồng dịch vụ giao nhận, vừa là căn cứ hạch toán thuế, đồng thời chứa thông tin định danh cá nhân (PII) cần được bảo vệ nghiêm ngặt theo **Nghị định 13/2023/NĐ-CP** và **Luật Bảo vệ dữ liệu cá nhân (Luật 91/2025/QH15)**.
+GHN đóng vai trò là đối tác vận chuyển chiến lược của doanh nghiệp thương mại điện tử. Dữ liệu vận đơn vừa là chứng từ hợp đồng dịch vụ giao nhận, vừa là căn cứ hạch toán thuế, đồng thời chứa thông tin định danh cá nhân (PII) cần được bảo vệ nghiêm ngặt.
 
 Ba đặc điểm kỹ thuật mang tính thách thức quyết định thiết kế hệ thống:
 
@@ -55,7 +56,7 @@ Ba đặc điểm kỹ thuật mang tính thách thức quyết định thiết 
 * Thu thập 100% sự kiện trạng thái vận đơn, bảo toàn dữ liệu kể cả khi kết nối mạng giữa GHN và AWS gặp sự cố.
 * Tra cứu trạng thái đơn hàng điểm lẻ với độ trễ phản hồi dưới 15 ms phục vụ ứng dụng cổng thông tin vận hành và CSKH.
 * Cung cấp báo cáo chỉ số hiệu suất giao vận (KPIs) với tần suất làm mới dữ liệu không quá 60 phút.
-* Đảm bảo tuân thủ Luật 91/2025/QH15: người dùng tầng BI hoàn toàn không nhìn thấy dữ liệu PII thô của khách hàng.
+* Đảm bảo bảo vệ dữ liệu cá nhân: người dùng tầng BI hoàn toàn không nhìn thấy dữ liệu PII thô của khách hàng.
 
 ### Ngoài phạm vi dự án
 * Không quản lý danh mục sản phẩm, kho hàng vật lý, và đối soát công nợ tiền mặt trực tiếp.
@@ -65,7 +66,7 @@ Ba đặc điểm kỹ thuật mang tính thách thức quyết định thiết 
 
 ## 4. Kiến Trúc Giải Pháp Đề Xuất
 
-![Sơ đồ kiến trúc tổng thể GHN Logistics Analytics Platform](/images/2-Proposal/architechture_proposal.png)
+![Sơ đồ kiến trúc tổng thể GHN Logistics Analytics Platform](/images/2-Proposal/aws-architecture.png)
 
 Luồng dữ liệu đi qua 3 bước rõ ràng:
 1. **Thu thập (Ingestion):** GHN đẩy webhook thời gian thực qua API Gateway vào Webhook Receiver để lưu bản gốc lên S3 Raw, ghi nhận đơn mở vào Watchlist và đưa sự kiện vào hàng đợi SQS FIFO (kèm job đối soát 03:00 sáng hằng ngày để bù các webhook bị rớt).
@@ -139,7 +140,7 @@ Hệ thống tự động tổng hợp 4 chỉ số đo lường hiệu quả c�
 
 ---
 
-## 7. Bảo Mật Và Tuân Thủ (Luật 91/2025/QH15 & Nghị Định 13/2023/NĐ-CP)
+## 7. Bảo Mật Và Bảo Vệ Dữ Liệu Cá Nhân
 
 * **Mã hóa dữ liệu lưu trữ (Encryption at Rest):** Toàn bộ dữ liệu trên S3, DynamoDB và SQS đều được mã hóa bằng khóa quản lý bởi khách hàng (AWS KMS Customer Managed Keys - CMK) với cơ chế tự động xoay khóa định kỳ hằng năm.
 * **Mặt nạ dữ liệu động cho tầng BI (Dynamic Data Masking):** Tạo View truy vấn bảo mật `ghn_analytics.orders_masked` trên Athena để ẩn các trường dữ liệu nhạy cảm:
@@ -202,4 +203,16 @@ Ngân sách nằm hoàn toàn trong giới hạn **$200 AWS Credit** được t�
 * **Tuần 3 - Quản trị an toàn dữ liệu & Kiểm thử Chaos:**  
   Thiết lập mã hóa AWS KMS CMK, tạo Masking View che mờ dữ liệu PII và hoàn thiện quy trình Redaction. Chạy nghiệm thu toàn bộ 6 kịch bản Chaos Test (TC-01 đến TC-06).
 * **Tuần 4 - Đóng gói Staging trên AWS & Xây dựng Dashboard BI:**  
-  Triển khai toàn bộ hạ tầng bằng AWS CDK lên môi trường AWS Cloud. Kết nối Amazon QuickSight và trực quan hóa 4 chỉ số KPI vận hành giao nhận. Hoàn thiện tài liệu vận hành và chuyển giao runbook.
+  Triển khai toàn bộ hạ tầng bằng AWS CDK lên môi trường AWS Cloud. Kết nối Amazon QuickSight và trực quan hóa 7 chỉ số KPI vận hành giao nhận. Hoàn thiện tài liệu vận hành và chuyển giao runbook.
+
+---
+
+## 12. Tuân Thủ AWS Well-Architected Framework
+
+Hệ thống được thiết kế bám sát 5 trụ cột của **AWS Well-Architected Framework**:
+
+* **Operational Excellence (Vận hành xuất sắc):** 100% hạ tầng khai báo bằng mã nguồn (AWS CDK Python với 5 stack độc lập), tích hợp CI/CD lint/typecheck/test, CloudWatch Alarms, SNS và sổ tay xử lý sự cố (Runbook).
+* **Security (Bảo mật):** Không lưu thông tin nhạy cảm trong mã nguồn (dùng AWS Secrets Manager), mã hóa dữ liệu bằng **KMS CMK** có xoay khóa tự động, phân quyền tối thiểu (IAM Least Privilege), che mờ PII qua SQL Masking View và hỗ trợ xóa dữ liệu cá nhân theo yêu cầu.
+* **Reliability (Độ tin cậy):** Sử dụng SQS FIFO để giữ thứ tự sự kiện theo từng mã đơn, SQS DLQ cách ly bản ghi lỗi để replay, job đối soát lúc 03:00 sáng chống mất webhook và Máy trạng thái hai cấp chống ghi đè sai thứ tự.
+* **Performance Efficiency (Hiệu quả hiệu năng):** Tách riêng đường phục vụ thời gian thực (DynamoDB < 15ms) và đường phân tích Lakehouse (Athena v3 + Apache Iceberg Partition Pruning quét < 50 MB mỗi truy vấn).
+* **Cost Optimization (Tối ưu chi phí):** Thay thế Spark/Glue chạy nền bằng Athena v3 Serverless `MERGE INTO` (tiết kiệm > 90% chi phí compute), dùng Lambda ARM64, S3 Lifecycle (chuyển Glacier sau 30 ngày) và không dựng NAT Gateway.

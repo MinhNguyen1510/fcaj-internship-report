@@ -27,7 +27,15 @@ is_terminal  >  delivery_attempt  >  phase_rank  >  updated_at
 
 ---
 
-### 3. Chạy thử minh họa State Machine
+### 3. Minh chứng trên Amazon DynamoDB
+
+Bảng `Orders` trên DynamoDB lưu trữ trạng thái mới nhất của từng vận đơn (ví dụ `pk=ORDER#LYPB9X`) khớp 100% với kết quả tổng hợp tại tầng Silver trên Athena:
+
+![Bảng DynamoDB Orders trên AWS Console](/images/5-Workshop/aws-console-dynamodb.png)
+
+---
+
+### 4. Chạy thử minh họa State Machine
 
 ```bash
 # Minh họa giao lại lần 2 và chặn sự kiện cũ đến muộn

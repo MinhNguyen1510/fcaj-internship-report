@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.4.2. </b> "
 ---
 
-### 1. Bảo vệ dữ liệu cá nhân (Tuân thủ Luật 91/2025/QH15)
+### 1. Bảo vệ dữ liệu cá nhân
 
 Thông tin nhạy cảm của khách hàng (tên, số điện thoại người nhận) được tách biệt hoàn toàn khỏi lớp báo cáo phân tích:
 * **Mã hóa khi lưu trữ:** Sử dụng khóa **AWS KMS CMK** riêng để mã hóa S3 Raw/Curated và các bảng DynamoDB.
@@ -14,7 +14,15 @@ Thông tin nhạy cảm của khách hàng (tên, số điện thoại người 
 
 ---
 
-### 2. Quét rò rỉ PII & Thực thi quyền được xóa
+### 2. Minh chứng truy vấn Athena v3 & View che mờ PII
+
+Truy vấn trên Amazon Athena v3 chỉ quét `2.12 KB` dữ liệu trên 3.901 đơn hàng đa shop, giữ đầy đủ lịch sử `delivery_attempt` 1 và 2 đồng thời che mờ hoàn toàn PII (`K***`, `098*****55`):
+
+![Amazon Athena v3 Iceberg và View orders_masked](/images/5-Workshop/aws-console-athena-iceberg.png)
+
+---
+
+### 3. Quét rò rỉ PII & Thực thi quyền được xóa
 
 Hệ thống trang bị bộ công cụ kiểm tra và xử lý bảo mật tự động:
 * **Quét rò rỉ PII:** Tự động kiểm tra toàn bộ truy vấn SQL Gold, SQL BI, dữ liệu mẫu và log Lambda để đảm bảo **0 rò rỉ PII**.

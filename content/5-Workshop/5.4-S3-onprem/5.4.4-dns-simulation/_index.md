@@ -40,6 +40,8 @@ The live **Amazon QuickSight** dashboard summarizes **3,901 orders** across 2026
   5. **Average Pick-to-Delivery Lead Time (Hours):** Monthly trend line from Jan 2026 to Dec 2026.
   6. **Merchant Shop Leaderboard:** Top 8 shops ranked by order volume, return rate, SLA compliance, COD amount, and shipping fee.
 
+![Amazon QuickSight Dashboard GHN Logistics Operations & SLA Analytics](/images/5-Workshop/aws-console-quicksight.png)
+
 [Download / View Full QuickSight Dashboard (PDF)](/images/5-Workshop/quicksight-dashboard.pdf)
 
 <iframe src="../../../images/5-Workshop/quicksight-dashboard.pdf" width="100%" height="750px" style="border: 1px solid #ddd; border-radius: 6px;"></iframe>
