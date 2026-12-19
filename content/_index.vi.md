@@ -17,13 +17,13 @@ chapter: false
 
 &emsp; **Ngành:** Kỹ thuật dữ liệu
 
-&emsp; **Lớp:** 23133C
+&emsp; **MSSV:** 23133044
 
 &emsp; **Công ty thực tập:** Amazon Web Services Vietnam
 
 &emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Thời gian thực tập:** Từ ngày 1/10/2026 đến ngày 20/12/2026
+&emsp; **Thời gian thực tập:** Từ ngày 1/10/2026 đến ngày 1/1/2027
 
 ![Ảnh đại diện của bạn](/images/avatar.png)
 

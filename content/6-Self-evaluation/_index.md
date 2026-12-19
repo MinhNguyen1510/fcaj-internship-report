@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-During my internship at **Amazon Web Services Vietnam** in the **Workforce Bootcamp - First Cloud AI Journey (FCAJ)** program from **01/10/2026** to **20/12/2026**, I had the opportunity to experience a practical cloud engineering environment, strengthen my AWS Data Engineering skills, and apply my academic background to real-world testing and analytics challenges.
+During my internship at **Amazon Web Services Vietnam** in the **Workforce Bootcamp - First Cloud AI Journey (FCAJ)** program from **01/10/2026** to **01/01/2027**, I had the opportunity to experience a practical cloud engineering environment, strengthen my AWS Data Engineering skills, and apply my academic background to real-world testing and analytics challenges.
 
 Serving as **Member 5 (QA, Chaos Testing & BI)** on the **GHN Logistics Analytics Platform** team, I took ownership of quality assurance, resilience testing, and business intelligence visualization. Specifically, I built the webhook simulation tool (supporting HMAC signing, a 10,000-event load generator, clock-skew simulation, and ≥500 out-of-order events), maintained the automated test suite passing **69/69 test cases**, designed the **Amazon QuickSight** dashboard layout with **7 core KPIs**, and authored **6 Chaos Test scenarios (TC-01 → TC-06)** to verify system reliability under failure conditions.
 

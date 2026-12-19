@@ -18,13 +18,13 @@ chapter: false
 
 &emsp; **Major:** Data Engineering
 
-&emsp; **Class:** 23133C
+&emsp; **Student ID:** 23133044
 
 &emsp; **Internship Company:** Amazon Web Services Vietnam
 
 &emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Internship Duration:** From 01/10/2026 to 20/12/2026
+&emsp; **Internship Duration:** From 01/10/2026 to 01/01/2027
 
 ![Profile Picture](/images/avatar.png)
 
