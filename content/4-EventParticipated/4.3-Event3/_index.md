@@ -6,60 +6,41 @@ chapter: false
 pre: " <b> 4.3. </b> "
 ---
 
-> **Theme:** From Coding Agents towards the Software Factory — What It Means for the Next Generation of Engineers
+### 1. General Information
 
-* **Event Name:** 3-Hour Workshop: From Coding Agents towards the Software Factory
-* **Date Attended:** Saturday, 19/12/2026
-* **Venue:** AWS Office, Ho Chi Minh City
-* **Host / Presenter:** DurrowJones at AWS Office HCMC
+* **Event Name:** From Coding Agents towards the Software Factory
+* **Date:** Saturday, 19/12/2026
+* **Location:** AWS Office, Ho Chi Minh City
 * **Role:** Attendee
 
 ---
 
-### 1. Objectives for Attending
+### 2. Key Takeaways
 
-* Understand how software development is evolving from manual team coding to AI-assisted and autonomous **Software Factories**.
-* Explore the real-world trade-offs (**Speed vs. Quality**, **Autonomy vs. Control**) when engineering teams adopt coding agents.
-* Learn how to structure a **Knowledge Hub** so engineers retain ownership, context, and governance over AI-generated systems.
+#### 1. From Human Teams to AI Coding Agents & the New Bottleneck
+The workshop opened by tracing how software engineering evolved across three eras: before 2001 with large Waterfall teams (bottleneck: Infrastructure), 2001–2022 with Cloud, Agile, and DevOps (bottleneck: People), and 2023–now with AI Agents. Today, the primary bottleneck has shifted to **Trust + Governance**, because AI produces code far faster than engineering teams can review and verify it.
 
----
+Speakers also mapped the four overlapping stages of AI adoption in development: **Code Completion** (autocomplete), **Code Generation** (assistant), **Agentic Coding** (iterative tool execution), and **Autonomous Software Engineering** (multi-step outcomes with increasing autonomy).
 
-### 2. Workshop Sessions & Key Takeaways
+#### 2. Five Tensions: Speed vs. Quality & Autonomy vs. Control
+A major discussion centered on the trade-offs of AI-led development. While AI can ship code much faster in week one, unreviewed output accumulates technical debt that degrades codebase quality and slows teams down within months.
 
-![Workshop Title Slide](/images/4-EventParticipated/4.3-Event3/slide_01.jpg)
-![Workshop Agenda](/images/4-EventParticipated/4.3-Event3/slide_02.jpg)
+We also examined the **Autonomy vs. Control** spectrum—from *AI suggests, you write* to *AI runs alone*—through a practical 3:00 AM scenario where an AI agent ships a security-sensitive change with passing tests but no human review. This highlighted the need to define clear approval boundaries for critical code paths.
 
-#### Session 01 — Modern Software Development with Coding Agents
-* **Industry Shift:** Moving from Waterfall (bottleneck: Infrastructure) → Cloud, Agile & DevOps (bottleneck: People) → AI Agents (bottleneck: **Trust + Governance** — AI produces code faster than teams can review).
-* **Four Stages of AI Coding:** `01 Code Completion` → `02 Code Generation` → `03 Agentic Coding` → `04 Autonomous Software Engineering`.
+#### 3. Software Factory Concepts & The Knowledge Hub
+When running a coding agent locally, the human engineer still owns everything except typing: choosing the task, watching the agent work, reading the diff, and merging. Because **your attention is the limit**, teams must standardize context rather than relying on ad-hoc prompts.
 
-![AI Systems Building Software](/images/4-EventParticipated/4.3-Event3/slide_03.jpg)
-![How We Got Here](/images/4-EventParticipated/4.3-Event3/slide_04.jpg)
-![From Autocomplete to Autonomous](/images/4-EventParticipated/4.3-Event3/slide_05.jpg)
-
-#### Session 02 — Five Tensions in AI-Led Software Engineering
-* **Speed vs. Quality:** Shipping 10x more code quickly without proper review creates technical debt that slows teams down within months.
-* **Autonomy vs. Control:** More AI autonomy means less human visibility—raising critical questions around approving security-sensitive changes even when automated tests pass.
-
-![Five Tensions Title](/images/4-EventParticipated/4.3-Event3/slide_06.jpg)
-![Speed vs Quality](/images/4-EventParticipated/4.3-Event3/slide_07.jpg)
-![Autonomy vs Control](/images/4-EventParticipated/4.3-Event3/slide_08.jpg)
-
-#### Session 03 — Software Factory Concepts & Learnings
-* When running a coding agent on a laptop, the human still owns every decision except typing: *choose the task → AI types → watch it work → read the diff → merge it*. **Your attention is the limit.**
-
-![Software Factory Concepts](/images/4-EventParticipated/4.3-Event3/slide_09.jpg)
-![Your Attention is the Limit](/images/4-EventParticipated/4.3-Event3/slide_10.jpg)
-
-#### Session 04 — The Next Generation of Engineers
-* Future engineers differentiate themselves through **systems thinking, engineering judgement, and system ownership**.
-* **The Knowledge Hub:** Maintaining one shared Git repository containing agent rules, ADRs, coding standards, test cases, and runbooks—synced every morning and updated after every decision (*Code is produced by agents. Knowledge is engineered by people*).
-
-![The Next Generation of Engineers](/images/4-EventParticipated/4.3-Event3/slide_11.jpg)
-![The Knowledge Hub](/images/4-EventParticipated/4.3-Event3/slide_12.jpg)
+In the final session, we learned the **Knowledge Hub** pattern: maintaining one shared Git repository containing agent rules, ADRs, coding standards, test cases, and runbooks. Engineers sync the hub every morning, let agents read it before writing code, and write every new decision back to the hub—reinforcing that *code is produced by agents, while knowledge is engineered by people*.
 
 ---
 
-### 3. Personal Reflection
+### 3. Attendance Photo
 
-Attending this workshop on the final weekend of my internship tied together everything I practiced across **QA, Chaos Testing, and Data Engineering**: AI agents can accelerate writing scripts and tests, but human engineers remain responsible for defining invariants, reviewing diffs, and maintaining trustworthy system knowledge.
+![From Coding Agents towards the Software Factory Attendance](/images/4-EventParticipated/4.3-Event3/event3_checkin.jpg)
+
+---
+
+### 4. Lessons Learned
+
+* AI accelerates implementation, but human engineers remain accountable for defining test invariants, reviewing diffs carefully, and owning system architecture.
+* Organizing clear project documentation, standards, and ADRs in a shared Knowledge Hub directly improves both human teamwork and AI-assisted output quality.

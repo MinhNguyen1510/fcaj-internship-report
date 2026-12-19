@@ -6,60 +6,41 @@ chapter: false
 pre: " <b> 4.3. </b> "
 ---
 
-> **Chủ đề chính:** Từ Coding Agents hướng tới Software Factory — Ý nghĩa đối với thế hệ kỹ sư tiếp theo
+### 1. Thông tin chung về sự kiện
 
-* **Tên sự kiện:** Workshop 3 giờ: From Coding Agents towards the Software Factory
-* **Thời gian tham gia:** Thứ Bảy, 19/12/2026
+* **Tên sự kiện:** From Coding Agents towards the Software Factory
+* **Thời gian:** Thứ Bảy, 19/12/2026
 * **Địa điểm:** Văn phòng AWS, TP. Hồ Chí Minh
-* **Đơn vị trình bày:** DurrowJones tại AWS Office HCMC
 * **Vai trò:** Người tham dự (Attendee)
 
 ---
 
-### 1. Mục đích tham gia sự kiện
+### 2. Nội dung chính tiếp thu
 
-* Hiểu sự chuyển dịch của ngành phần mềm từ đội ngũ lập trình thủ công sang mô hình **Software Factory** kết hợp AI Coding Agents.
-* Nắm rõ các bài toán đánh đổi thực tế (**Tốc độ vs. Chất lượng**, **Quyền tự chủ vs. Kiểm soát**) khi đưa AI vào quy trình phát triển hệ thống.
-* Học cách xây dựng **Knowledge Hub** giúp kỹ sư làm chủ kiến trúc, bối cảnh và kiểm soát chất lượng mã nguồn do AI sinh ra.
+#### 1. Sự chuyển dịch sang AI Coding Agents & Điểm nghẽn mới
+Buổi workshop mở đầu bằng bức tranh tiến hóa của ngành phần mềm qua 3 giai đoạn: trước 2001 với mô hình Waterfall (điểm nghẽn là Hạ tầng), giai đoạn 2001–2022 với Cloud, Agile và DevOps (điểm nghẽn là Nhân sự), và từ 2023 đến nay với AI Agents. Điểm nghẽn lớn nhất hiện tại đã dịch chuyển sang **Niềm tin & Quản trị (Trust + Governance)**, bởi AI tạo ra mã nguồn nhanh hơn tốc độ đội ngũ kỹ sư có thể đọc và kiểm duyệt.
 
----
+Diễn giả cũng phân tích 4 cấp độ ứng dụng AI trong phát triển phần mềm gồm: **Code Completion** (gợi ý hoàn thành dòng lệnh), **Code Generation** (sinh đoạn mã hỗ trợ lập trình viên), **Agentic Coding** (tự động thực thi công cụ theo vòng lặp) và **Autonomous Software Engineering** (tự chủ xử lý các bài toán kỹ thuật nhiều bước).
 
-### 2. Nội dung 4 phiên Workshop & Thu hoạch
+#### 2. Các bài toán đánh đổi: Tốc độ vs. Chất lượng & Tự chủ vs. Kiểm soát
+Một điểm nhấn quan trọng của buổi thảo luận là những đánh đổi khi dùng AI viết code. Dù AI có thể giúp đóng hàng chục đầu việc trong tuần đầu tiên, nếu bỏ qua bước review kỹ lưỡng thì nợ kỹ thuật sẽ tích tụ nhanh chóng và làm tốc độ phát triển chậm lại sau vài tháng.
 
-![Slide mở đầu Workshop](/images/4-EventParticipated/4.3-Event3/slide_01.jpg)
-![Lịch trình 4 phiên Workshop](/images/4-EventParticipated/4.3-Event3/slide_02.jpg)
+Cả nhóm cũng trao đổi về ranh giới giữa **Autonomy vs. Control** — từ mức AI gợi ý cho đến mức AI tự chạy hoàn toàn — thông qua tình huống lúc 3 giờ sáng khi một AI agent tự đẩy tính năng liên quan đến bảo mật lên production dù chưa có người review. Điều này cho thấy tầm quan trọng của việc đặt ngưỡng kiểm duyệt cho các phần hệ thống nhạy cảm.
 
-#### Phiên 01 — Phát triển phần mềm hiện đại với Coding Agents
-* **Lịch sử chuyển dịch:** Từ Waterfall (điểm nghẽn: Hạ tầng) → Cloud, Agile & DevOps (điểm nghẽn: Nhân sự) → AI Agents (điểm nghẽn mới: **Niềm tin & Quản trị** — AI viết code nhanh hơn tốc độ con người kịp review).
-* **4 cấp độ ứng dụng AI:** `01 Code Completion` → `02 Code Generation` → `03 Agentic Coding` → `04 Autonomous Software Engineering`.
+#### 3. Khái niệm Software Factory & Mô hình Knowledge Hub
+Khi sử dụng coding agent trên máy cá nhân, ngoại trừ việc gõ code do AI đảm nhận, toàn bộ các khâu còn lại vẫn thuộc về kỹ sư: chọn đầu việc, theo dõi quá trình chạy, đọc diff và quyết định merge. Vì **sự chú ý của con người là giới hạn**, kỹ sư cần chuẩn hóa ngữ cảnh làm việc thay vì chỉ nhắc lệnh rời rạc.
 
-![AI tham gia xây dựng phần mềm](/images/4-EventParticipated/4.3-Event3/slide_03.jpg)
-![Quá trình phát triển và điểm nghẽn mới](/images/4-EventParticipated/4.3-Event3/slide_04.jpg)
-![4 giai đoạn từ Autocomplete đến Autonomous](/images/4-EventParticipated/4.3-Event3/slide_05.jpg)
-
-#### Phiên 02 — 5 sự đánh đổi trong kỹ thuật phần mềm dẫn dắt bởi AI
-* **Speed vs. Quality:** AI viết code rất nhanh, nhưng nếu bỏ qua bước kiểm tra kỹ, nợ kỹ thuật sẽ tích tụ và khiến tốc độ phát triển chậm lại sau vài tháng.
-* **Autonomy vs. Control:** AI càng tự chủ thì con người càng ít quan sát được — đặt ra câu hỏi về ranh giới kiểm duyệt đối với các thay đổi nhạy cảm về bảo mật dù test tự động đã pass.
-
-![5 sự đánh đổi trong kỹ thuật phần mềm với AI](/images/4-EventParticipated/4.3-Event3/slide_06.jpg)
-![Tốc độ vs Chất lượng](/images/4-EventParticipated/4.3-Event3/slide_07.jpg)
-![Tự chủ vs Kiểm soát](/images/4-EventParticipated/4.3-Event3/slide_08.jpg)
-
-#### Phiên 03 — Khái niệm & Bài học về Software Factory
-* Khi chạy coding agent trên máy cá nhân, ngoại trừ việc gõ code do AI làm, toàn bộ phần còn lại vẫn là trách nhiệm của kỹ sư: *chọn đầu việc → AI viết → quan sát → đọc diff → merge*. **Sự chú ý của kỹ sư chính là giới hạn.**
-
-![Software Factory Concepts](/images/4-EventParticipated/4.3-Event3/slide_09.jpg)
-![Your attention is the limit](/images/4-EventParticipated/4.3-Event3/slide_10.jpg)
-
-#### Phiên 04 — Thế hệ kỹ sư tiếp theo
-* Giá trị cốt lõi của kỹ sư tương lai nằm ở **tư duy hệ thống, khả năng phán đoán kỹ thuật và làm chủ hệ thống**.
-* **The Knowledge Hub:** Duy trì một kho Git chung lưu quy tắc cho agent, tài liệu kiến trúc (ADRs), chuẩn code, test case và runbook — đồng bộ mỗi sáng và cập nhật sau mỗi quyết định (*Code do agent sinh ra, nhưng tri thức là do con người thiết kế*).
-
-![Thế hệ kỹ sư tiếp theo](/images/4-EventParticipated/4.3-Event3/slide_11.jpg)
-![The Knowledge Hub](/images/4-EventParticipated/4.3-Event3/slide_12.jpg)
+Ở phiên cuối, mình được tìm hiểu mô hình **Knowledge Hub**: duy trì một kho Git chung lưu quy tắc cho agent, tài liệu quyết định kiến trúc (ADRs), chuẩn code, test case và runbook vận hành. Kỹ sư đồng bộ kho tri thức này mỗi sáng trước khi làm việc và ghi lại mọi quyết định mới trước khi kết thúc phiên — đúng với tinh thần *code do agent sinh ra, còn tri thức là do con người thiết kế*.
 
 ---
 
-### 3. Cảm nhận cá nhân
+### 3. Hình ảnh tham dự
 
-Tham dự workshop vào ngày cuối tuần sát hạn hoàn thành kỳ thực tập giúp mình nhìn rõ hơn vai trò của người làm **QA & Data Engineering**: AI có thể hỗ trợ viết script rất nhanh, nhưng chính kỹ sư mới là người đặt ra các tiêu chí kiểm chứng, đọc diff cẩn thận và giữ tri thức hệ thống chuẩn xác.
+![Hình ảnh tham dự Workshop Software Factory](/images/4-EventParticipated/4.3-Event3/event3_checkin.jpg)
+
+---
+
+### 4. Bài học rút ra
+
+* AI giúp tăng tốc độ viết code và kiểm thử, nhưng kỹ sư vẫn là người chịu trách nhiệm đặt ra tiêu chí đúng, đọc kỹ diff và làm chủ kiến trúc hệ thống.
+* Việc tổ chức tài liệu chuẩn hóa, test case và ADRs gọn gàng trong một Knowledge Hub chung giúp cả con người lẫn công cụ AI phối hợp hiệu quả và an toàn hơn.

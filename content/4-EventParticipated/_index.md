@@ -32,7 +32,7 @@ Below is the key event I attended:
 
 &emsp;**Event Name:** AWS CloudOps, Resilience & High Availability Tech Talk (First Cloud AI Journey)
 
-&emsp;**Date:** 14/12/2026
+&emsp;**Date:** 12/12/2026
 
 &emsp;**Location:** AWS Vietnam Office, Bitexco Financial Tower, District 1, Ho Chi Minh City
 
@@ -46,7 +46,7 @@ Below is the key event I attended:
 
 ### [Event 3: From Coding Agents towards the Software Factory](4.3-Event3/)
 
-&emsp;**Event Name:** 3-Hour Workshop: From Coding Agents towards the Software Factory
+&emsp;**Event Name:** From Coding Agents towards the Software Factory
 
 &emsp;**Date:** 19/12/2026
 

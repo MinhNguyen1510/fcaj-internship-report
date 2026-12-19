@@ -1,61 +1,47 @@
 ---
 title: "AWS CloudOps, Resilience & High Availability Tech Talk"
-date: 2026-12-14
+date: 2026-12-12
 weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-> **Theme:** Build, Break, Heal (CloudOps), Multi-Account Inspection VPC & Advanced High Availability on AWS
+### 1. General Information
 
 * **Event Name:** AWS CloudOps, Resilience & High Availability Tech Talk (First Cloud AI Journey)
-* **Date Attended:** 14/12/2026
-* **Venue:** AWS Vietnam Office, Bitexco Financial Tower, District 1, Ho Chi Minh City
-* **Speakers:** Phúc Khang (Cloud Mastery FPT), Đỗ Hoàng Hiếu, and FCAJ Mentors
+* **Date:** Saturday, 12/12/2026
+* **Location:** AWS Vietnam Office, Bitexco Financial Tower, District 1, Ho Chi Minh City
+* **Speakers:** Phúc Khang, Đỗ Hoàng Hiếu, and FCAJ Mentors
 * **Role:** Attendee
 
 ---
 
-### 1. Objectives for Attending
+### 2. Key Takeaways
 
-* Learn how modern teams move beyond traditional CloudOps using **Build, Break, Heal** and **AWS Fault Injection Service (FIS)**.
-* Understand how multi-account AWS environments centralize traffic inspection using **Transit Gateway** and **Gateway Load Balancer (GWLB)**.
-* Practice analyzing real-world High Availability (HA) failure scenarios—especially **single-AZ outages**, **gray failures**, and **health-check anti-patterns**.
+#### 1. Modern CloudOps Through the Build – Break – Heal Lifecycle
+In the opening CloudOps session, we explored how engineering teams move beyond reactive manual troubleshooting toward a closed-loop automated workflow. During the build phase, infrastructure and deployment pipelines are standardized into reusable templates enforced by least-privilege access and clear approval gates.
 
----
+What stood out most to me was the mindset of proving resilience rather than assuming it on paper. With **AWS Fault Injection Service (FIS)**, teams can run controlled experiments—such as deliberately stopping a running container—to confirm that the system replaces it smoothly without disrupting users. When real incidents occur, monitoring and automation services work together to detect anomalies, trigger remediation workflows, and verify recovery.
 
-### 2. Key Technical Sessions & Takeaways
+#### 2. Multi-Account Isolation & Centralized Traffic Inspection
+For large-scale organizations such as banks and financial platforms, separating business domains into dedicated AWS accounts helps contain the blast radius whenever an operational or security incident occurs.
 
-#### A. Build, Break, Heal — Beyond Traditional CloudOps on AWS (Speaker: Phúc Khang)
-* **Build (Standardize):** Use self-service golden paths (Backstage → GitHub Actions → Terraform → ECR, ALB, Fargate) with Least Privilege, Human Approval, and Audit Trails.
-* **Break (Prove Resilience):** Resilience is not assumed—it is proven safely. Using **AWS FIS** to stop 1 ECS task behind an ALB verifies steady-state behavior and automatic replacement.
-* **Heal (Self-Healing Loop):** `Detect` (CloudWatch Alarm) → `Decide` (EventBridge + Step Functions) → `Act` (Lambda + SSM Automation) → `Verify` (Health checks + SLO).
+Instead of duplicating firewalls inside every account and increasing maintenance overhead, network traffic is routed through **AWS Transit Gateway** into a centralized inspection VPC powered by **Gateway Load Balancer**. This keeps security policies consistent while simplifying monitoring and scaling across the organization.
 
-![Build, Break, Heal Title](/images/4-EventParticipated/4.2-Event2/slide_01.jpg)
-![Break with AWS FIS](/images/4-EventParticipated/4.2-Event2/slide_02.jpg)
-![Self-Healing Architecture](/images/4-EventParticipated/4.2-Event2/slide_03.jpg)
-![One Architecture Overview](/images/4-EventParticipated/4.2-Event2/slide_04.jpg)
-![Key Takeaways](/images/4-EventParticipated/4.2-Event2/slide_05.jpg)
+#### 3. Practical High Availability Lessons from Interactive Scenarios
+In the final interactive session, we examined whether an architecture equipped with standard redundancy components (multi-AZ networking, load balancing, auto scaling, and standby databases) truly holds up under real-world failures. Walking through single-instance outages, full Availability Zone failures, and subtle gray failures showed why defining **RTO**, **RPO**, and error budgets upfront is essential before choosing an architecture.
 
-#### B. Multi-Account Architecture & Inspection VPC with GWLB
-* **Account Isolation:** Enterprises separate workloads into dedicated AWS accounts (`Mobile App`, `Payments`, `Fraud`, `Lending`, `Data`) to limit blast radius.
-* **Centralized Firewall Inspection:** **Transit Gateway** routes traffic into an Inspection VPC where a **Gateway Load Balancer (GWLB)** distributes flows across multiple firewall appliances cleanly.
-
-![Multi-Account Isolation](/images/4-EventParticipated/4.2-Event2/slide_06.jpg)
-![GWLB Inspection VPC](/images/4-EventParticipated/4.2-Event2/slide_07.jpg)
-
-#### C. Mini Game: Sập hay Sống? Advanced High Availability on AWS (Speaker: Đỗ Hoàng Hiếu)
-* **Having HA Components ≠ Surviving an AZ Loss:** Even with 2-AZ VPCs, ALB, Auto Scaling, RDS Multi-AZ, and Route 53, systems face three levels of failure—from stopping 1 instance, to losing an entire AZ, to **gray failures** that still pass basic health checks.
-* **HA Math (RTO, RPO, SLO & MTTR):** Define **RTO** (max recovery time), **RPO** (max acceptable data loss), **SLO** (availability target, e.g., 99.9% = 43.2 minutes error budget per 30 days), and focus on reducing **MTTR**.
-* **Health-Check Anti-Pattern:** Never make `/health` query the database! If the DB slows down for 20 minutes, `/health` fails on every EC2 instance, causing Auto Scaling to terminate healthy app servers needlessly.
-
-![Sập hay Sống Title](/images/4-EventParticipated/4.2-Event2/slide_08.jpg)
-![HA Failure Levels](/images/4-EventParticipated/4.2-Event2/slide_09.jpg)
-![RTO, RPO, SLO & Error Budget](/images/4-EventParticipated/4.2-Event2/slide_10.jpg)
-![Health Check Anti-Pattern](/images/4-EventParticipated/4.2-Event2/slide_11.jpg)
+One memorable pitfall discussed was wiring an application's `/health` endpoint directly to a database query. When the database slows down briefly, the load balancer mistakes healthy application servers for failed ones and triggers mass instance termination, causing a cascading outage.
 
 ---
 
-### 3. Personal Reflection
+### 3. Attendance Photo
 
-This session connected directly with my **Chaos Testing** work on our team project: seeing how AWS FIS proves resilience in production, how self-healing pipelines use EventBridge + Step Functions + Lambda, and why careful health-check design prevents cascading outages gave me practical insights I can apply immediately.
+![AWS CloudOps & High Availability Attendance](/images/4-EventParticipated/4.2-Event2/event2_checkin.jpg)
+
+---
+
+### 4. Lessons Learned
+
+* System resilience must be proven through controlled fault-injection tests rather than assumed from architecture diagrams.
+* Keeping health checks lightweight and independent of downstream databases prevents cascading Auto Scaling failures during transient slowdowns.

@@ -6,49 +6,42 @@ chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-> **Chủ đề chính:** Điện toán đám mây, Trí tuệ nhân tạo & Kết nối thế hệ trẻ xây dựng trên Cloud (Cloud, AI & Young Builders)
+### 1. Thông tin chung về sự kiện
 
 * **Tên sự kiện:** AWS Student Community Day Vietnam 2026
-* **Thời gian tham gia:** Thứ Bảy, 21/11/2026 (09:00 – 11:30)
-* **Địa điểm tổ chức:** Tầng 26, Tòa nhà Bitexco Financial Tower, 02 Hải Triều, Quận 1, TP. Hồ Chí Minh
-* **Đơn vị tổ chức:** Liên minh các câu lạc bộ AWS Student Builder Groups (HUFLIT, HCMUTE, PTIT, SGU) phối hợp cùng cộng đồng AWS tại Việt Nam
-* **Đối tượng tham dự:** Các diễn giả, Mentor trong cộng đồng AWS và đông đảo sinh viên khối ngành Công nghệ thông tin tại TP.HCM.
+* **Thời gian:** Thứ Bảy, 21/11/2026 (09:00 – 11:30)
+* **Địa điểm:** Tầng 26, Tòa nhà Bitexco Financial Tower, 02 Hải Triều, Quận 1, TP. Hồ Chí Minh
+* **Đơn vị tổ chức:** Liên minh AWS Student Builder Groups (HUFLIT, HCMUTE, PTIT, SGU) & Cộng đồng AWS Việt Nam
+* **Vai trò:** Người tham dự (Attendee)
 
 ---
 
-### 1. Mục đích tham gia sự kiện
+### 2. Nội dung chính tiếp thu
 
-* Lắng nghe chia sẻ thực tế từ các diễn giả trong cộng đồng AWS về xu hướng Cloud Computing, AI và định hướng nghề nghiệp cho sinh viên.
-* Tìm hiểu những kỹ năng nền tảng, tư duy làm dự án và kinh nghiệm thực chiến mà nhà tuyển dụng tìm kiếm ở kỹ sư trẻ.
-* Mở rộng mạng lưới kết nối (**Networking**) với các bạn sinh viên yêu thích Cloud và thành viên câu lạc bộ từ các trường đại học tại TP.HCM (HUFLIT, HCMUTE, PTIT, SGU).
+#### 1. Tinh thần cộng đồng sinh viên AWS (By Students, For Students)
+AWS Student Community Day Vietnam 2026 là hội nghị công nghệ do liên minh các **AWS Student Builder Groups (SBG)** từ nhiều trường đại học tại TP. Hồ Chí Minh (trong đó có HCMUTE, HUFLIT, PTIT, SGU) đồng tổ chức tại văn phòng AWS Việt Nam.
 
----
+Sự kiện được xây dựng nhằm kết nối sinh viên yêu thích Cloud và AI với các chuyên gia trong ngành, giúp thu hẹp khoảng cách giữa kiến thức giảng đường và yêu cầu triển khai hệ thống thực tế tại doanh nghiệp.
 
-### 2. Nội dung nổi bật & Thu hoạch từ sự kiện
+#### 2. Chủ đề kỹ thuật trọng tâm về Cloud & Generative AI
+Các phiên chia sẻ tập trung vào kiến trúc AWS cốt lõi, cách thiết kế hệ thống an toàn, có khả năng mở rộng và tối ưu chi phí theo các trụ cột **AWS Well-Architected**, cùng những bài học thực tế khi tích hợp Generative AI vào ứng dụng và quy trình xử lý dữ liệu.
 
-Buổi sáng tại tòa nhà Bitexco diễn ra trong không khí sôi nổi, gần gũi với sự kết hợp giữa chia sẻ chuyên môn, định hướng nghề nghiệp và giao lưu cộng đồng sinh viên:
+Bên cạnh phần kỹ thuật, các phiên trao đổi cũng nhấn mạnh vai trò của việc chuẩn hóa dữ liệu, quản trị bảo mật tài khoản và lựa chọn kiến trúc phù hợp với bài toán thực tế ngay từ bước thiết kế.
 
-#### A. Góc nhìn Cloud & AI dành cho sinh viên công nghệ
-Các diễn giả đã mang đến nhiều chia sẻ thiết thực về hành trình phát triển nghề nghiệp trong hệ sinh thái AWS:
-* **Xu hướng công nghệ:** Cloud và AI đang đi sâu vào mọi quy trình kỹ thuật — từ xây dựng đường ống dữ liệu, phân tích BI cho đến tự động hóa kiểm thử và vận hành hệ thống.
-* **Cơ hội và thách thức cho sinh viên:**
-  * *Cơ hội:* Dễ dàng tiếp cận hạ tầng đám mây chuẩn quốc tế ngay từ khi còn đi học thông qua các dự án thực tế và chương trình đào tạo như **First Cloud AI Journey (FCAJ)**.
-  * *Thách thức:* Chỉ biết viết code cơ bản không còn đủ; sinh viên cần rèn tư duy thiết kế hệ thống ổn định, biết tự tìm lỗi, kiểm thử và tối ưu chi phí vận hành.
-* **Lời khuyên thực chiến:** Giữ vững kiến thức nền, làm các dự án hoàn chỉnh từ đầu đến cuối để hiểu sâu và tích cực tham gia cộng đồng để học hỏi lẫn nhau.
+#### 3. Hành trình Student Builder & Mini game cuối buổi
+Mình ấn tượng với phần keynote chia sẻ hành trình của các bạn trưởng nhóm sinh viên, từ những bước chuyển đổi từ AWS Cloud Clubs sang mô hình **AWS Student Builder Groups**, cách vượt qua tâm lý tự ti khi mới tiếp cận Cloud và từng bước tham gia xây dựng cộng đồng kỹ thuật tại trường đại học.
 
-#### B. Giao lưu liên minh AWS Student Builder Groups (HUFLIT, HCMUTE, PTIT, SGU)
-Điểm nhấn ấn tượng của chương trình là sự phối hợp tổ chức của các nhóm sinh viên **HUFLIT**, **HCMUTE**, **PTIT** và **SGU**. Đại diện các câu lạc bộ đã chia sẻ về cách tổ chức nhóm tự học AWS, workshop thực hành và hỗ trợ nhau vượt qua các bài lab khó.
+Cuối chương trình, mình tham gia mini game trả lời câu hỏi cùng hội trường để ôn lại các kiến thức về dịch vụ AWS và nội dung vừa được chia sẻ trong buổi hội thảo.
 
 ---
 
-### 3. Hoạt động Networking & Trải nghiệm cá nhân
+### 3. Hình ảnh tham dự
 
-* **Giao lưu kết nối:** Trong giờ giải lao và cuối buổi, mình đã có dịp trò chuyện cùng nhiều bạn sinh viên đến từ HUFLIT, HCMUTE, PTIT và SGU về lộ trình học AWS Data Engineering, kinh nghiệm ôn chứng chỉ và làm dự án nhóm.
-* **Cảm nhận chung:** **AWS Student Community Day Vietnam 2026** tại Bitexco là một buổi giao lưu rất bổ ích và nhiều năng lượng, giúp mình có thêm góc nhìn rõ ràng hơn cho chặng đường sau thực tập và mở rộng thêm nhiều người bạn cùng chí hướng.
+![Hình ảnh tham dự AWS Student Community Day Vietnam 2026](/images/4-EventParticipated/4.1-Event1/comunity_day_checkin.jpg)
 
 ---
 
-### 4. Hình ảnh lưu niệm sự kiện
+### 4. Bài học rút ra
 
-#### Check-in tại sự kiện AWS Student Community Day Vietnam 2026
-![Check-in tại sự kiện AWS Student Community Day Vietnam 2026](/images/4-EventParticipated/4.1-Event1/comunity_day_checkin.jpg)
+* Giữ vững kiến thức nền tảng và ưu tiên làm các dự án hoàn chỉnh từ đầu đến cuối thay vì học rời rạc từng mảnh nhỏ.
+* Tích cực tham gia cộng đồng kỹ thuật để học hỏi lộ trình thực tế và mở rộng góc nhìn nghề nghiệp về Cloud và Data Engineering.

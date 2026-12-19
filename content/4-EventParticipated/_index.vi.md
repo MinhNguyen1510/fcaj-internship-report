@@ -32,7 +32,7 @@ Dưới đây là sự kiện tiêu biểu mà mình đã tham gia:
 
 &emsp;**Tên sự kiện:** AWS CloudOps, Resilience & High Availability Tech Talk (First Cloud AI Journey)
 
-&emsp;**Thời gian:** 14/12/2026
+&emsp;**Thời gian:** 12/12/2026
 
 &emsp;**Địa điểm:** Văn phòng AWS Vietnam, Tòa nhà Bitexco Financial Tower, Quận 1, TP. Hồ Chí Minh
 
@@ -46,7 +46,7 @@ Dưới đây là sự kiện tiêu biểu mà mình đã tham gia:
 
 ### [Event 3: From Coding Agents towards the Software Factory](4.3-Event3/)
 
-&emsp;**Tên sự kiện:** Workshop 3 giờ: From Coding Agents towards the Software Factory
+&emsp;**Tên sự kiện:** From Coding Agents towards the Software Factory
 
 &emsp;**Thời gian:** 19/12/2026
 
