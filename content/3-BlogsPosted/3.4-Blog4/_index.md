@@ -8,7 +8,7 @@ pre: " <b> 3.1. </b> "
 
 * **Author:** Nguyen Vu Minh (HelloWorld Group)
 * **Publication Date:** 16/12/2026
-* **Community Forum:** [AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj)
+* **Community Forum:** [AWS Study Group VN Article](https://www.facebook.com/share/p/1CbcqNqv67/)
 
 ![Amazon SQS Post on AWS Study Group VN](/images/3-BlogsPosted/blog_sqs_post.png)
 

@@ -15,7 +15,7 @@ Các bài viết tập trung vào các giải pháp xử lý dữ liệu đám m
 ### [Blog 1: Amazon SQS - Tại sao không nên để Amazon S3 gọi AWS Lambda trực tiếp trong mọi trường hợp?](3.4-Blog4/)
 * **Người thực hiện:** Nguyễn Vũ Minh (Nhóm HelloWorld)
 * **Ngày đăng:** 16/12/2026
-* **Liên kết cộng đồng:** [Bài viết trên AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj)
+* **Liên kết cộng đồng:** [Bài viết trên AWS Study Group](https://www.facebook.com/share/p/1CbcqNqv67/)
 * **Tóm tắt nội dung:** Phân tích lợi ích khi đặt **Amazon SQS** làm lớp đệm giữa S3 và Lambda (tách biệt thành phần, điều tiết tải, tự động thử lại và cách ly lỗi bằng DLQ), cách cấu hình Visibility Timeout (tối thiểu 6 lần Lambda timeout), phòng tránh trùng lặp dữ liệu và lưu ý khi kết hợp SQS FIFO qua EventBridge.
 
 ---

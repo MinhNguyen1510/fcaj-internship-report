@@ -8,7 +8,7 @@ pre: " <b> 3.1. </b> "
 
 * **Người thực hiện:** Nguyễn Vũ Minh (Nhóm HelloWorld)
 * **Ngày đăng bài:** 16/12/2026
-* **Diễn đàn công bố:** [Cộng đồng AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj)
+* **Diễn đàn công bố:** [Bài viết trên AWS Study Group VN](https://www.facebook.com/share/p/1CbcqNqv67/)
 
 ![Bài viết Amazon SQS trên AWS Study Group VN](/images/3-BlogsPosted/blog_sqs_post.png)
 

@@ -15,7 +15,7 @@ These articles focus on modern Cloud Data Engineering practices—decoupling eve
 ### [Blog 1: Amazon SQS - Why You Shouldn't Let S3 Invoke Lambda Directly in Every Case](3.4-Blog4/)
 * **Author:** Nguyen Vu Minh (HelloWorld Group)
 * **Publication Date:** 16/12/2026
-* **Community Post:** [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj)
+* **Community Post:** [AWS Study Group Article](https://www.facebook.com/share/p/1CbcqNqv67/)
 * **Abstract:** Practical breakdown of placing **Amazon SQS** between Amazon S3 and AWS Lambda for decoupling, burst buffering, Visibility Timeout tuning (6x Lambda timeout), handling at-least-once duplicate messages, and isolating failures with Dead-Letter Queues.
 
 ---
