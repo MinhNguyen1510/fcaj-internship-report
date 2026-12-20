@@ -68,6 +68,8 @@ Three technical characteristics drive the architectural design:
 
 ![Overall Architecture Diagram of GHN Logistics Analytics Platform](/images/2-Proposal/aws-architecture.png)
 
+* **View interactive diagram on draw.io:** [architecture.drawio - draw.io](https://app.diagrams.net/#G1hWh0184I8o5SzwPAWZfUf0TkA_BFM-V4#%7B%22pageId%22%3A%227Xd5jsj-PeuiJhYpFUMu%22%7D)
+
 The data flows through three clear stages:
 1. **Ingestion:** GHN sends real-time webhooks through API Gateway to the Webhook Receiver, which backs up raw JSON to Amazon S3 Raw, registers open orders in Watchlist, and pushes events into SQS FIFO (with a daily 03:00 reconciliation check for any missed webhooks).
 2. **Real-Time Serving:** The Processor Lambda reads from SQS FIFO, validates order transitions using the Two-Level State Machine, updates DynamoDB Orders for sub-15ms lookups, and sends any invalid records to SQS DLQ.

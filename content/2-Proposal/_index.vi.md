@@ -68,6 +68,8 @@ Ba đặc điểm kỹ thuật mang tính thách thức quyết định thiết 
 
 ![Sơ đồ kiến trúc tổng thể GHN Logistics Analytics Platform](/images/2-Proposal/aws-architecture.png)
 
+* **Xem sơ đồ gốc trên draw.io:** [architecture.drawio - draw.io](https://app.diagrams.net/#G1hWh0184I8o5SzwPAWZfUf0TkA_BFM-V4#%7B%22pageId%22%3A%227Xd5jsj-PeuiJhYpFUMu%22%7D)
+
 Luồng dữ liệu đi qua 3 bước rõ ràng:
 1. **Thu thập (Ingestion):** GHN đẩy webhook thời gian thực qua API Gateway vào Webhook Receiver để lưu bản gốc lên S3 Raw, ghi nhận đơn mở vào Watchlist và đưa sự kiện vào hàng đợi SQS FIFO (kèm job đối soát 03:00 sáng hằng ngày để bù các webhook bị rớt).
 2. **Phục vụ tức thì (Real-Time Serving):** Processor Lambda đọc từng sự kiện từ SQS FIFO, kiểm tra thứ tự trạng thái hợp lệ để cập nhật DynamoDB Orders (tra cứu dưới 15ms) và tách bản ghi lỗi sang SQS DLQ.

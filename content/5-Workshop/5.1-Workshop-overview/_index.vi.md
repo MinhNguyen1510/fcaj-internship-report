@@ -13,6 +13,7 @@ Hệ thống **GHN Logistics Analytics Platform** được thiết kế theo mô
 ![Sơ đồ kiến trúc GHN Logistics Analytics Platform](/images/5-Workshop/aws-architecture.png)
 
 * **Mã nguồn dự án:** [GitHub aws-workshop](https://github.com/nguyendinhtanloc-Org/aws-workshop)
+* **Sơ đồ kiến trúc (draw.io):** [architecture.drawio - draw.io](https://app.diagrams.net/#G1hWh0184I8o5SzwPAWZfUf0TkA_BFM-V4#%7B%22pageId%22%3A%227Xd5jsj-PeuiJhYpFUMu%22%7D)
 * **Video Demo End-to-End trên AWS:** [Xem Video Demo (Google Drive)](https://drive.google.com/file/d/1dhVB-bGcnkiNKpHfWtj2x_kJcyd5wAnU/view?usp=sharing)
 
 1. **Nhận Webhook & Lưu bản gốc:** GHN gửi sự kiện vận đơn qua API Gateway tới Webhook Handler để sao lưu nguyên bản lên S3 Raw, ghi nhận đơn mở vào DynamoDB Watchlist và đẩy vào hàng đợi SQS FIFO.

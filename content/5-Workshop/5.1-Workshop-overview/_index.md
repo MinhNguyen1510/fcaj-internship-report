@@ -13,6 +13,7 @@ The **GHN Logistics Analytics Platform** follows a **Webhook-first, SQS FIFO, an
 ![GHN Logistics Analytics Platform Architecture](/images/5-Workshop/aws-architecture.png)
 
 * **Source Repository:** [GitHub aws-workshop](https://github.com/nguyendinhtanloc-Org/aws-workshop)
+* **Architecture Diagram (draw.io):** [architecture.drawio - draw.io](https://app.diagrams.net/#G1hWh0184I8o5SzwPAWZfUf0TkA_BFM-V4#%7B%22pageId%22%3A%227Xd5jsj-PeuiJhYpFUMu%22%7D)
 * **End-to-End AWS Demo Video:** [Watch Demo Video (Google Drive)](https://drive.google.com/file/d/1dhVB-bGcnkiNKpHfWtj2x_kJcyd5wAnU/view?usp=sharing)
 
 1. **Webhook & Backup:** GHN sends delivery events through API Gateway to the Webhook Handler, which saves the raw payload to S3 Raw, tracks open orders in DynamoDB Watchlist, and queues events in SQS FIFO.
